@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flex assay bench | 100 &micro;L dye example</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#000;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;
+ font-size:16px;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-weight:300;font-size:30px;line-height:1.2;margin:0 0 8px}
+h2{font-weight:300;font-size:23px;line-height:1.25;margin:52px 0 12px;padding-top:18px;border-top:1px solid #ddd}
+h3{font-weight:400;font-size:18px;margin:32px 0 8px}
+h4{font-weight:400;font-size:16px;margin:22px 0 6px}
+p{margin:8px 0}
+b{font-weight:500}
+.m{color:#767676}
+.stop{border:1px solid #000;padding:12px 14px;margin:18px 0}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:15px}
+th{font-weight:400;color:#767676;text-align:left;border-bottom:1px solid #ccc;padding:6px 10px 6px 0}
+td{padding:6px 10px 6px 0;border-bottom:1px solid #eee;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.deck{table-layout:fixed;margin:2px 0}
+table.deck td{border:1px solid #ccc;padding:6px 8px;height:58px;width:33.33%}
+table.deck .s{display:block;font-size:13px;color:#767676}
+.side{font-size:13px;color:#767676;margin:2px 0}
+ol,ul{margin:8px 0;padding-left:24px}
+li{margin:5px 0}
+code,pre{font-family:Menlo,Consolas,monospace;font-size:13px}
+code{overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;padding:8px 0;border-top:1px solid #eee;
+ border-bottom:1px solid #eee}
+pre+pre{border-top:0;margin-top:-8px}
+.foot{margin-top:48px;font-size:13px}
+@page{margin:12mm}
+@media print{
+ body{font-size:9.5pt;line-height:1.3}
+ main{max-width:none;padding:0}
+ h1{font-size:17pt;margin:0 0 4pt}
+ h2{font-size:13pt;margin:12pt 0 4pt;padding-top:5pt;break-after:avoid}
+ h3{font-size:10.5pt;margin:9pt 0 3pt;break-after:avoid}
+ h4{font-size:9.5pt;margin:6pt 0 2pt;break-after:avoid}
+ p{margin:3pt 0}
+ ol,ul{margin:3pt 0;padding-left:16pt}
+ li{margin:1pt 0}
+ table{font-size:9pt;margin:3pt 0 4pt}
+ th,td{padding:2pt 8pt 2pt 0}
+ table.deck td{height:auto;padding:2pt 6pt}
+ table.deck .s{display:inline;margin-right:4pt}
+ .side{font-size:8pt;margin:0}
+ ol.steps{columns:2;column-gap:18pt}
+ .pair{display:flex;gap:18pt;align-items:flex-start}
+ .pair>div{flex:1 1 0;min-width:0}
+ li,tr,pre,table.deck,.wrap{break-inside:avoid}
+ code,pre{font-size:8pt}
+ pre{padding:3pt 0;margin:3pt 0}
+ pre+pre{margin-top:-3pt}
+ .stop{padding:6pt 8pt}
+ .foot{margin-top:12pt}
+}
+</style></head><body><main>
+<h1>100 &micro;L dyed-water example on the Flex</h1>
+<p>For the model comparison, follow the <a href="https://github.com/di-omics/ot-flex-automation/tree/c1eecdef59a88e8f8a40e557164a02babb1c1d5a/bench">comparison guide (80 &micro;L per well)</a>.</p>
+<p>Run 1: dilute in the 96-well plate, about 8.2 min.<br>Run 2: deep-well plate, then a 100 &micro;L stamp, about 11.5 min.</p>
+<h2 id="s1">1 The run</h2>
+<p>Dyed water, no biology. The Flex makes an 11-point, 2-fold serial dilution of blue food dye in water: 8 replicate rows (1 per nozzle), a water blank in column 12, 100 &micro;L in every well, from 1/2 down to 1/2048 of the dye stock. Filmed. It checks motion and dilution only. Afterwards the robot's dilution is compared with a dye standard made by hand from the same stock (STD).</p>
+<p>Run 1 dilutes in the read plate itself. Run 2 dilutes in a deep-well plate, then stamps 100 &micro;L into a fresh read plate. Same dye, same layout, same 100 &micro;L per well.</p>
+<p>On the day: checks (6), dye stock D (3), STD plate (4), cameras (5), Run 1 then Run 2 (2), then compare (5).</p>
+<h2 id="s2">2 Run 1, then Run 2</h2>
+<h3>Start each run the same way</h3><ol>
+<li>Opentrons App: import the run's protocol file and set the run up on the Flex.</li>
+<li>Parameters: <b>Pipette mount</b> = the side the pipette is on. <b>Skip pauses</b> = Off. <b>Raise heights (mm)</b> = 0, or the value from the well-depth check (section 6).</li>
+<li>Place the labware as in the run's deck grid: plates empty, tip racks full, every lid off. Every plate with A1 at the back left; RES with trough A1 on the left. Run Labware Position Check.</li>
+<li>Fill RES as in the run's table.</li>
+<li>Video rolling (section 5).</li>
+<li>Say <b>PRACTICE</b> or <b>REAL</b> out loud. Then press start. Write down the clock time.</li>
+<li>At the pause: READ off the deck, close the door, top-down photo beside STD (section 5), then Resume. The run ends; leave the video rolling.</li>
+<li>Save the run log (section 5) as run1.json or run2.json.</li></ol>
+<h3>The 3 parameters</h3><ul>
+<li><b>Pipette mount</b> <span class="m">(mount)</span>: Left or Right, default Left. Set it in the App's Parameters step, while setting up the run, to the side the pipette is on. Before start, the setup must show that pipette as attached and calibrated.</li>
+<li><b>Skip pauses</b> <span class="m">(dry_run)</span>: default Off. <b>Leave it Off.</b> Off: the robot stops at the end with the photo reminder and waits for Resume. On: the reminder only goes into the run log. Pipetting is the same either way: it is not a dry run.</li>
+<li><b>Raise heights (mm)</b> <span class="m">(lift_mm)</span>: default 0.0 mm, at most 3.0 mm. Adds the same height to every aspirate, dispense and mix. Keep it at 0 unless the well-depth check in section 6 finds a plate's wells shallower than its definition.</li>
+</ul>
+<p class="m">In the App and the run log each step starts with a comment such as "g003 serial_dilution: column 11 -&gt; 10": the ids in the step lists below.</p>
+<section id="run-plate">
+<h3>Run 1: dilute in the 96-well plate</h3>
+<p><code>protocols/dye_96_p1000.py</code><br>
+<span class="m">opentrons_simulate passed (opentrons 10.1.0); NOT yet run on a robot. Checked: this file runs the plan on this sheet (deck, loads, tips, 13 steps).</span></p>
+<div class="pair"><div>
+<h4>Deck</h4>
+<p class="side">Back of the robot</p>
+<table class="deck" id="deck-plate">
+<tr><td><span class="s">A1</span> Tips</td><td><span class="s">A2</span> </td><td><span class="s">A3</span> Trash</td></tr>
+<tr><td><span class="s">B1</span> </td><td><span class="s">B2</span> READ 1</td><td><span class="s">B3</span> </td></tr>
+<tr><td><span class="s">C1</span> </td><td><span class="s">C2</span> </td><td><span class="s">C3</span> </td></tr>
+<tr><td><span class="s">D1</span> </td><td><span class="s">D2</span> RES</td><td><span class="s">D3</span> </td></tr>
+</table>
+<p class="side">Front</p>
+</div><div>
+<h4>RES (D2)</h4>
+<div class="wrap"><table id="res-plate"><tr><th>Well</th><th>Load</th><th class="n">Volume</th></tr>
+<tr><td>A1</td><td>water</td><td class="n">10,200 &micro;L</td></tr>
+<tr><td>A3</td><td>dye stock D</td><td class="n">1,400 &micro;L</td></tr>
+<tr><td>A12</td><td>leave empty (waste)</td><td class="n">0 &micro;L</td></tr>
+</table></div>
+<p class="m">Includes about 600 &micro;L left in each trough. A little more is fine, never less. The App's liquid setup lists the same volumes.</p>
+</div></div>
+<ul>
+<li><b>B2 READ 1</b>: empty Corning 96-well flat plate, 360 &micro;L <code>corning_96_wellplate_360ul_flat</code></li>
+<li><b>D2 RES</b>: NEST 12-well reservoir, 15 mL <code>nest_12_reservoir_15ml</code></li>
+<li><b>A1 Tips</b>: full rack, Flex 200 &micro;L filter tips <code>opentrons_flex_96_filtertiprack_200ul</code></li>
+<li><b>A3 Trash</b>: trash bin</li>
+<li>Every other slot empty. Every lid off. Every plate with A1 at the back left; RES with trough A1 on the left.</li></ul>
+<h4>Tips, pipette, time</h4><ul>
+<li>Tips: 12 columns = 96 tips (Flex 200 &micro;L filter tips): 1 full rack in A1.</li>
+<li>Pipette: Flex 8-Channel 1000 &micro;L <code>flex_8channel_1000</code>, on the mount the parameter names.</li>
+<li>Time: about 8.2 min of robot motion (491 s, timing model, not measured yet), plus setup and Labware Position Check.</li></ul>
+<h4>Steps (13)</h4>
+<ol class="steps" id="steps-plate">
+<li><b>g001</b> water into columns 1-11 and the column 12 blank, one tip set <span class="m">(12 x 100 &micro;L)</span></li>
+<li><b>g002</b> dye stock into column 11's water and mixed: half the stock's strength <span class="m">(100 &micro;L, mix 5x at 120 &micro;L)</span></li>
+<li><b>g003</b> column 11 -&gt; 10 <span class="m">(100 &micro;L, mix 5x at 120 &micro;L)</span></li>
+<li><b>g004</b> column 10 -&gt; 9 <span class="m">(100 &micro;L, mix 5x at 120 &micro;L)</span></li>
+<li><b>g005</b> column 9 -&gt; 8 <span class="m">(100 &micro;L, mix 5x at 120 &micro;L)</span></li>
+<li><b>g006</b> column 8 -&gt; 7 <span class="m">(100 &micro;L, mix 5x at 120 &micro;L)</span></li>
+<li><b>g007</b> column 7 -&gt; 6 <span class="m">(100 &micro;L, mix 5x at 120 &micro;L)</span></li>
+<li><b>g008</b> column 6 -&gt; 5 <span class="m">(100 &micro;L, mix 5x at 120 &micro;L)</span></li>
+<li><b>g009</b> column 5 -&gt; 4 <span class="m">(100 &micro;L, mix 5x at 120 &micro;L)</span></li>
+<li><b>g010</b> column 4 -&gt; 3 <span class="m">(100 &micro;L, mix 5x at 120 &micro;L)</span></li>
+<li><b>g011</b> column 3 -&gt; 2 <span class="m">(100 &micro;L, mix 5x at 120 &micro;L)</span></li>
+<li><b>g012</b> column 2 -&gt; 1, then column 1 -&gt; waste <span class="m">(2 x 100 &micro;L, mix 5x at 120 &micro;L)</span></li>
+<li><b>p013</b> pause: Take the READ plate off the deck. Photograph it from above beside the hand-made STD plate, both on the white card or light box. Read absorbance too if a reader is free. <span class="m">Then Resume; the run ends.</span></li>
+</ol>
+</section>
+<section id="run-deep_well">
+<h3>Run 2: deep-well plate, then a 100 &micro;L stamp</h3>
+<p><code>protocols/dye_96_p1000_deepwell.py</code><br>
+<span class="m">opentrons_simulate passed (opentrons 10.1.0); NOT yet run on a robot. Checked: this file runs the plan on this sheet (deck, loads, tips, 15 steps).</span></p>
+<p><b>Before Run 2:</b> READ 1 off the deck after its photo. Fresh: empty flat plate READ 2 in B2, empty DW in C2, 2 full tip racks in A1 and A2. RES: empty it (or take a fresh one), then fill as below.</p>
+<div class="pair"><div>
+<h4>Deck</h4>
+<p class="side">Back of the robot</p>
+<table class="deck" id="deck-deep_well">
+<tr><td><span class="s">A1</span> Tips</td><td><span class="s">A2</span> Tips</td><td><span class="s">A3</span> Trash</td></tr>
+<tr><td><span class="s">B1</span> </td><td><span class="s">B2</span> READ 2</td><td><span class="s">B3</span> </td></tr>
+<tr><td><span class="s">C1</span> </td><td><span class="s">C2</span> DW</td><td><span class="s">C3</span> </td></tr>
+<tr><td><span class="s">D1</span> </td><td><span class="s">D2</span> RES</td><td><span class="s">D3</span> </td></tr>
+</table>
+<p class="side">Front</p>
+</div><div>
+<h4>RES (D2)</h4>
+<div class="wrap"><table id="res-deep_well"><tr><th>Well</th><th>Load</th><th class="n">Volume</th></tr>
+<tr><td>A1</td><td>water</td><td class="n">12,050 &micro;L</td></tr>
+<tr><td>A3</td><td>dye stock D</td><td class="n">1,650 &micro;L</td></tr>
+</table></div>
+<p class="m">Includes about 600 &micro;L left in each trough. A little more is fine, never less. The App's liquid setup lists the same volumes.</p>
+</div></div>
+<ul>
+<li><b>B2 READ 2</b>: empty Corning 96-well flat plate, 360 &micro;L <code>corning_96_wellplate_360ul_flat</code></li>
+<li><b>C2 DW</b>: empty NEST 96 deep-well plate, 2 mL <code>nest_96_wellplate_2ml_deep</code></li>
+<li><b>D2 RES</b>: NEST 12-well reservoir, 15 mL <code>nest_12_reservoir_15ml</code></li>
+<li><b>A1 Tips</b>: full rack, Flex 200 &micro;L filter tips <code>opentrons_flex_96_filtertiprack_200ul</code></li>
+<li><b>A2 Tips</b>: full rack, Flex 200 &micro;L filter tips <code>opentrons_flex_96_filtertiprack_200ul</code></li>
+<li><b>A3 Trash</b>: trash bin</li>
+<li>Every other slot empty. Every lid off. Every plate with A1 at the back left; RES with trough A1 on the left.</li></ul>
+<h4>Tips, pipette, time</h4><ul>
+<li>Tips: 14 columns = 112 tips (Flex 200 &micro;L filter tips): 2 full racks in A1 and A2.</li>
+<li>Pipette: Flex 8-Channel 1000 &micro;L <code>flex_8channel_1000</code>, on the mount the parameter names.</li>
+<li>Time: about 11.5 min of robot motion (692 s, timing model, not measured yet), plus setup and Labware Position Check.</li></ul>
+<h4>Steps (15)</h4>
+<ol class="steps" id="steps-deep_well">
+<li><b>g001</b> dye stock first, into the empty column 11 well <span class="m">(130 &micro;L)</span></li>
+<li><b>g002</b> water onto the dye stock, then mix: half the stock's strength <span class="m">(130 &micro;L, mix 8x at 156 &micro;L)</span></li>
+<li><b>g003</b> water into columns 1-10, one tip set <span class="m">(10 x 120 &micro;L)</span></li>
+<li><b>g004</b> column 11 -&gt; 10 <span class="m">(120 &micro;L, mix 5x at 180 &micro;L)</span></li>
+<li><b>g005</b> column 10 -&gt; 9 <span class="m">(120 &micro;L, mix 5x at 180 &micro;L)</span></li>
+<li><b>g006</b> column 9 -&gt; 8 <span class="m">(120 &micro;L, mix 5x at 180 &micro;L)</span></li>
+<li><b>g007</b> column 8 -&gt; 7 <span class="m">(120 &micro;L, mix 5x at 180 &micro;L)</span></li>
+<li><b>g008</b> column 7 -&gt; 6 <span class="m">(120 &micro;L, mix 5x at 180 &micro;L)</span></li>
+<li><b>g009</b> column 6 -&gt; 5 <span class="m">(120 &micro;L, mix 5x at 180 &micro;L)</span></li>
+<li><b>g010</b> column 5 -&gt; 4 <span class="m">(120 &micro;L, mix 5x at 180 &micro;L)</span></li>
+<li><b>g011</b> column 4 -&gt; 3 <span class="m">(120 &micro;L, mix 5x at 180 &micro;L)</span></li>
+<li><b>g012</b> column 3 -&gt; 2 <span class="m">(120 &micro;L, mix 5x at 180 &micro;L)</span></li>
+<li><b>g013</b> column 2 -&gt; 1 <span class="m">(120 &micro;L, mix 5x at 180 &micro;L)</span></li>
+<li><b>g014</b> read plate: column 12 water blank, columns 1-11 dye <span class="m">(12 x 100 &micro;L)</span></li>
+<li><b>p015</b> pause: Take the READ plate off the deck. Photograph it from above beside the hand-made STD plate, both on the white card or light box. Read absorbance too if a reader is free. <span class="m">Then Resume; the run ends.</span></li>
+</ol>
+</section>
+<h2 id="s3">3 Dye stock D</h2>
+<p>1 tube, labelled D, for everything: both runs and STD.</p>
+<div class="wrap"><table id="stock"><tr><th>For</th><th class="n">D</th></tr>
+<tr><td>Run 1: RES A3</td><td class="n">1,400 &micro;L</td></tr>
+<tr><td>Run 2: RES A3</td><td class="n">1,650 &micro;L</td></tr>
+<tr><td>STD: S1 to S4 and I</td><td class="n">325 &micro;L</td></tr>
+<tr><td>Strength check</td><td class="n">50 &micro;L</td></tr>
+<tr><td>The plans need</td><td class="n">3,425 &micro;L</td></tr></table></div>
+<p><b>Make 10 mL</b> in a 15 mL tube: 2x what the plans need, rounded up to the next 5 mL. The rest covers a repeat run and the adjusting below. The RES volumes already include the trough's 600 &micro;L.</p>
+<h4>Starting recipe</h4><ol>
+<li>10 mL water, then 100 &micro;L liquid blue food dye (about 1 in 100). Mix: cap, invert 10x.</li>
+<li>Best: a dye whose label lists only Brilliant Blue FCF (FD&amp;C Blue No. 1, E133). Food dyes differ in strength, so this is a start: adjust with the check below.</li></ol>
+<h4>Strength check</h4><ol>
+<li>1 well of a spare flat plate (not READ, not STD): 50 &micro;L water, then 50 &micro;L D. That is the top level, 1/2 of D. Mix: pipette up and down 5x at 50 &micro;L.</li>
+<li>It should look deep blue but translucent: you can still see through it.</li>
+<li>Plate reader free? Read the well at about 630 nm, the peak of Brilliant Blue FCF: roughly 1 to 2 OD.</li>
+<li>Too pale: add 50 &micro;L dye to D. Too dark: add 2 mL water to D (room for 2 in the tube; still too dark: make a new D, 10 mL water, then 50 &micro;L dye). Mix D (cap, invert 10x), then check again in a fresh well. The exact strength does not matter: STD comes from the same D.</li>
+<li>Write down what went in: dye ________ &micro;L, water ________ mL.</li></ol>
+<p class="m">Water: about 34.7 mL in all (Run 1: RES A1 10,200 &micro;L, Run 2: RES A1 12,050 &micro;L, STD tubes, I and the blank 2,435 &micro;L, Dye stock D 10,000 &micro;L, Strength check 50 &micro;L). Have 50 mL ready, 1 source for everything (deionized if there is one).</p>
+<h2 id="s4">4 Hand-made standard STD</h2>
+<p>Made by hand from D, apart from the robot, after the strength check (D final). Each level comes straight from D, or for the palest levels from 1 intermediate tube I made from D. Never from another level. Smallest hand volume: 20 &micro;L.</p>
+<p>STD plate: a second flat plate of the same type as READ, 100 &micro;L per well like READ: same liquid height, same path length.</p><ol>
+<li id="std-intermediate">Tube I (1/16 of D): 375 &micro;L water, then 25 &micro;L D. Mix: pipette up and down 5x at 200 &micro;L.</li>
+<li>Tubes S1 to S8, 1.5 mL, 320 &micro;L each: water first, then D or I as in the table. Mix each: pipette up and down 5x at 160 &micro;L. Fresh tip each time.</li>
+<li>STD plate: 100 &micro;L of each tube into its well. Blank: 100 &micro;L water into A2.</li></ol>
+<div class="wrap"><table id="std-levels"><tr><th>Tube</th><th>Well</th><th class="n">Water</th><th class="n">Then</th><th class="n">Of D</th></tr>
+<tr><td>I</td><td>-</td><td class="n">375 &micro;L</td><td class="n">25 &micro;L D</td><td class="n">1/16</td></tr>
+<tr><td>S1</td><td>A1</td><td class="n">160 &micro;L</td><td class="n">160 &micro;L D</td><td class="n">1/2</td></tr>
+<tr><td>S2</td><td>B1</td><td class="n">240 &micro;L</td><td class="n">80 &micro;L D</td><td class="n">1/4</td></tr>
+<tr><td>S3</td><td>C1</td><td class="n">280 &micro;L</td><td class="n">40 &micro;L D</td><td class="n">1/8</td></tr>
+<tr><td>S4</td><td>D1</td><td class="n">300 &micro;L</td><td class="n">20 &micro;L D</td><td class="n">1/16</td></tr>
+<tr><td>S5</td><td>E1</td><td class="n">160 &micro;L</td><td class="n">160 &micro;L I</td><td class="n">1/32</td></tr>
+<tr><td>S6</td><td>F1</td><td class="n">240 &micro;L</td><td class="n">80 &micro;L I</td><td class="n">1/64</td></tr>
+<tr><td>S7</td><td>G1</td><td class="n">280 &micro;L</td><td class="n">40 &micro;L I</td><td class="n">1/128</td></tr>
+<tr><td>S8</td><td>H1</td><td class="n">300 &micro;L</td><td class="n">20 &micro;L I</td><td class="n">1/256</td></tr>
+<tr><td>blank</td><td>A2</td><td class="n">100 &micro;L</td><td class="n">-</td><td class="n">0</td></tr></table></div>
+<p class="m">Make STD before Run 1 and keep its lid on between photos: it goes beside READ in the photo of every run. Its known levels turn photo values into dye fractions; A2 should look like READ column 12.</p>
+<h2 id="s5">5 Cameras and records</h2>
+<p>Every <code>python -m flexbench</code> command on this sheet runs on the laptop, in the project folder, with its venv on:</p><pre>source .venv/bin/activate</pre><ul>
+<li><b>Video</b>: side or front view of the deck, the whole run. Start it before pressing start.</li>
+<li><b>Start time</b>: Run 1 ________ Run 2 ________</li>
+<li><b>Photo</b> at the end of each run: top-down, READ on the left and STD on the right, both with A1 at the top left, lids off, on a white card or a light box. Same even light on both, no glare, HDR off if the camera allows, plates filling most of the frame. 2 or 3 shots, in the least compressed format the camera offers.</li>
+<li><b>Run log</b>: download it from the App (the run's menu, Download run log, JSON), or:<pre>python -m flexbench robot pull --host IP --run ID</pre>which prints where it saved the file. IP: the robot's address, in the App's Networking settings for the robot. ID: <code>python -m flexbench robot runs --host IP</code> lists the recent runs. Name the logs run1.json and run2.json, in the project folder.</li>
+<li><b>Plate reader</b> free? Read READ and STD near 630 nm and save each as CSV (Well,value).</li></ul>
+<h3>Compare, on the laptop</h3>
+<p>Photo to numbers: the photo command turns 1 top-down photo into per-well values (CSV: Well,value), 1 file for READ and 1 for STD. PHOTO1 is Run 1's best photo (.jpg or .heic), PHOTO2 Run 2's. Each X,Y is that well's pixel centre (A1, A12, H1 and H12 of READ; A1 and H1 of STD), read off the photo in any viewer that shows pixel coordinates. Then open the overlay: every ring must sit inside its well. With a plate reader instead, save its CSV files under the same names and skip the photo command.</p>
+<p>Run 1:</p><pre>python -m flexbench.photo PHOTO1 --a1 X,Y --a12 X,Y --h1 X,Y --h12 X,Y --std-a1 X,Y --std-h1 X,Y --out read1.csv --std-out std1.csv --overlay overlay1.bmp</pre><pre>python -m flexbench ingest --run-log run1.json --plate read1.csv --standard std1.csv --layout plate --out out/run1</pre>
+<p>Run 2:</p><pre>python -m flexbench.photo PHOTO2 --a1 X,Y --a12 X,Y --h1 X,Y --h12 X,Y --std-a1 X,Y --std-h1 X,Y --out read2.csv --std-out std2.csv --overlay overlay2.bmp</pre><pre>python -m flexbench ingest --run-log run2.json --plate read2.csv --standard std2.csv --layout deep_well --out out/run2</pre>
+<p>Each ingest prints predicted next to observed: robot time per step, fold per step, wells off plan, tips.</p>
+<p>Columns 1 to 3 of READ (1/2048 to 1/512 of D) are paler than STD's palest level (S8, 1/256): the standard does not reach them, so the dye fraction there is extrapolated, and a well that reads at or below the blank counts as off plan. Judge the robot first on columns 4 to 11.</p>
+<h2 id="s6">6 Check on site before starting</h2>
+<p>The protocols are written for the labware definitions named below. The plates you have stand in for them: clear Weysat 96-well plates for the Corning definition and the PEKYBIO 2 mL round U-bottom deep-well plate for the NEST one. Labware Position Check corrects where a plate sits, not how deep its wells are, so check the depth once before Run 1.</p>
+<p><b>Well-depth check.</b> With a ruler or caliper, measure one well of each item from the rim to the floor at its centre. The tip goes 1 mm above the floor the definition expects. If a real well is shallower than the definition, set <b>Raise heights (mm)</b> to the difference, rounded up to the next 0.5 mm, in the App's Parameters step, for both runs. If it is more than 3 mm shallower, do not run: that plate needs its own labware definition first. Deeper wells need no change.</p><ul>
+<li><b>Flat plates</b>: 4 (READ 1, READ 2, STD, 1 spare). Expected: Corning 96-well flat plate, 360 &micro;L <code>corning_96_wellplate_360ul_flat</code>. Definition well depth <b>10.67 mm</b>.</li>
+<li><b>Deep-well plate</b> DW: 1. Expected: NEST 96 deep-well plate, 2 mL <code>nest_96_wellplate_2ml_deep</code>. Definition well depth <b>38 mm</b>.</li>
+<li><b>Reservoir</b> RES: 1 per run (2), or 1 emptied between runs. Expected: NEST 12-well reservoir, 15 mL <code>nest_12_reservoir_15ml</code>. Definition well depth <b>26.85 mm</b>.</li>
+<li><b>Tips</b>: 3 full racks (1 for Run 1, 2 for Run 2; a repeat run needs its own) of Flex 200 &micro;L filter tips <code>opentrons_flex_96_filtertiprack_200ul</code>.</li>
+<li><b>Pipette</b>: Flex 8-Channel 1000 &micro;L <code>flex_8channel_1000</code>. Which mount? Set the parameter to match.</li>
+<li><b>Trash bin</b> in A3.</li>
+<li><b>Robot software</b> new enough for API 2.20 (Flex software 8.0 or later); the App says if not.</li>
+<li><b>Plate reader</b>: is one free? Absorbance near 630 nm, and does it take the READ plate?</li>
+<li><b>Hand pipettes</b>: P20, P200, P1000; a 10 mL serological pipette for RES and D. 9 tubes of 1.5 mL (S1 to S8, I), 1 tube of 15 mL (D).</li>
+<li><b>Cameras</b>: 1 for the side or front video, 1 for top-down photos, a stand, a white card or a light box big enough for 2 plates side by side.</li>
+<li><b>Laptop</b>: the project folder with its venv (section 5), on the robot's network for <code>robot pull</code>.</li>
+<li><b>Dye and water</b>: liquid blue food dye; water as in section 3.</li></ul>
+<h2 id="s7">7 Safety and stopping</h2><ul>
+<li>Hands out of the deck while the robot moves.</li>
+<li>Pause: in the App or on the touchscreen. Resume continues the run.</li>
+<li>Stop for good: Cancel run. It cannot be resumed.</li>
+<li>Tip missed, liquid outside a well, anything unexpected: Pause. Note the step: the last g-line (g001, g002, ...) in the run log. Photograph the deck. Cancel only if the run cannot go on.</li>
+<li>Water and food dye only. Gloves: the dye stains. Wipe spills with paper towel.</li>
+<li>Water results stay separate from any biology results. Never pool them.</li></ul>
+<p class="m foot">Built by <code>python -m flexbench.benchsheet</code> (flexbench 0.1.0) from the 2 dye plans and their protocol files. Change the plans, then rebuild; do not edit this page.</p>
+</main></body></html>

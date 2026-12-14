@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Replay eight simulated Flex protocol profiles and inspect commanded transfers, well heights and plate volumes.">
+<title>Protocol replay | Flex Assay Bench</title>
+<style>
+:root{color-scheme:light;--paper:#fbfcf6;--ink:#172f2b;--muted:#4a6259;--line:#bdcbc0;--green:#0d5945;--pale:#eff5ec;--orange:#975126}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--green);text-underline-offset:.18em}button,select,input{font:inherit}button,select{min-height:2.7rem;border:1px solid #9aafa0;border-radius:.35rem;background:#fff;color:var(--ink)}button{padding:.36rem .88rem;cursor:pointer}button:disabled{opacity:.46;cursor:default}select{width:min(100%,30rem);padding:.4rem 2rem .4rem .7rem}input[type=range]{width:100%;accent-color:var(--green);min-height:34px;margin:0}a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--orange);outline-offset:3px}[hidden]{display:none!important}.skip{position:fixed;left:-200vw;z-index:2;background:white;padding:.6rem}.skip:focus{left:.6rem;top:.5rem}.wrap{width:min(72rem,calc(100% - 2.75rem));margin-inline:auto}.mast{background:#f3f6ee;border-bottom:1px solid var(--line)}.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}.mast a{font-size:.93rem;font-weight:620}main{padding-block:2.6rem 3.5rem}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.12}h1{font-size:clamp(2.55rem,6vw,4.7rem);letter-spacing:-.055em;margin:0 0 .65rem}h2{font-size:clamp(1.55rem,3vw,2rem);margin:0 0 .5rem}p{margin:.45rem 0 1rem}.intro{max-width:67ch;color:var(--muted);font-size:1.06rem}.controls{margin:1.75rem 0 1.15rem;padding:1.2rem clamp(.8rem,3vw,1.6rem);border:1px solid var(--line);border-radius:.55rem;background:var(--pale)}.field{display:block;font-size:.92rem;font-weight:650;margin-bottom:.35rem}.steps{display:flex;align-items:baseline;justify-content:space-between;margin:.8rem 0 -.2rem}.count{font-variant-numeric:tabular-nums;font-weight:650}.buttons{display:flex;flex-wrap:wrap;gap:.45rem}.buttons button:nth-child(3){background:var(--green);color:white;border-color:var(--green);font-weight:620}.panels{display:grid;grid-template-columns:minmax(14rem,.7fr) minmax(0,1.4fr);gap:1rem;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:.55rem;padding:clamp(.9rem,2vw,1.4rem);min-width:0}.subtitle{font-size:.94rem;color:var(--muted);margin:0 0 .6rem}.op{font:650 1.30rem/1.2 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;margin:1rem 0 .65rem}.stage{font-size:.94rem;overflow-wrap:anywhere;color:var(--muted)}dl{margin:0}dl div{display:flex;align-items:baseline;justify-content:space-between;gap:.65rem;border-top:1px solid #d9e2db;padding:.42rem 0}dt{color:var(--muted);font-size:.91rem}dd{margin:0;text-align:right;font-weight:580;overflow-wrap:anywhere}.table-scroll{position:relative;overflow-x:auto}.plate{width:100%;min-width:29rem;table-layout:fixed;border-collapse:separate;border-spacing:0;text-align:center;font-variant-numeric:tabular-nums}.plate th,.plate td{padding:.15rem .08rem}.plate thead th{border-bottom:1px solid var(--line)}.plate th{font-size:.84rem}.plate th:first-child{width:2.4rem}.plate tbody td>span:first-child{display:block;width:clamp(1.15rem,2.1vw,1.7rem);aspect-ratio:1;border-radius:50%;margin:auto;border:1px solid #92aaa1;background:linear-gradient(to top,#4f9d95 0 var(--liquid),#edf3ee var(--liquid) 100%)}.plate thead .active,.plate tbody .active,.plate tfoot .active{background:#faead8}.plate .active>span:first-child{border:2px solid #99511e}.plate tfoot th,.plate tfoot td{border-top:1px solid var(--line);padding-top:.45rem;font-size:.82rem;white-space:nowrap}.plate tfoot td{font-family:ui-monospace,Menlo,monospace}.source{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}.source a{overflow-wrap:anywhere}.source details{color:var(--muted);font-size:.88rem;margin-top:.4rem}.source code{overflow-wrap:anywhere}.note{font-size:.92rem;color:var(--muted);margin:.8rem 0 0}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.failure{color:#823919}
+@media(max-width:800px){.panels{grid-template-columns:1fr}.well-panel{grid-row:1}.wrap{width:calc(100% - 1.7rem)}main{padding-top:1.7rem}}@media(max-width:400px){.buttons{gap:.25rem}.buttons button{padding:.35rem .6rem}.mast a{font-size:.84rem}}
+</style>
+</head>
+<body>
+<a href="#controls" class="skip">Skip to replay controls</a>
+<nav class="mast" aria-label="Project"><div class="wrap"><a href="../">Six-assay roadmap</a><a href="../../../twin/">Flex digital twin</a></div></nav>
+<main class="wrap">
+<h1>Protocol replay</h1>
+<p class="intro">Step through an Opentrons Flex simulation and watch the volume in plate B2 after each command. The volumes come from the protocol. Physical accuracy and assay results require independent measurements.</p>
+<noscript><p>Enable JavaScript to inspect the commands. The <a href="../">roadmap</a> includes the protocol files.</p></noscript>
+<p id="load-state" class="failure" role="status"></p>
+<section class="controls" id="controls" aria-label="Replay controls" hidden>
+<label for="profile" class="field">Protocol profile</label><select id="profile"></select>
+<div class="steps"><label for="step" class="field">Command</label><output id="position" for="step" class="count"></output></div>
+<input type="range" id="step" min="0" step="1" value="0">
+<div class="buttons"><button type="button" id="first">First</button><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button><button type="button" id="last">Final</button></div>
+</section>
+<div id="content" hidden>
+<div class="panels">
+<section class="panel" aria-labelledby="command-title"><h2 id="command-title">Engine command</h2>
+<div id="operation" class="op"></div><p id="stage" class="stage"></p>
+<dl id="metrics"></dl></section>
+<section class="panel well-panel" aria-labelledby="plate-title"><h2 id="plate-title">B2 plate</h2>
+<p class="subtitle" id="target">Volume per well, in &micro;L.</p>
+<div class="table-scroll" role="region" aria-label="Plate B2, scroll across all twelve columns" tabindex="0">
+<table id="plate" class="plate"><caption class="sr">Simulated volumes for eight rows by twelve columns. The bottom row gives the volume per well in each column.</caption>
+<thead><tr id="column-head"><th scope="col">Row</th></tr></thead><tbody id="wells"></tbody><tfoot><tr id="totals"><th scope="row">&micro;L</th></tr></tfoot></table>
+</div>
+<p class="note">Each eight-channel transfer addresses rows A through H together. The highlighted column identifies the current B2 well address.</p></section>
+</div>
+<div class="source">Protocol source &nbsp;<a id="source-link"></a><details><summary>Source SHA-256</summary><code id="hash"></code></details></div>
+</div>
+</main>
+<script src="replay.js"></script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const data = window.FLEX_REPLAYS;
+  if (!data || data.version !== 1 || !Array.isArray(data.profiles) || !data.profiles.length) {
+    byId('load-state').textContent = 'The replay data could not be loaded. Reload the page to try again.';
+    return;
+  }
+  const ncols = 12, columns = [], totals = [], wellCells = [];
+  const cell = (row, tag, text) => { const el = document.createElement(tag); el.textContent = text; row.append(el); return el; };
+  for (let col = 1; col <= ncols; col++) {
+    const header = cell(byId('column-head'), 'th', String(col)); header.scope = 'col'; columns.push(header);
+    totals.push(cell(byId('totals'), 'td',''));
+  }
+  for (const row of 'ABCDEFGH') {
+    const tr = document.createElement('tr');
+    byId('wells').append(tr); cell(tr, 'th', row).scope = 'row';
+    const cells = [];
+    for (let col = 0; col < ncols; col++) {
+      const td = cell(tr, 'td', ''), dot = document.createElement('span'), text = document.createElement('span');
+      dot.setAttribute('aria-hidden','true'); text.className = 'sr'; td.append(dot,text); cells.push({td,dot,text});
+    }
+    wellCells.push(cells);
+  }
+  const picker = byId('profile'), slider = byId('step'), format = n => Number.isFinite(n) ? String(Number(n.toFixed(3))) : '';
+  const getColumn = e => {
+    if (!e || e.slot !== 'B2') return -1;
+    const match = /^[A-H](1[0-2]|[1-9])$/.exec(e.well || ''); return match ? Number(match[1]) - 1 : -1;
+  };
+  let profile, frames, scale;
+  const sourceHref = src => {
+    if (/^https?:\/\//.test(src) || src.startsWith('../') || src.startsWith('./')) return src;
+    if (src.startsWith('operator-plan/')) return '../../../' + src;
+    return '../protocols/' + src.split('/').pop();
+  };
+  data.profiles.forEach((p, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = p.label; picker.append(o); });
+  function show(step) {
+    const total = profile.events.length;
+    step = Math.min(total, Math.max(0, step));
+    slider.value = String(step); slider.setAttribute('aria-valuetext', step + ' of ' + total);
+    byId('position').textContent = step + ' / ' + total;
+    byId('first').disabled = byId('previous').disabled = step === 0;
+    byId('last').disabled = byId('next').disabled = step === total;
+    const event = step ? profile.events[step - 1] : null, col = getColumn(event), v = frames[step];
+    byId('operation').textContent = event ? event.op : 'Starting plate';
+    byId('stage').textContent = event ? event.stage || '' : 'Initial volume includes any manual preload.';
+    const metrics = byId('metrics'); metrics.replaceChildren();
+    const metric = (name, val) => {
+      if (val === undefined || val === null || val === '') return;
+      const div = document.createElement('div'); cell(div, 'dt', name); cell(div, 'dd', String(val)); metrics.append(div);
+    };
+    const unit = (x, suffix) => typeof x === 'number' && Number.isFinite(x) ? format(x) + ' ' + suffix : undefined;
+    if (event) {
+      metric('Slot and well', [event.slot,event.well].filter(Boolean).join(' \u00b7 '));
+      metric(event.op === 'loadLiquid' ? 'Manual preload in well or trough' : 'Liquid per nozzle', unit(event.volume,'\u00b5L')); metric('Air push-out',unit(event.push,'\u00b5L'));
+      metric('Height above bottom',unit(event.height,'mm'));
+      metric('Tip capacity',typeof event.tip === 'number' ? unit(event.tip,'\u00b5L') : event.tip);
+      metric(event.op === 'waitForTasks' ? 'Scheduled sample offset' : 'Timer setting',unit(event.seconds,'s'));
+    }
+    byId('target').textContent = col < 0 ? 'Volume per well, in \u00b5L.' : 'Current B2 column ' + (col + 1) + '. Volume per well, in \u00b5L.';
+    columns.forEach((h, i) => {
+      const active = i === col, numeric = format(v[i]); h.classList.toggle('active',active);
+      totals[i].classList.toggle('active',active); totals[i].textContent = numeric;
+      wellCells.forEach((row, ridx) => {
+        const {td,dot,text} = row[i], label = 'ABCDEFGH'[ridx] + (i+1) + ', ' + numeric + ' \u00b5L';
+        td.classList.toggle('active',active); td.title = label; text.textContent = numeric + ' \u00b5L';
+        dot.style.setProperty('--liquid', Math.min(100,Math.max(0,100*v[i]/scale))+'%');
+      });
+    });
+  }
+  function selectProfile() {
+    profile = data.profiles[Number(picker.value)]; slider.max = String(profile.events.length);
+    let state = Array.from(profile.initial);
+    frames = [state];
+    for (const e of profile.events) {
+      const c = getColumn(e);
+      if (c >= 0 && (e.op === 'aspirate' || e.op === 'dispense') && Number.isFinite(e.volume)) {
+        state = state.slice(); state[c] += (e.op === 'dispense' ? 1 : -1)*e.volume;
+      }
+      frames.push(state);
+    }
+    scale = Math.max(1,...frames.map(f => Math.max(...f)));
+    const source = byId('source-link'); source.href = sourceHref(profile.source); source.textContent = profile.source.split('/').pop();
+    byId('hash').textContent = profile.source_sha256;
+    show(0);
+  }
+  picker.addEventListener('change',selectProfile); slider.addEventListener('input',() => show(Number(slider.value)));
+  byId('first').onclick = () => show(0); byId('last').onclick = () => show(profile.events.length);
+  byId('previous').onclick = () => show(Number(slider.value)-1); byId('next').onclick = () => show(Number(slider.value)+1);
+  selectProfile(); byId('controls').hidden = byId('content').hidden = false;
+})();
+</script>
+</body>
+</html>

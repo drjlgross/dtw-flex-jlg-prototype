@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flexbench"
+version = "0.1.0"
+description = "Opentrons Flex assay bench: IP-One, cAMP and beta-arrestin protocols, a seeded simulator, a digital twin and a benchmark for telling handling errors from genuine responses."
+authors = [{ name = "Di Hu" }]
+requires-python = ">=3.10"
+dependencies = [
+    "opentrons==10.1.0",
+    "numpy",
+    "scipy",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]   # 7+ reads the pythonpath setting below
+
+[tool.setuptools.packages.find]
+# flat layout: protocols/, twin/, bench/ and out/ are data folders, not packages
+include = ["flexbench", "flexbench.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "slow: runs opentrons_simulate or takes more than a few seconds (deselect with -m \"not slow\")",
+]

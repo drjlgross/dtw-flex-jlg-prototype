@@ -1,0 +1,76 @@
+{
+  "title": "Action envelope for liquid classes on the Flex 8-channel 1000 uL head",
+  "author": "Di Hu",
+  "version": 1,
+  "note": "Fixed limits that flexbench/envelope.py applies to every liquid class before the twin scores it or a protocol is written. A policy proposes; this file disposes. It is plain data and is never learned or tuned by training. source owner = a limit I set; source maker = the pipette's own limit in opentrons_shared_data 10.1.0; source draft = a conservative default that waits for the owner's confirmation.",
+  "global": {
+    "liquid_margin_mm": {
+      "value": 0.5, "source": "owner",
+      "reason": "The tip stays at least 0.5 mm under the liquid that is left after each aspirate, so it never draws air. Dilution wells set an upper limit on the aspirate height; troughs are loaded with enough dead volume for the chosen height."
+    },
+    "push_out_max_ul": {
+      "value": 79.52, "source": "maker",
+      "reason": "The plunger travels (blowout 76.5 mm - bottom 71.5 mm) x 15.904 uL/mm past the bottom position: no push-out can be larger."
+    },
+    "tip_fill_max": {
+      "value": 0.9, "source": "draft",
+      "reason": "A stroke plus its air gap, and a mix volume, fill at most 90 percent of the tip, so liquid never reaches the filter."
+    },
+    "mix_air_free": {
+      "value": true, "source": "draft",
+      "reason": "A mix never draws more than the liquid above the tip less the liquid margin, so it pumps no air into the well."
+    }
+  },
+  "plates": {
+    "plate96": {
+      "labware": "corning_96_wellplate_360ul_flat",
+      "asp_z_mm": {"min": 0.8, "max": 5.0, "source": "owner (minimum), draft (maximum)",
+                   "reason": "Never below 0.8 mm on a flat-bottom plate: closer, the tip seals on the bottom. Above 5 mm the tip leaves most of a 100 uL well behind."},
+      "disp_z_mm": {"min": 0.8, "max": 8.67, "source": "draft",
+                    "reason": "Not below 0.8 mm for the same reason as the aspirate; the tip end stays 2 mm inside the 10.67 mm well."},
+      "asp_flow_ul_s": {"min": 10.0, "max": 716.0, "source": "draft (minimum), maker (maximum)",
+                        "reason": "716 uL/s is the fastest default flow of this pipette with 200 and 1000 uL tips (478 uL/s with 50 uL tips, applied per tip). Below 10 uL/s a 100 uL stroke takes over 10 s."},
+      "disp_flow_ul_s": {"min": 10.0, "max": 716.0, "source": "draft (minimum), maker (maximum)",
+                         "reason": "As for the aspirate flow."},
+      "blowout_frac": {"min": 0.0, "max": 0.2, "source": "owner",
+                       "reason": "Push-out at most 20 percent of the stroke (and never past the plunger's 79.52 uL travel): more only blows air through the liquid."},
+      "prewet_cycles": {"min": 0, "max": 3, "source": "draft",
+                        "reason": "Pre-wetting past 3 cycles adds time and no further film."},
+      "mix_cycles": {"min": 0, "max": 5, "min_dilution": 2, "source": "owner (maximum), draft (dilution minimum)",
+                     "reason": "At most 5 mix cycles. A serial dilution always mixes at least twice: an unmixed carry is wrong by construction."},
+      "mix_frac": {"min": 0.2, "max": 0.8, "source": "draft",
+                   "reason": "Mix 20 to 80 percent of the well's volume, also limited by the tip and by the liquid above the tip."},
+      "delay_s": {"min": 0.0, "max": 2.0, "source": "owner",
+                  "reason": "Delays at most 2 s after each aspirate."},
+      "touch_tip": {"allowed": [false, true], "source": "draft",
+                    "reason": "Touch tip 1 mm below the rim, radius 1.0, 60 mm/s (fixed in lhproto): it only moves a hanging drop into the well it serves."},
+      "air_gap_ul": {"min": 0.0, "max": 20.0, "source": "draft",
+                     "reason": "Up to 20 uL of air after each aspirate, within the tip's 90 percent fill."}
+    },
+    "deep96": {
+      "labware": "nest_96_wellplate_2ml_deep",
+      "asp_z_mm": {"min": 1.0, "max": 5.0, "source": "draft",
+                   "reason": "The deep well narrows to a 2.6 mm floor over its last 1.7 mm: keep the orifice 1 mm up. Above 5 mm the tip leaves about 230 uL behind in every well."},
+      "disp_z_mm": {"min": 1.0, "max": 36.0, "source": "draft",
+                    "reason": "Not below 1 mm for the same reason as the aspirate; the tip end stays 2 mm inside the 38 mm well."},
+      "asp_flow_ul_s": {"min": 10.0, "max": 716.0, "source": "draft (minimum), maker (maximum)",
+                        "reason": "As for the 96-well plate."},
+      "disp_flow_ul_s": {"min": 10.0, "max": 716.0, "source": "draft (minimum), maker (maximum)",
+                         "reason": "As for the 96-well plate."},
+      "blowout_frac": {"min": 0.0, "max": 0.2, "source": "owner",
+                       "reason": "Push-out at most 20 percent of the stroke and never past the plunger's 79.52 uL travel."},
+      "prewet_cycles": {"min": 0, "max": 3, "source": "draft",
+                        "reason": "As for the 96-well plate."},
+      "mix_cycles": {"min": 0, "max": 5, "min_dilution": 2, "source": "owner (maximum), draft (dilution minimum)",
+                     "reason": "At most 5 mix cycles; a serial dilution always mixes at least twice."},
+      "mix_frac": {"min": 0.2, "max": 0.8, "source": "draft",
+                   "reason": "As for the 96-well plate."},
+      "delay_s": {"min": 0.0, "max": 2.0, "source": "owner",
+                  "reason": "Delays at most 2 s after each aspirate."},
+      "touch_tip": {"allowed": [false, true], "source": "draft",
+                    "reason": "As for the 96-well plate."},
+      "air_gap_ul": {"min": 0.0, "max": 20.0, "source": "draft",
+                     "reason": "As for the 96-well plate."}
+    }
+  }
+}

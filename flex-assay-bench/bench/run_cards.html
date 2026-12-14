@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flex assay bench | run cards</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#000;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;
+ font-size:15px;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:40px 20px 72px}
+h1{font-weight:300;font-size:28px;line-height:1.2;margin:0 0 8px}
+h2{font-weight:300;font-size:22px;line-height:1.25;margin:52px 0 6px;padding-top:18px;border-top:1px solid #ddd}
+h3{font-weight:400;font-size:16px;margin:20px 0 6px}
+p{margin:6px 0}
+b{font-weight:500}
+.m{color:#767676}
+.stop{border:1px solid #000;padding:10px 12px;margin:14px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:14px}
+th{font-weight:400;color:#767676;text-align:left;border-bottom:1px solid #ccc;padding:4px 8px 4px 0}
+td{padding:4px 8px 4px 0;border-bottom:1px solid #eee;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.deck{table-layout:fixed;margin:2px 0}
+table.deck td{border:1px solid #ccc;padding:5px 7px;height:52px;width:33.33%;font-size:13px}
+table.deck .s{display:block;font-size:12px;color:#767676}
+.side{font-size:12px;color:#767676;margin:2px 0}
+ol,ul{margin:6px 0;padding-left:22px}
+li{margin:4px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:12px;overflow-wrap:anywhere}
+.foot{margin-top:40px;font-size:12px}
+@page{size:auto;margin:12mm}
+@media print{
+ body{font-size:8.5pt;line-height:1.28}
+ main{max-width:none;padding:0}
+ h1{font-size:15pt}
+ h2{font-size:12.5pt;margin:0 0 3pt;padding-top:0;border-top:0}
+ h3{font-size:9.5pt;margin:6pt 0 2pt;break-after:avoid}
+ p{margin:2pt 0}
+ ol,ul{margin:2pt 0;padding-left:14pt}
+ li{margin:1pt 0}
+ table{font-size:8pt;margin:2pt 0 3pt}
+ th,td{padding:1pt 6pt 1pt 0}
+ table.deck td{height:auto;padding:2pt 4pt;font-size:7.5pt}
+ table.deck .s{display:inline;margin-right:3pt}
+ .side{font-size:7pt;margin:0}
+ .pair{display:flex;gap:14pt;align-items:flex-start}
+ .pair>div{flex:1 1 0;min-width:0}
+ .card{break-before:page}
+ li,tr,table.deck{break-inside:avoid}
+ code{font-size:7.5pt}
+ .stop{padding:4pt 6pt;margin:4pt 0}
+ .foot{margin-top:10pt}
+}
+</style></head><body><main>
+<h1>Run cards: the assay protocol files</h1>
+<p>One card per protocol file (8): deck, loads, tips, App steps, the operator's steps in order and the inputs still open. Printed (A4 or Letter), each card starts on a new page.</p>
+<p class="m">Built from the same plans as the protocol files. Robot times are SIMULATED by the timing model (untested). None of these files has run on a robot yet.</p>
+<ul><li><a href="#ip1_96_p1000">ip1_96_p1000.py</a></li><li><a href="#ip1_384_p50">ip1_384_p50.py</a></li><li><a href="#camp_gs_96_p1000">camp_gs_96_p1000.py</a></li><li><a href="#camp_gs_384_p50">camp_gs_384_p50.py</a></li><li><a href="#camp_gi_96_p1000">camp_gi_96_p1000.py</a></li><li><a href="#camp_gi_384_p50">camp_gi_384_p50.py</a></li><li><a href="#barr_96_p1000_day1">barr_96_p1000_day1.py</a></li><li><a href="#barr_96_p1000_day2">barr_96_p1000_day2.py</a></li></ul>
+<section class="card" id="ip1_96_p1000">
+<h2>IP-One (IP1) 96-well <span class="m">protocols/ip1_96_p1000.py</span></h2>
+<p class="m">HTRF IP-One Gq detection kit (Revvity 62IPAPEB/C/J); Revvity IP-One Gq manual, version 11, October 2025. opentrons_simulate passed (387 steps, opentrons 10.1.0); NOT yet run on a robot. About 19.2 min of robot motion (SIMULATED: timing model, untested), plus the pauses below.</p>
+<div class="pair"><div><h3>Deck</h3>
+<p class="side">Back of the robot</p><table class="deck">
+<tr><td><span class="s">A1</span> Tips 50 uL</td><td><span class="s">A2</span> Tips 50 uL</td><td><span class="s">A3</span> Trash</td></tr>
+<tr><td><span class="s">B1</span> Tips 200 uL</td><td><span class="s">B2</span> ASSAY (stand-in)</td><td><span class="s">B3</span> STD (stand-in)</td></tr>
+<tr><td><span class="s">C1</span> Tips 200 uL</td><td><span class="s">C2</span> DW (stand-in)</td><td><span class="s">C3</span> Tips 1000 uL</td></tr>
+<tr><td><span class="s">D1</span> SRC</td><td><span class="s">D2</span> RES</td><td><span class="s">D3</span> </td></tr>
+</table><p class="side">Front</p>
+</div><div><h3>Load</h3>
+<table><tr><th>Where</th><th>What</th><th class="n">uL</th><th>When</th></tr>
+<tr><td>RES A1</td><td>Stimulation Buffer 2 (1X)</td><td class="n">9150</td><td>before Start</td></tr>
+<tr><td>RES A2</td><td>Stimulation Buffer 2 (1X) + 1% DMSO (diluent)</td><td class="n">8950</td><td>before Start</td></tr>
+<tr><td>RES A3</td><td>cells in Stimulation Buffer 2 (1X); cells per well: operator input</td><td class="n">4050</td><td>at the add-cells pause</td></tr>
+<tr><td>RES A4</td><td>IP1 d2 reagent working solution (acceptor)</td><td class="n">2350</td><td>at the stimulate pause</td></tr>
+<tr><td>RES A5</td><td>IP1 Tb cryptate antibody working solution (donor)</td><td class="n">2600</td><td>at the stimulate pause</td></tr>
+<tr><td>RES A6</td><td>Lysis &amp; Detection Buffer (negative controls, instead of the acceptor)</td><td class="n">900</td><td>at the stimulate pause</td></tr>
+<tr><td>SRC A1</td><td>carbachol 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC B1</td><td>test-1 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC C1</td><td>test-2 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC D1</td><td>test-3 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC E1</td><td>carbachol 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC F1</td><td>test-1 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC G1</td><td>test-2 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC H1</td><td>test-3 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>DW A12-H12</td><td>standards Std0 (A12) to Std7 (H12), each</td><td class="n">273.3</td><td>during the last incubation (its pause says when)</td></tr>
+</table>
+<p class="m">Volumes include the dead volume; the loads cover Raise heights up to 0.5 mm. A little more is fine, never less. The App's liquid setup lists the same volumes.</p></div></div>
+<h3>Labware</h3><ul>
+<li><b>D1 SRC</b>: compound stocks (column 1) <code>nest_96_wellplate_100ul_pcr_full_skirt</code></li>
+<li><b>C2 DW</b>: dilution plate <code>nest_96_wellplate_2ml_deep</code>. STAND-IN: the PEKYBIO 2 mL round U-bottom deep-well plate in hand on the NEST 2 mL deep-well definition (a tapered square well): dead volumes and heights assume the NEST well, so use NEST plates or a measured definition for cell runs. The plan is computed for this 2 mL definition only: do not swap in a 1 mL or 500 uL deep-well plate</li>
+<li><b>D2 RES</b>: reagent reservoir <code>nest_12_reservoir_15ml</code></li>
+<li><b>B2 ASSAY</b>: assay plate <code>corning_96_wellplate_360ul_flat</code>. STAND-IN: a white solid 96-well plate, full area, 100 uL per well (the kit is sized for 384-well low volume or HTRF 96-well low volume plates at 20 uL; other formats need the cell density re-optimized for the well area (manual p6)), on the Corning 360 uL flat definition</li>
+<li><b>B3 STD</b>: HTRF standards plate <code>corning_96_wellplate_360ul_flat</code>. STAND-IN: a second white solid 96-well plate (HTRF standards) on the Corning 360 uL flat definition</li>
+<li>Every plate with A1 at the back left; RES with trough A1 on the left. Every other slot empty.</li></ul>
+<h3>Recipes</h3><ul><li><b>A1</b>: 1 volume Stimulation Buffer 2 (5X) + 4 volumes distilled water (manual p3); then mix (invert 10 times)</li><li><b>A2</b>: 89.5 uL DMSO + 8860.5 uL Stimulation Buffer 2 (1X) for 8950 uL: the same DMSO as the compound working solutions; then mix (invert 10 times)</li><li><b>A3</b>: CHO-K1 stably expressing human M1, resuspended in Stimulation Buffer 2 (1X)</li><li><b>A4</b>: each in its own vial: 1 volume reconstituted reagent + 5 volumes Lysis &amp; Detection Buffer 5 (1,000-test kit, 6X stocks), or + 19 volumes Lysis &amp; Detection Buffer 6 (20,000 and 100,000-test kits, 20X stocks) (manual p3); mix gently by inversion; working solutions keep up to 6 days at 2-8 C (manual p2)</li><li><b>A5</b>: each in its own vial: 1 volume reconstituted reagent + 5 volumes Lysis &amp; Detection Buffer 5 (1,000-test kit, 6X stocks), or + 19 volumes Lysis &amp; Detection Buffer 6 (20,000 and 100,000-test kits, 20X stocks) (manual p3); mix gently by inversion; working solutions keep up to 6 days at 2-8 C (manual p2); filter a cryptate working solution made from frozen stock before use (manual p2)</li><li><b>A6</b>: from the kit</li></ul>
+<h3>Standards</h3><ul><li>Std7: 50 uL reconstituted IP1 standard + 950 uL Stimulation Buffer 2 (1X) (manual p3); then mix</li><li>Std6 down to Std1, each from the one before: 100 uL + 300 uL Stimulation Buffer 2 (1X) (the manual's 50 + 150, times 2); mix each one (pipette up and down 5 times) before taking from it</li><li>Std0: 300 uL Stimulation Buffer 2 (1X)</li><li>Load 273.3 uL of each into the dilution plate's column 12: Std0 in A12 down to Std7 in H12</li></ul>
+<h3>Tips</h3><p>Full racks in A1 (50 uL), A2 (50 uL), B1 (200 uL), C1 (200 uL), C3 (1000 uL). This file uses 1 column of 1000 uL, 13 columns of 200 uL, 16 columns of 50 uL; every type keeps a spare column.</p>
+<h3>Before Start: well-depth check</h3><p>With a ruler or caliper, measure one well of each plate from the rim to the floor at its centre (definition depths: SRC 14.78 mm; DW 38 mm; ASSAY 10.67 mm; STD 10.67 mm). The tip goes 1 mm above the floor the definition expects. If a well is shallower than its definition by up to 0.5 mm, set Raise heights (mm) to the difference, rounded up to the next 0.5 mm. If it is more than 0.5 mm shallower, do not run this file, water or cells: that plate needs its own labware definition first (or, for a 96-well plate that is shallower all over, a plan built with a larger max_lift_mm, which raises every dead volume). Deeper wells need no change.</p>
+<h3>Opentrons App</h3><ol><li>Import <code>protocols/ip1_96_p1000.py</code> and set up the run on the Flex.</li><li>Runtime parameters: <b>Pipette mount</b> = the side the pipette is on. <b>Raise heights (mm)</b> = 0, or the depth-check value (0 to 0.5 mm). Skip pauses is not offered.</li><li>Place the labware as in the deck grid (plates empty, tip racks full, every lid off). Run Labware Position Check.</li><li>Load what the table says before Start. Keep the rest for its pause.</li><li>Say <b>PRACTICE</b> or <b>REAL</b> out loud, then press Start. Write down the clock time.</li></ol>
+<h3>Operator steps <span class="m">(robot times SIMULATED: timing model, untested)</span></h3><ol>
+<li><b>add-cells</b> <span class="m">(pause after about 7.2 min of robot motion)</span>: <ol type="a"><li>Add the cells now, in Stimulation Buffer 2 (1X), at the density you chose (cells per well is an operator input: the manual says to optimize it).</li><li>Resuspend them gently and pour 4050 uL into reservoir A3 (slot D2).</li><li>Resume at once: cells settle, so the robot mixes the trough before every second stroke.</li></ol></li>
+<li><b>stimulate</b> <span class="m">(pause after about 14.3 min of robot motion)</span>: <span class="m">Off the deck: 60 min (37 C).</span> <ol type="a"><li>Seal the assay plate, take it off B2 and incubate it 60 min at 37 C (manual p5: 30 min to 2 h, to optimize).</li><li>While it incubates, pour the detection reagents into reservoir D2: A4: 2350 uL IP1 d2 reagent working solution (acceptor); A5: 2600 uL IP1 Tb cryptate antibody working solution (donor); A6: 900 uL Lysis &amp; Detection Buffer (negative controls, instead of the acceptor).</li><li>Filter a cryptate working solution made from frozen stock before use (manual p2).</li><li>Load the standards into column 12 of the dilution plate (C2): 273.3 uL of each, Std0 in A12 down to Std7 in H12.</li><li>Then remove the seal, put the plate back in B2 with A1 at the back left, and resume.</li></ol></li>
+<li><b>detect</b> <span class="m">(pause after about 19.2 min of robot motion)</span>: <span class="m">Off the deck: 60 min (room temperature).</span> <ol type="a"><li>Put the lid on the assay plate and the standards plate (B3) and leave them 60 min at room temperature (manual p5).</li><li>Then take the lids off and read HTRF at 665 nm and 620 nm.</li><li>Resume to end the run.</li></ol></li>
+<li>Save the run log from the App (Download run log) next to this run's files.</li></ol>
+<h3>Operator inputs</h3><ul><li><b>cells per well</b>: OPEN <span class="m">(the manual: optimize so basal and stimulated signals fall between the standard curve's IC10 and IC90; the kit is sized for 384-well low volume or HTRF 96-well low volume plates at 20 uL; other formats need the cell density re-optimized for the well area (manual p6))</span></li><li><b>stimulation (min)</b>: 60 <span class="m">(manual p5: 30 min to 2 h, to optimize)</span></li><li><b>carbachol top dose (uM)</b>: 10 <span class="m">(open call: check the cell line's EC50 first; at an EC50 of 1 uM, a 10 uM top reaches about 90 percent of the maximum)</span></li></ul>
+<p class="m">Raise heights (mm): 0 to 0.5 in 0.5 mm steps; the loads cover Raise heights up to 0.5 mm. Leave it at 0 unless a stand-in well is shallower than its definition. Mixes run as aspirate and dispense pairs with push-out 0 in the liquid (pip.mix at apiLevel 2.20 pushes out on its last dispense; final_push_out needs apiLevel 2.24).</p>
+<h3>Open checks</h3><ul><li><b>cells per well set</b> <span class="m">(warn)</span>: operator input: the manual: optimize so basal and stimulated signals fall between the standard curve's IC10 and IC90; the kit is sized for 384-well low volume or HTRF 96-well low volume plates at 20 uL; other formats need the cell density re-optimized for the well area (manual p6). Set Config.cells_per_well to record it in the plan and on the A3 label</li></ul>
+</section>
+<section class="card" id="ip1_384_p50">
+<h2>IP-One (IP1) 384-well <span class="m">protocols/ip1_384_p50.py</span></h2>
+<p class="m">HTRF IP-One Gq detection kit (Revvity 62IPAPEB/C/J); Revvity IP-One Gq manual, version 11, October 2025. opentrons_simulate passed (590 steps, opentrons 10.1.0); NOT yet run on a robot. About 27.2 min of robot motion (SIMULATED: timing model, untested), plus the pauses below.</p>
+<p class="stop"><b>WATER RUNS ONLY, on a standard-depth Corning 384 flat plate: the kits' low-volume plate needs a measured definition first.</b> Water runs only on a standard-depth Corning 384 flat plate (3640, 3662, 3680, 3700, 3701 or 3702). Never put the kits' low-volume plate on this file before it has a measured definition: its floor is higher, so the tips would hit it.</p>
+<div class="pair"><div><h3>Deck</h3>
+<p class="side">Back of the robot</p><table class="deck">
+<tr><td><span class="s">A1</span> Tips 50 uL</td><td><span class="s">A2</span> Tips 50 uL</td><td><span class="s">A3</span> Trash</td></tr>
+<tr><td><span class="s">B1</span> Tips 50 uL</td><td><span class="s">B2</span> ASSAY 384 (stand-in)</td><td><span class="s">B3</span> </td></tr>
+<tr><td><span class="s">C1</span> </td><td><span class="s">C2</span> DW (stand-in)</td><td><span class="s">C3</span> </td></tr>
+<tr><td><span class="s">D1</span> SRC</td><td><span class="s">D2</span> RES</td><td><span class="s">D3</span> </td></tr>
+</table><p class="side">Front</p>
+</div><div><h3>Load</h3>
+<table><tr><th>Where</th><th>What</th><th class="n">uL</th><th>When</th></tr>
+<tr><td>RES A1</td><td>Stimulation Buffer 2 (1X)</td><td class="n">2400</td><td>before Start</td></tr>
+<tr><td>RES A2</td><td>Stimulation Buffer 2 (1X) + 1% DMSO (diluent)</td><td class="n">7200</td><td>before Start</td></tr>
+<tr><td>RES A3</td><td>cells in Stimulation Buffer 2 (1X); cells per well: operator input</td><td class="n">2050</td><td>at the add-cells pause</td></tr>
+<tr><td>RES A4</td><td>IP1 d2 reagent working solution (acceptor)</td><td class="n">1300</td><td>at the stimulate pause</td></tr>
+<tr><td>RES A5</td><td>IP1 Tb cryptate antibody working solution (donor)</td><td class="n">1400</td><td>at the stimulate pause</td></tr>
+<tr><td>RES A6</td><td>Lysis &amp; Detection Buffer (negative controls, instead of the acceptor)</td><td class="n">750</td><td>at the stimulate pause</td></tr>
+<tr><td>SRC A1</td><td>carbachol 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC B1</td><td>test-1 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC C1</td><td>test-2 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC D1</td><td>test-3 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC E1</td><td>carbachol 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC F1</td><td>test-1 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC G1</td><td>test-2 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC H1</td><td>test-3 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>DW A12-H12</td><td>standards Std0 (A12) to Std7 (H12), each</td><td class="n">119.3</td><td>during the last incubation (its pause says when)</td></tr>
+</table>
+<p class="m">Volumes include the dead volume; the loads cover Raise heights up to 0.5 mm. A little more is fine, never less. The App's liquid setup lists the same volumes.</p></div></div>
+<h3>Labware</h3><ul>
+<li><b>D1 SRC</b>: compound stocks (column 1) <code>nest_96_wellplate_100ul_pcr_full_skirt</code></li>
+<li><b>C2 DW</b>: dilution plate <code>nest_96_wellplate_2ml_deep</code>. STAND-IN: the PEKYBIO 2 mL round U-bottom deep-well plate in hand on the NEST 2 mL deep-well definition (a tapered square well): dead volumes and heights assume the NEST well, so use NEST plates or a measured definition for cell runs. The plan is computed for this 2 mL definition only: do not swap in a 1 mL or 500 uL deep-well plate</li>
+<li><b>D2 RES</b>: reagent reservoir <code>nest_12_reservoir_15ml</code></li>
+<li><b>B2 ASSAY 384</b>: assay plate (384) <code>corning_384_wellplate_112ul_flat</code>. STAND-IN: a standard-depth Corning 384 flat plate that matches the definition (3640, 3662, 3680, 3700, 3701 or 3702). The kits' 384-well low-volume white plate (e.g. Greiner 784075) has a higher floor and narrower wells: never put it here before it has a measured definition, or the tips will hit its floor. WATER RUNS ONLY until a measured definition replaces it</li>
+<li>Every plate with A1 at the back left; RES with trough A1 on the left. Every other slot empty.</li></ul>
+<h3>Recipes</h3><ul><li><b>A1</b>: 1 volume Stimulation Buffer 2 (5X) + 4 volumes distilled water (manual p3); then mix (invert 10 times)</li><li><b>A2</b>: 72 uL DMSO + 7128 uL Stimulation Buffer 2 (1X) for 7200 uL: the same DMSO as the compound working solutions; then mix (invert 10 times)</li><li><b>A3</b>: CHO-K1 stably expressing human M1, resuspended in Stimulation Buffer 2 (1X)</li><li><b>A4</b>: each in its own vial: 1 volume reconstituted reagent + 5 volumes Lysis &amp; Detection Buffer 5 (1,000-test kit, 6X stocks), or + 19 volumes Lysis &amp; Detection Buffer 6 (20,000 and 100,000-test kits, 20X stocks) (manual p3); mix gently by inversion; working solutions keep up to 6 days at 2-8 C (manual p2)</li><li><b>A5</b>: each in its own vial: 1 volume reconstituted reagent + 5 volumes Lysis &amp; Detection Buffer 5 (1,000-test kit, 6X stocks), or + 19 volumes Lysis &amp; Detection Buffer 6 (20,000 and 100,000-test kits, 20X stocks) (manual p3); mix gently by inversion; working solutions keep up to 6 days at 2-8 C (manual p2); filter a cryptate working solution made from frozen stock before use (manual p2)</li><li><b>A6</b>: from the kit</li></ul>
+<h3>Standards</h3><ul><li>Std7: 50 uL reconstituted IP1 standard + 950 uL Stimulation Buffer 2 (1X) (manual p3); then mix</li><li>Std6 down to Std1, each from the one before: 50 uL + 150 uL Stimulation Buffer 2 (1X) (the manual's 50 + 150); mix each one (pipette up and down 5 times) before taking from it</li><li>Std0: 150 uL Stimulation Buffer 2 (1X)</li><li>Load 119.3 uL of each into the dilution plate's column 12: Std0 in A12 down to Std7 in H12</li></ul>
+<h3>Tips</h3><p>Full racks in A1 (50 uL), A2 (50 uL), B1 (50 uL). This file uses 30 columns of 50 uL; every type keeps a spare column.</p>
+<h3>Before Start: well-depth check</h3><p>With a ruler or caliper, measure one well of each plate from the rim to the floor at its centre (definition depths: SRC 14.78 mm; DW 38 mm; ASSAY 384 11.43 mm). The tip goes 1 mm above the floor the definition expects. If a well is shallower than its definition by up to 0.5 mm, set Raise heights (mm) to the difference, rounded up to the next 0.5 mm. If it is more than 0.5 mm shallower, do not run this file, water or cells: that plate needs its own labware definition first (or, for a 96-well plate that is shallower all over, a plan built with a larger max_lift_mm, which raises every dead volume). Deeper wells need no change.</p>
+<h3>Opentrons App</h3><ol><li>Import <code>protocols/ip1_384_p50.py</code> and set up the run on the Flex.</li><li>Runtime parameters: <b>Pipette mount</b> = the side the pipette is on. <b>Raise heights (mm)</b> = 0, or the depth-check value (0 to 0.5 mm). Skip pauses is not offered.</li><li>Place the labware as in the deck grid (plates empty, tip racks full, every lid off). Run Labware Position Check.</li><li>Load what the table says before Start. Keep the rest for its pause.</li><li>Say <b>PRACTICE</b> or <b>REAL</b> out loud, then press Start. Write down the clock time.</li></ol>
+<h3>Operator steps <span class="m">(robot times SIMULATED: timing model, untested)</span></h3><ol>
+<li><b>add-cells</b> <span class="m">(pause after about 11.6 min of robot motion)</span>: <ol type="a"><li>Add the cells now, in Stimulation Buffer 2 (1X), at the density you chose (cells per well is an operator input: the manual says to optimize it).</li><li>Resuspend them gently and pour 2050 uL into reservoir A3 (slot D2).</li><li>Resume at once: cells settle, so the robot mixes the trough before every second stroke.</li></ol></li>
+<li><b>stimulate</b> <span class="m">(pause after about 20.1 min of robot motion)</span>: <span class="m">Off the deck: 60 min (37 C).</span> <ol type="a"><li>Seal the assay plate, take it off B2 and incubate it 60 min at 37 C (manual p5: 30 min to 2 h, to optimize).</li><li>While it incubates, pour the detection reagents into reservoir D2: A4: 1300 uL IP1 d2 reagent working solution (acceptor); A5: 1400 uL IP1 Tb cryptate antibody working solution (donor); A6: 750 uL Lysis &amp; Detection Buffer (negative controls, instead of the acceptor).</li><li>Filter a cryptate working solution made from frozen stock before use (manual p2).</li><li>Load the standards into column 12 of the dilution plate (C2): 119.3 uL of each, Std0 in A12 down to Std7 in H12.</li><li>Then remove the seal, put the plate back in B2 with A1 at the back left, and resume.</li></ol></li>
+<li><b>detect</b> <span class="m">(pause after about 27.2 min of robot motion)</span>: <span class="m">Off the deck: 60 min (room temperature).</span> <ol type="a"><li>Put the lid on the assay plate (it holds the standards too) and leave it 60 min at room temperature (manual p5).</li><li>Then take the lid off and read HTRF at 665 nm and 620 nm.</li><li>Resume to end the run.</li></ol></li>
+<li>Save the run log from the App (Download run log) next to this run's files.</li></ol>
+<h3>Operator inputs</h3><ul><li><b>cells per well</b>: OPEN <span class="m">(the manual: optimize so basal and stimulated signals fall between the standard curve's IC10 and IC90)</span></li><li><b>stimulation (min)</b>: 60 <span class="m">(manual p5: 30 min to 2 h, to optimize)</span></li><li><b>carbachol top dose (uM)</b>: 10 <span class="m">(open call: check the cell line's EC50 first; at an EC50 of 1 uM, a 10 uM top reaches about 90 percent of the maximum)</span></li></ul>
+<p class="m">Raise heights (mm): 0 to 0.5 in 0.5 mm steps; the loads cover Raise heights up to 0.5 mm. Leave it at 0 unless a stand-in well is shallower than its definition. Mixes run as aspirate and dispense pairs with push-out 0 in the liquid (pip.mix at apiLevel 2.20 pushes out on its last dispense; final_push_out needs apiLevel 2.24).</p>
+<h3>Open checks</h3><ul><li><b>no stroke near the pipette minimum</b> <span class="m">(warn)</span>: strokes under 5 uL run in the 50 uL pipette's low-volume mode, with a wider accuracy spec (Flex 8-channel 50 uL at 1 uL: 8% CV): [2.0, 3.0]</li><li><b>cells per well set</b> <span class="m">(warn)</span>: operator input: the manual: optimize so basal and stimulated signals fall between the standard curve's IC10 and IC90. Set Config.cells_per_well to record it in the plan and on the A3 label</li><li><b>384 low-volume plate: measured definition for cells</b> <span class="m">(warn)</span>: corning_384_wellplate_112ul_flat is a standard-volume plate; the kits' low-volume plate needs a measured definition before any run, water or cells. Water runs only on a standard-depth Corning 384 flat plate that matches the definition</li></ul>
+</section>
+<section class="card" id="camp_gs_96_p1000">
+<h2>cAMP Gs 96-well <span class="m">protocols/camp_gs_96_p1000.py</span></h2>
+<p class="m">HTRF cAMP Gs Dynamic kit (Revvity 62AM4PEB/C/J); Revvity cAMP Gs Dynamic manual, version 11, October 2025. opentrons_simulate passed (396 steps, opentrons 10.1.0); NOT yet run on a robot. About 19.4 min of robot motion (SIMULATED: timing model, untested), plus the pauses below.</p>
+<div class="pair"><div><h3>Deck</h3>
+<p class="side">Back of the robot</p><table class="deck">
+<tr><td><span class="s">A1</span> Tips 50 uL</td><td><span class="s">A2</span> Tips 50 uL</td><td><span class="s">A3</span> Trash</td></tr>
+<tr><td><span class="s">B1</span> Tips 200 uL</td><td><span class="s">B2</span> ASSAY (stand-in)</td><td><span class="s">B3</span> STD (stand-in)</td></tr>
+<tr><td><span class="s">C1</span> Tips 200 uL</td><td><span class="s">C2</span> DW (stand-in)</td><td><span class="s">C3</span> Tips 1000 uL</td></tr>
+<tr><td><span class="s">D1</span> SRC</td><td><span class="s">D2</span> RES</td><td><span class="s">D3</span> </td></tr>
+</table><p class="side">Front</p>
+</div><div><h3>Load</h3>
+<table><tr><th>Where</th><th>What</th><th class="n">uL</th><th>When</th></tr>
+<tr><td>RES A1</td><td>Stimulation Buffer 1 + IBMX 0.5 mM</td><td class="n">9600</td><td>before Start</td></tr>
+<tr><td>RES A2</td><td>Stimulation Buffer 1 + IBMX 0.5 mM + 1% DMSO (diluent)</td><td class="n">8100</td><td>before Start</td></tr>
+<tr><td>RES A3</td><td>cells in Stimulation Buffer 1 + IBMX 0.5 mM; cells per well: operator input</td><td class="n">3100</td><td>at the add-cells pause</td></tr>
+<tr><td>RES A4</td><td>cAMP-d2 working solution (acceptor)</td><td class="n">3500</td><td>at the stimulate pause</td></tr>
+<tr><td>RES A5</td><td>anti-cAMP Eu cryptate working solution (donor)</td><td class="n">3900</td><td>at the stimulate pause</td></tr>
+<tr><td>RES A6</td><td>Lysis &amp; Detection Buffer (negative controls, instead of the acceptor)</td><td class="n">1100</td><td>at the stimulate pause</td></tr>
+<tr><td>SRC A1</td><td>isoproterenol 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC B1</td><td>test-1 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC C1</td><td>test-2 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC D1</td><td>test-3 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC E1</td><td>isoproterenol 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC F1</td><td>test-1 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC G1</td><td>test-2 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC H1</td><td>test-3 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>DW A12-H12</td><td>standards Std0 (A12) to Std7 (H12), each</td><td class="n">138.3</td><td>during the last incubation (its pause says when)</td></tr>
+</table>
+<p class="m">Volumes include the dead volume; the loads cover Raise heights up to 0.5 mm. A little more is fine, never less. The App's liquid setup lists the same volumes.</p></div></div>
+<h3>Labware</h3><ul>
+<li><b>D1 SRC</b>: compound stocks (column 1) <code>nest_96_wellplate_100ul_pcr_full_skirt</code></li>
+<li><b>C2 DW</b>: dilution plate <code>nest_96_wellplate_2ml_deep</code>. STAND-IN: the PEKYBIO 2 mL round U-bottom deep-well plate in hand on the NEST 2 mL deep-well definition (a tapered square well): dead volumes and heights assume the NEST well, so use NEST plates or a measured definition for cell runs. The plan is computed for this 2 mL definition only: do not swap in a 1 mL or 500 uL deep-well plate</li>
+<li><b>D2 RES</b>: reagent reservoir <code>nest_12_reservoir_15ml</code></li>
+<li><b>B2 ASSAY</b>: assay plate <code>corning_96_wellplate_360ul_flat</code>. STAND-IN: a white solid 96-well plate, full area, 100 uL per well (the manual's 96 format is the half-area well at 100 uL (manual p7); cell density depends on the well), on the Corning 360 uL flat definition</li>
+<li><b>B3 STD</b>: HTRF standards plate <code>corning_96_wellplate_360ul_flat</code>. STAND-IN: a second white solid 96-well plate (HTRF standards) on the Corning 360 uL flat definition</li>
+<li>Every plate with A1 at the back left; RES with trough A1 on the left. Every other slot empty.</li></ul>
+<h3>Recipes</h3><ul><li><b>A1</b>: 1 volume Stimulation Buffer 1 (5X) + 4 volumes distilled water (manual p3); then 1 uL IBMX 500 mM (in DMSO) per mL, just before use (manual p2-p3: 40 uL + 39,960 uL); then mix (invert 10 times)</li><li><b>A2</b>: 81 uL DMSO + 8019 uL Stimulation Buffer 1 + IBMX 0.5 mM for 8100 uL: the same DMSO as the compound working solutions; then mix (invert 10 times)</li><li><b>A3</b>: HEK293 (endogenous ADRB2) or a stable ADRB2 line, resuspended in Stimulation Buffer 1 + IBMX 0.5 mM</li><li><b>A4</b>: each conjugate in its own vial: 1 volume reconstituted reagent + 4 volumes Lysis &amp; Detection Buffer 1 (1,000-test kit, 5X stocks), or + 19 volumes Lysis &amp; Detection Buffer 2 (20,000 and 100,000-test kits, 20X stocks) (manual p2-p3); mix gently by inversion; working solutions: 2-8 C, use within 24 h, do not freeze (manual p2)</li><li><b>A5</b>: each conjugate in its own vial: 1 volume reconstituted reagent + 4 volumes Lysis &amp; Detection Buffer 1 (1,000-test kit, 5X stocks), or + 19 volumes Lysis &amp; Detection Buffer 2 (20,000 and 100,000-test kits, 20X stocks) (manual p2-p3); mix gently by inversion; working solutions: 2-8 C, use within 24 h, do not freeze (manual p2); filter a cryptate working solution made from frozen stock before use (manual p2)</li><li><b>A6</b>: from the kit</li></ul>
+<h3>Standards</h3><ul><li>Std7: the reconstituted cAMP standard (volume on the vial label); it must give 198.3 uL (manual p4); then mix</li><li>Std6 down to Std1, each from the one before: 60 uL + 180 uL Stimulation Buffer 1 + IBMX 0.5 mM (the manual's 20 + 60, times 3); mix each one (pipette up and down 5 times) before taking from it</li><li>Std0: 180 uL Stimulation Buffer 1 + IBMX 0.5 mM</li><li>Load 138.3 uL of each into the dilution plate's column 12: Std0 in A12 down to Std7 in H12</li></ul>
+<h3>Tips</h3><p>Full racks in A1 (50 uL), A2 (50 uL), B1 (200 uL), C1 (200 uL), C3 (1000 uL). This file uses 1 column of 1000 uL, 12 columns of 200 uL, 18 columns of 50 uL; every type keeps a spare column.</p>
+<h3>Before Start: well-depth check</h3><p>With a ruler or caliper, measure one well of each plate from the rim to the floor at its centre (definition depths: SRC 14.78 mm; DW 38 mm; ASSAY 10.67 mm; STD 10.67 mm). The tip goes 1 mm above the floor the definition expects. If a well is shallower than its definition by up to 0.5 mm, set Raise heights (mm) to the difference, rounded up to the next 0.5 mm. If it is more than 0.5 mm shallower, do not run this file, water or cells: that plate needs its own labware definition first (or, for a 96-well plate that is shallower all over, a plan built with a larger max_lift_mm, which raises every dead volume). Deeper wells need no change.</p>
+<h3>Opentrons App</h3><ol><li>Import <code>protocols/camp_gs_96_p1000.py</code> and set up the run on the Flex.</li><li>Runtime parameters: <b>Pipette mount</b> = the side the pipette is on. <b>Raise heights (mm)</b> = 0, or the depth-check value (0 to 0.5 mm). Skip pauses is not offered.</li><li>Place the labware as in the deck grid (plates empty, tip racks full, every lid off). Run Labware Position Check.</li><li>Load what the table says before Start. Keep the rest for its pause.</li><li>Say <b>PRACTICE</b> or <b>REAL</b> out loud, then press Start. Write down the clock time.</li></ol>
+<h3>Operator steps <span class="m">(robot times SIMULATED: timing model, untested)</span></h3><ol>
+<li><b>add-cells</b> <span class="m">(pause after about 6.8 min of robot motion)</span>: <ol type="a"><li>Add the cells now, in Stimulation Buffer 1 + IBMX 0.5 mM, at the density you chose (cells per well is an operator input: the manual says to optimize it).</li><li>Resuspend them gently and pour 3100 uL into reservoir A3 (slot D2).</li><li>Resume at once: cells settle, so the robot mixes the trough before every second stroke.</li></ol></li>
+<li><b>stimulate</b> <span class="m">(pause after about 13.7 min of robot motion)</span>: <span class="m">Off the deck: 30 min (37 C).</span> <ol type="a"><li>Seal the assay plate, take it off B2 and incubate it 30 min at 37 C (manual p6: the appropriate time; 30 min is a starting point).</li><li>While it incubates, pour the detection reagents into reservoir D2: A4: 3500 uL cAMP-d2 working solution (acceptor); A5: 3900 uL anti-cAMP Eu cryptate working solution (donor); A6: 1100 uL Lysis &amp; Detection Buffer (negative controls, instead of the acceptor).</li><li>Filter a cryptate working solution made from frozen stock before use (manual p2).</li><li>Load the standards into column 12 of the dilution plate (C2): 138.3 uL of each, Std0 in A12 down to Std7 in H12.</li><li>Then remove the seal, put the plate back in B2 with A1 at the back left, and resume.</li></ol></li>
+<li><b>detect</b> <span class="m">(pause after about 19.4 min of robot motion)</span>: <span class="m">Off the deck: 60 min (room temperature).</span> <ol type="a"><li>Seal the assay plate and the standards plate (B3) and leave them 60 min at room temperature (manual p6).</li><li>Then remove the seals and read HTRF at 665 nm and 620 nm.</li><li>Resume to end the run.</li></ol></li>
+<li>Save the run log from the App (Download run log) next to this run's files.</li></ol>
+<h3>Operator inputs</h3><ul><li><b>cells per well</b>: OPEN <span class="m">(the manual: optimize so basal and stimulated signals fall between the standard curve's IC10 and IC90; the manual's 96 format is the half-area well at 100 uL (manual p7); cell density depends on the well)</span></li><li><b>stimulation (min)</b>: 30 <span class="m">(manual p6: the appropriate time; 30 min is a starting point)</span></li></ul>
+<p class="m">Raise heights (mm): 0 to 0.5 in 0.5 mm steps; the loads cover Raise heights up to 0.5 mm. Leave it at 0 unless a stand-in well is shallower than its definition. Mixes run as aspirate and dispense pairs with push-out 0 in the liquid (pip.mix at apiLevel 2.20 pushes out on its last dispense; final_push_out needs apiLevel 2.24).</p>
+<h3>Open checks</h3><ul><li><b>cells per well set</b> <span class="m">(warn)</span>: operator input: the manual: optimize so basal and stimulated signals fall between the standard curve's IC10 and IC90; the manual's 96 format is the half-area well at 100 uL (manual p7); cell density depends on the well. Set Config.cells_per_well to record it in the plan and on the A3 label</li></ul>
+</section>
+<section class="card" id="camp_gs_384_p50">
+<h2>cAMP Gs 384-well <span class="m">protocols/camp_gs_384_p50.py</span></h2>
+<p class="m">HTRF cAMP Gs Dynamic kit (Revvity 62AM4PEB/C/J); Revvity cAMP Gs Dynamic manual, version 11, October 2025. opentrons_simulate passed (600 steps, opentrons 10.1.0); NOT yet run on a robot. About 27.7 min of robot motion (SIMULATED: timing model, untested), plus the pauses below.</p>
+<p class="stop"><b>WATER RUNS ONLY, on a standard-depth Corning 384 flat plate: the kits' low-volume plate needs a measured definition first.</b> Water runs only on a standard-depth Corning 384 flat plate (3640, 3662, 3680, 3700, 3701 or 3702). Never put the kits' low-volume plate on this file before it has a measured definition: its floor is higher, so the tips would hit it.</p>
+<div class="pair"><div><h3>Deck</h3>
+<p class="side">Back of the robot</p><table class="deck">
+<tr><td><span class="s">A1</span> Tips 50 uL</td><td><span class="s">A2</span> Tips 50 uL</td><td><span class="s">A3</span> Trash</td></tr>
+<tr><td><span class="s">B1</span> Tips 50 uL</td><td><span class="s">B2</span> ASSAY 384 (stand-in)</td><td><span class="s">B3</span> </td></tr>
+<tr><td><span class="s">C1</span> </td><td><span class="s">C2</span> DW (stand-in)</td><td><span class="s">C3</span> </td></tr>
+<tr><td><span class="s">D1</span> SRC</td><td><span class="s">D2</span> RES</td><td><span class="s">D3</span> </td></tr>
+</table><p class="side">Front</p>
+</div><div><h3>Load</h3>
+<table><tr><th>Where</th><th>What</th><th class="n">uL</th><th>When</th></tr>
+<tr><td>RES A1</td><td>Stimulation Buffer 1 + IBMX 0.5 mM</td><td class="n">2500</td><td>before Start</td></tr>
+<tr><td>RES A2</td><td>Stimulation Buffer 1 + IBMX 0.5 mM + 1% DMSO (diluent)</td><td class="n">6750</td><td>before Start</td></tr>
+<tr><td>RES A3</td><td>cells in Stimulation Buffer 1 + IBMX 0.5 mM; cells per well: operator input</td><td class="n">1700</td><td>at the add-cells pause</td></tr>
+<tr><td>RES A4</td><td>cAMP-d2 working solution (acceptor)</td><td class="n">1700</td><td>at the stimulate pause</td></tr>
+<tr><td>RES A5</td><td>anti-cAMP Eu cryptate working solution (donor)</td><td class="n">1850</td><td>at the stimulate pause</td></tr>
+<tr><td>RES A6</td><td>Lysis &amp; Detection Buffer (negative controls, instead of the acceptor)</td><td class="n">800</td><td>at the stimulate pause</td></tr>
+<tr><td>SRC A1</td><td>isoproterenol 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC B1</td><td>test-1 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC C1</td><td>test-2 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC D1</td><td>test-3 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC E1</td><td>isoproterenol 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC F1</td><td>test-1 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC G1</td><td>test-2 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>SRC H1</td><td>test-3 2 mM in DMSO</td><td class="n">10.9</td><td>before Start</td></tr>
+<tr><td>DW A12-H12</td><td>standards Std0 (A12) to Std7 (H12), each</td><td class="n">83.3</td><td>during the last incubation (its pause says when)</td></tr>
+</table>
+<p class="m">Volumes include the dead volume; the loads cover Raise heights up to 0.5 mm. A little more is fine, never less. The App's liquid setup lists the same volumes.</p></div></div>
+<h3>Labware</h3><ul>
+<li><b>D1 SRC</b>: compound stocks (column 1) <code>nest_96_wellplate_100ul_pcr_full_skirt</code></li>
+<li><b>C2 DW</b>: dilution plate <code>nest_96_wellplate_2ml_deep</code>. STAND-IN: the PEKYBIO 2 mL round U-bottom deep-well plate in hand on the NEST 2 mL deep-well definition (a tapered square well): dead volumes and heights assume the NEST well, so use NEST plates or a measured definition for cell runs. The plan is computed for this 2 mL definition only: do not swap in a 1 mL or 500 uL deep-well plate</li>
+<li><b>D2 RES</b>: reagent reservoir <code>nest_12_reservoir_15ml</code></li>
+<li><b>B2 ASSAY 384</b>: assay plate (384) <code>corning_384_wellplate_112ul_flat</code>. STAND-IN: a standard-depth Corning 384 flat plate that matches the definition (3640, 3662, 3680, 3700, 3701 or 3702). The kits' 384-well low-volume white plate (e.g. Greiner 784075) has a higher floor and narrower wells: never put it here before it has a measured definition, or the tips will hit its floor. WATER RUNS ONLY until a measured definition replaces it</li>
+<li>Every plate with A1 at the back left; RES with trough A1 on the left. Every other slot empty.</li></ul>
+<h3>Recipes</h3><ul><li><b>A1</b>: 1 volume Stimulation Buffer 1 (5X) + 4 volumes distilled water (manual p3); then 1 uL IBMX 500 mM (in DMSO) per mL, just before use (manual p2-p3: 40 uL + 39,960 uL); then mix (invert 10 times)</li><li><b>A2</b>: 67.5 uL DMSO + 6682.5 uL Stimulation Buffer 1 + IBMX 0.5 mM for 6750 uL: the same DMSO as the compound working solutions; then mix (invert 10 times)</li><li><b>A3</b>: HEK293 (endogenous ADRB2) or a stable ADRB2 line, resuspended in Stimulation Buffer 1 + IBMX 0.5 mM</li><li><b>A4</b>: each conjugate in its own vial: 1 volume reconstituted reagent + 4 volumes Lysis &amp; Detection Buffer 1 (1,000-test kit, 5X stocks), or + 19 volumes Lysis &amp; Detection Buffer 2 (20,000 and 100,000-test kits, 20X stocks) (manual p2-p3); mix gently by inversion; working solutions: 2-8 C, use within 24 h, do not freeze (manual p2)</li><li><b>A5</b>: each conjugate in its own vial: 1 volume reconstituted reagent + 4 volumes Lysis &amp; Detection Buffer 1 (1,000-test kit, 5X stocks), or + 19 volumes Lysis &amp; Detection Buffer 2 (20,000 and 100,000-test kits, 20X stocks) (manual p2-p3); mix gently by inversion; working solutions: 2-8 C, use within 24 h, do not freeze (manual p2); filter a cryptate working solution made from frozen stock before use (manual p2)</li><li><b>A6</b>: from the kit</li></ul>
+<h3>Standards</h3><ul><li>Std7: the reconstituted cAMP standard (volume on the vial label); it must give 123.3 uL (manual p4); then mix</li><li>Std6 down to Std1, each from the one before: 40 uL + 120 uL Stimulation Buffer 1 + IBMX 0.5 mM (the manual's 20 + 60, times 2); mix each one (pipette up and down 5 times) before taking from it</li><li>Std0: 120 uL Stimulation Buffer 1 + IBMX 0.5 mM</li><li>Load 83.3 uL of each into the dilution plate's column 12: Std0 in A12 down to Std7 in H12</li></ul>
+<h3>Tips</h3><p>Full racks in A1 (50 uL), A2 (50 uL), B1 (50 uL). This file uses 31 columns of 50 uL; every type keeps a spare column.</p>
+<h3>Before Start: well-depth check</h3><p>With a ruler or caliper, measure one well of each plate from the rim to the floor at its centre (definition depths: SRC 14.78 mm; DW 38 mm; ASSAY 384 11.43 mm). The tip goes 1 mm above the floor the definition expects. If a well is shallower than its definition by up to 0.5 mm, set Raise heights (mm) to the difference, rounded up to the next 0.5 mm. If it is more than 0.5 mm shallower, do not run this file, water or cells: that plate needs its own labware definition first (or, for a 96-well plate that is shallower all over, a plan built with a larger max_lift_mm, which raises every dead volume). Deeper wells need no change.</p>
+<h3>Opentrons App</h3><ol><li>Import <code>protocols/camp_gs_384_p50.py</code> and set up the run on the Flex.</li><li>Runtime parameters: <b>Pipette mount</b> = the side the pipette is on. <b>Raise heights (mm)</b> = 0, or the depth-check value (0 to 0.5 mm). Skip pauses is not offered.</li><li>Place the labware as in the deck grid (plates empty, tip racks full, every lid off). Run Labware Position Check.</li><li>Load what the table says before Start. Keep the rest for its pause.</li><li>Say <b>PRACTICE</b> or <b>REAL</b> out loud, then press Start. Write down the clock time.</li></ol>
+<h3>Operator steps <span class="m">(robot times SIMULATED: timing model, untested)</span></h3><ol>
+<li><b>add-cells</b> <span class="m">(pause after about 11.5 min of robot motion)</span>: <ol type="a"><li>Add the cells now, in Stimulation Buffer 1 + IBMX 0.5 mM, at the density you chose (cells per well is an operator input: the manual says to optimize it).</li><li>Resuspend them gently and pour 1700 uL into reservoir A3 (slot D2).</li><li>Resume at once: cells settle, so the robot mixes the trough before every second stroke.</li></ol></li>
+<li><b>stimulate</b> <span class="m">(pause after about 20.0 min of robot motion)</span>: <span class="m">Off the deck: 30 min (37 C).</span> <ol type="a"><li>Seal the assay plate, take it off B2 and incubate it 30 min at 37 C (manual p6: the appropriate time; 30 min is a starting point).</li><li>While it incubates, pour the detection reagents into reservoir D2: A4: 1700 uL cAMP-d2 working solution (acceptor); A5: 1850 uL anti-cAMP Eu cryptate working solution (donor); A6: 800 uL Lysis &amp; Detection Buffer (negative controls, instead of the acceptor).</li><li>Filter a cryptate working solution made from frozen stock before use (manual p2).</li><li>Load the standards into column 12 of the dilution plate (C2): 83.3 uL of each, Std0 in A12 down to Std7 in H12.</li><li>Then remove the seal, put the plate back in B2 with A1 at the back left, and resume.</li></ol></li>
+<li><b>detect</b> <span class="m">(pause after about 27.7 min of robot motion)</span>: <span class="m">Off the deck: 60 min (room temperature).</span> <ol type="a"><li>Seal the assay plate (it holds the standards too) and leave it 60 min at room temperature (manual p6).</li><li>Then remove the seal and read HTRF at 665 nm and 620 nm.</li><li>Resume to end the run.</li></ol></li>
+<li>Save the run log from the App (Download run log) next to this run's files.</li></ol>
+<h3>Operator inputs</h3><ul><li><b>cells per well</b>: OPEN <span class="m">(the manual: optimize so basal and stimulated signals fall between the standard curve's IC10 and IC90)</span></li><li><b>stimulation (min)</b>: 30 <span class="m">(manual p6: the appropriate time; 30 min is a starting point)</span></li></ul>
+<p class="m">Raise heights (mm): 0 to 0.5 in 0.5 mm steps; the loads cover Raise heights up to 0.5 mm. Leave it at 0 unless a stand-in well is shallower than its definition. Mixes run as aspirate and dispense pairs with push-out 0 in the liquid (pip.mix at apiLevel 2.20 pushes out on its last dispense; final_push_out needs apiLevel 2.24).</p>
+<h3>Open checks</h3><ul><li><b>no stroke near the pipette minimum</b> <span class="m">(warn)</span>: strokes under 5 uL run in the 50 uL pipette's low-volume mode, with a wider accuracy spec (Flex 8-channel 50 uL at 1 uL: 8% CV): [2.0]</li><li><b>cells per well set</b> <span class="m">(warn)</span>: operator input: the manual: optimize so basal and stimulated signals fall between the standard curve's IC10 and IC90. Set Config.cells_per_well to record it in the plan and on the A3 label</li><li><b>384 low-volume plate: measured definition for cells</b> <span class="m">(warn)</span>: corning_384_wellplate_112ul_flat is a standard-volume plate; the kits' low-volume plate needs a measured definition before any run, water or cells. Water runs only on a standard-depth Corning 384 flat plate that matches the definition</li></ul>
+</section>
+<section class="card" id="camp_gi_96_p1000">
+<h2>cAMP Gi 96-well <span class="m">protocols/camp_gi_96_p1000.py</span></h2>
+<p class="m">HTRF cAMP Gi kit (Revvity 62AM9PEB/C/J); Revvity cAMP Gi manual, version 7, October 2025. opentrons_simulate passed (473 steps, opentrons 10.1.0); NOT yet run on a robot. About 22.7 min of robot motion (SIMULATED: timing model, untested), plus the pauses below.</p>
+<div class="pair"><div><h3>Deck</h3>
+<p class="side">Back of the robot</p><table class="deck">
+<tr><td><span class="s">A1</span> Tips 50 uL</td><td><span class="s">A2</span> Tips 50 uL</td><td><span class="s">A3</span> Trash</td></tr>
+<tr><td><span class="s">B1</span> Tips 50 uL</td><td><span class="s">B2</span> ASSAY (stand-in)</td><td><span class="s">B3</span> STD (stand-in)</td></tr>
+<tr><td><span class="s">C1</span> Tips 200 uL</td><td><span class="s">C2</span> DW (stand-in)</td><td><span class="s">C3</span> Tips 200 uL</td></tr>
+<tr><td><span class="s">D1</span> SRC</td><td><span class="s">D2</span> RES</td><td><span class="s">D3</span> Tips 1000 uL</td></tr>
+</table><p class="side">Front</p>
+</div><div><h3>Load</h3>
+<table><tr><th>Where</th><th>What</th><th class="n">uL</th><th>When</th></tr>
+<tr><td>RES A1</td><td>Stimulation Buffer 1 + IBMX 0.5 mM</td><td class="n">8050</td><td>before Start</td></tr>
+<tr><td>RES A2</td><td>Stimulation Buffer 1 + IBMX 0.5 mM + 1.25% DMSO (diluent)</td><td class="n">7650</td><td>before Start</td></tr>
+<tr><td>RES A3</td><td>cells in Stimulation Buffer 1 + IBMX 0.5 mM; cells per well: operator input</td><td class="n">3100</td><td>at the add-cells pause</td></tr>
+<tr><td>RES A4</td><td>anti-cAMP d2 working solution (acceptor)</td><td class="n">3500</td><td>at the forskolin pause</td></tr>
+<tr><td>RES A5</td><td>cAMP Eu cryptate working solution (donor)</td><td class="n">3900</td><td>at the forskolin pause</td></tr>
+<tr><td>RES A6</td><td>Lysis &amp; Detection Buffer (negative controls, instead of the acceptor)</td><td class="n">1100</td><td>at the forskolin pause</td></tr>
+<tr><td>RES A7</td><td>forskolin 10X (final: operator input) in Stimulation Buffer 1 + IBMX 0.5 mM</td><td class="n">1100</td><td>at the stimulate pause</td></tr>
+<tr><td>SRC A1</td><td>carbachol 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC B1</td><td>test-1 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC C1</td><td>test-2 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC D1</td><td>test-3 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC E1</td><td>carbachol 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC F1</td><td>test-1 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC G1</td><td>test-2 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>SRC H1</td><td>test-3 2 mM in DMSO</td><td class="n">18.9</td><td>before Start</td></tr>
+<tr><td>DW A12-H12</td><td>standards Std0 (A12) to Std7 (H12), each</td><td class="n">138.3</td><td>during the last incubation (its pause says when)</td></tr>
+</table>
+<p class="m">Volumes include the dead volume; the loads cover Raise heights up to 0.5 mm. A little more is fine, never less. The App's liquid setup lists the same volumes.</p></div></div>
+<h3>Labware</h3><ul>
+<li><b>D1 SRC</b>: compound stocks (column 1) <code>nest_96_wellplate_100ul_pcr_full_skirt</code></li>
+<li><b>C2 DW</b>: dilution plate <code>nest_96_wellplate_2ml_deep</code>. STAND-IN: the PEKYBIO 2 mL round U-bottom deep-well plate in hand on the NEST 2 mL deep-well definition (a tapered square well): dead volumes and heights assume the NEST well, so use NEST plates or a measured definition for cell runs. The plan is computed for this 2 mL definition only: do not swap in a 1 mL or 500 uL deep-well plate</li>
+<li><b>D2 RES</b>: reagent reservoir <code>nest_12_reservoir_15ml</code></li>
+<li><b>B2 ASSAY</b>: assay plate <code>corning_96_wellplate_360ul_flat</code>. STAND-IN: a white solid 96-well plate, full area, 100 uL per well (the manual's 96 format is the half-area well at 100 uL (manual p7); cell density depends on the well), on the Corning 360 uL flat definition</li>
+<li><b>B3 STD</b>: HTRF standards plate <code>corning_96_wellplate_360ul_flat</code>. STAND-IN: a second white solid 96-well plate (HTRF standards) on the Corning 360 uL flat definition</li>
+<li>Every plate with A1 at the back left; RES with trough A1 on the left. Every other slot empty.</li></ul>
+<h3>Recipes</h3><ul><li><b>A1</b>: 1 volume Stimulation Buffer 1 (5X) + 4 volumes distilled water (manual p3); then 1 uL IBMX 500 mM (in DMSO) per mL, just before use (manual p2-p3: 40 uL + 39,960 uL); then mix (invert 10 times)</li><li><b>A2</b>: 95.6 uL DMSO + 7554.4 uL Stimulation Buffer 1 + IBMX 0.5 mM for 7650 uL: the same DMSO as the compound working solutions; then mix (invert 10 times)</li><li><b>A3</b>: CHO-K1 stably expressing human M2, resuspended in Stimulation Buffer 1 + IBMX 0.5 mM</li><li><b>A4</b>: each conjugate in its own vial: 1 volume reconstituted reagent + 4 volumes Lysis &amp; Detection Buffer 8 (1,000-test kit, 5X stocks), or + 19 volumes (20,000 and 100,000-test kits, 20X stocks) (manual p2-p3); mix gently by inversion; working solutions: 2-8 C, use within 24 h, do not freeze (manual p2)</li><li><b>A5</b>: each conjugate in its own vial: 1 volume reconstituted reagent + 4 volumes Lysis &amp; Detection Buffer 8 (1,000-test kit, 5X stocks), or + 19 volumes (20,000 and 100,000-test kits, 20X stocks) (manual p2-p3); mix gently by inversion; working solutions: 2-8 C, use within 24 h, do not freeze (manual p2)</li><li><b>A6</b>: from the kit</li><li><b>A7</b>: predilute the 10 mM stock 1/5 in DMSO (2 mM: 40 uL + 160 uL DMSO), then dilute that into the stimulation buffer with IBMX, just before use (manual p2-p3); make it 10X the final concentration you choose; then mix (invert 10 times)</li></ul>
+<h3>Standards</h3><ul><li>Std7: the reconstituted cAMP standard (volume on the vial label); it must give 198.3 uL (manual p4); then mix</li><li>Std6 down to Std1, each from the one before: 60 uL + 180 uL Stimulation Buffer 1 + IBMX 0.5 mM (the manual's 20 + 60, times 3); mix each one (pipette up and down 5 times) before taking from it</li><li>Std0: 180 uL Stimulation Buffer 1 + IBMX 0.5 mM</li><li>Load 138.3 uL of each into the dilution plate's column 12: Std0 in A12 down to Std7 in H12</li></ul>
+<h3>Tips</h3><p>Full racks in A1 (50 uL), A2 (50 uL), B1 (50 uL), C1 (200 uL), C3 (200 uL), D3 (1000 uL). This file uses 1 column of 1000 uL, 12 columns of 200 uL, 30 columns of 50 uL; every type keeps a spare column.</p>
+<h3>Before Start: well-depth check</h3><p>With a ruler or caliper, measure one well of each plate from the rim to the floor at its centre (definition depths: SRC 14.78 mm; DW 38 mm; ASSAY 10.67 mm; STD 10.67 mm). The tip goes 1 mm above the floor the definition expects. If a well is shallower than its definition by up to 0.5 mm, set Raise heights (mm) to the difference, rounded up to the next 0.5 mm. If it is more than 0.5 mm shallower, do not run this file, water or cells: that plate needs its own labware definition first (or, for a 96-well plate that is shallower all over, a plan built with a larger max_lift_mm, which raises every dead volume). Deeper wells need no change.</p>
+<h3>Opentrons App</h3><ol><li>Import <code>protocols/camp_gi_96_p1000.py</code> and set up the run on the Flex.</li><li>Runtime parameters: <b>Pipette mount</b> = the side the pipette is on. <b>Raise heights (mm)</b> = 0, or the depth-check value (0 to 0.5 mm). Skip pauses is not offered.</li><li>Place the labware as in the deck grid (plates empty, tip racks full, every lid off). Run Labware Position Check.</li><li>Load what the table says before Start. Keep the rest for its pause.</li><li>Say <b>PRACTICE</b> or <b>REAL</b> out loud, then press Start. Write down the clock time.</li></ol>
+<h3>Operator steps <span class="m">(robot times SIMULATED: timing model, untested)</span></h3><ol>
+<li><b>add-cells</b> <span class="m">(pause after about 6.6 min of robot motion)</span>: <ol type="a"><li>Add the cells now, in Stimulation Buffer 1 + IBMX 0.5 mM, at the density you chose (cells per well is an operator input: the manual says to optimize it).</li><li>Resuspend them gently and pour 3100 uL into reservoir A3 (slot D2).</li><li>Resume at once: cells settle, so the robot mixes the trough before every second stroke.</li></ol></li>
+<li><b>stimulate</b> <span class="m">(pause after about 13.4 min of robot motion)</span>: <span class="m">Off the deck: 30 min (37 C).</span> <ol type="a"><li>Seal the assay plate, take it off B2 and incubate it 30 min at 37 C (manual p6 step 3: the appropriate time; 30 min is a starting point).</li><li>Meanwhile make the forskolin working solution (just before use, manual p2) and fill A7: 1100 uL forskolin 10X (final: operator input) in Stimulation Buffer 1 + IBMX 0.5 mM.</li><li>Then remove the seal, put the plate back in B2 with A1 at the back left, and resume.</li></ol></li>
+<li><b>forskolin</b> <span class="m">(pause after about 17.0 min of robot motion)</span>: <span class="m">Off the deck: 30 min (37 C).</span> <ol type="a"><li>Seal the assay plate, take it off B2 and incubate it 30 min at 37 C (manual p6 step 5).</li><li>While it incubates, pour the detection reagents into reservoir D2: A4: 3500 uL anti-cAMP d2 working solution (acceptor); A5: 3900 uL cAMP Eu cryptate working solution (donor); A6: 1100 uL Lysis &amp; Detection Buffer (negative controls, instead of the acceptor).</li><li>Load the standards into column 12 of the dilution plate (C2): 138.3 uL of each, Std0 in A12 down to Std7 in H12.</li><li>Then remove the seal, put the plate back in B2 with A1 at the back left, and resume.</li></ol></li>
+<li><b>detect</b> <span class="m">(pause after about 22.7 min of robot motion)</span>: <span class="m">Off the deck: 60 min (room temperature).</span> <ol type="a"><li>Seal the assay plate and the standards plate (B3) and leave them 60 min at room temperature (manual p6).</li><li>Then remove the seals and read HTRF at 665 nm and 620 nm.</li><li>Resume to end the run.</li></ol></li>
+<li>Save the run log from the App (Download run log) next to this run's files.</li></ol>
+<h3>Operator inputs</h3><ul><li><b>cells per well</b>: OPEN <span class="m">(the manual: optimize so basal and stimulated signals fall between the standard curve's IC10 and IC90; the manual's 96 format is the half-area well at 100 uL (manual p7); cell density depends on the well)</span></li><li><b>stimulation (min)</b>: 30 <span class="m">(manual p6 step 3: the appropriate time; 30 min is a starting point)</span></li><li><b>forskolin final (uM)</b>: OPEN <span class="m">(the manual leaves it open (optimize); A7 is 10X it, made just before use)</span></li></ul>
+<p class="m">Raise heights (mm): 0 to 0.5 in 0.5 mm steps; the loads cover Raise heights up to 0.5 mm. Leave it at 0 unless a stand-in well is shallower than its definition. Mixes run as aspirate and dispense pairs with push-out 0 in the liquid (pip.mix at apiLevel 2.20 pushes out on its last dispense; final_push_out needs apiLevel 2.24).</p>
+<h3>Open checks</h3><ul><li><b>no stroke near the pipette minimum</b> <span class="m">(warn)</span>: strokes within 2x of the minimum (wider accuracy spec): [5.0]</li><li><b>forskolin final concentration set</b> <span class="m">(warn)</span>: operator input: the Gi manual leaves it open (optimize). Set Config.fsk_final_uM and re-render, or make A7 at 10X the final concentration you choose</li><li><b>cells per well set</b> <span class="m">(warn)</span>: operator input: the manual: optimize so basal and stimulated signals fall between the standard curve's IC10 and IC90; the manual's 96 format is the half-area well at 100 uL (manual p7); cell density depends on the well. Set Config.cells_per_well to record it in the plan and on the A3 label</li></ul>
+</section>
+<section class="card" id="camp_gi_384_p50">
+<h2>cAMP Gi 384-well <span class="m">protocols/camp_gi_384_p50.py</span></h2>
+<p class="m">HTRF cAMP Gi kit (Revvity 62AM9PEB/C/J); Revvity cAMP Gi manual, version 7, October 2025. opentrons_simulate passed (728 steps, opentrons 10.1.0); NOT yet run on a robot. About 34.8 min of robot motion (SIMULATED: timing model, untested), plus the pauses below.</p>
+<p class="stop"><b>WATER RUNS ONLY, on a standard-depth Corning 384 flat plate: the kits' low-volume plate needs a measured definition first.</b> Water runs only on a standard-depth Corning 384 flat plate (3640, 3662, 3680, 3700, 3701 or 3702). Never put the kits' low-volume plate on this file before it has a measured definition: its floor is higher, so the tips would hit it.</p>
+<div class="pair"><div><h3>Deck</h3>
+<p class="side">Back of the robot</p><table class="deck">
+<tr><td><span class="s">A1</span> Tips 50 uL</td><td><span class="s">A2</span> Tips 50 uL</td><td><span class="s">A3</span> Trash</td></tr>
+<tr><td><span class="s">B1</span> Tips 50 uL</td><td><span class="s">B2</span> ASSAY 384 (stand-in)</td><td><span class="s">B3</span> </td></tr>
+<tr><td><span class="s">C1</span> Tips 50 uL</td><td><span class="s">C2</span> DW (stand-in)</td><td><span class="s">C3</span> Tips 50 uL</td></tr>
+<tr><td><span class="s">D1</span> SRC</td><td><span class="s">D2</span> RES</td><td><span class="s">D3</span> </td></tr>
+</table><p class="side">Front</p>
+</div><div><h3>Load</h3>
+<table><tr><th>Where</th><th>What</th><th class="n">uL</th><th>When</th></tr>
+<tr><td>RES A1</td><td>Stimulation Buffer 1 + IBMX 0.5 mM</td><td class="n">2850</td><td>before Start</td></tr>
+<tr><td>RES A2</td><td>Stimulation Buffer 1 + IBMX 0.5 mM + 1.25% DMSO (diluent)</td><td class="n">6750</td><td>before Start</td></tr>
+<tr><td>RES A3</td><td>cells in Stimulation Buffer 1 + IBMX 0.5 mM; cells per well: operator input</td><td class="n">1700</td><td>at the add-cells pause</td></tr>
+<tr><td>RES A4</td><td>anti-cAMP d2 working solution (acceptor)</td><td class="n">1700</td><td>at the forskolin pause</td></tr>
+<tr><td>RES A5</td><td>cAMP Eu cryptate working solution (donor)</td><td class="n">1850</td><td>at the forskolin pause</td></tr>
+<tr><td>RES A6</td><td>Lysis &amp; Detection Buffer (negative controls, instead of the acceptor)</td><td class="n">800</td><td>at the forskolin pause</td></tr>
+<tr><td>RES A7</td><td>forskolin 10X (final: operator input) in Stimulation Buffer 1 + IBMX 0.5 mM</td><td class="n">850</td><td>at the stimulate pause</td></tr>
+<tr><td>SRC A1</td><td>carbachol 2 mM in DMSO</td><td class="n">11.9</td><td>before Start</td></tr>
+<tr><td>SRC B1</td><td>test-1 2 mM in DMSO</td><td class="n">11.9</td><td>before Start</td></tr>
+<tr><td>SRC C1</td><td>test-2 2 mM in DMSO</td><td class="n">11.9</td><td>before Start</td></tr>
+<tr><td>SRC D1</td><td>test-3 2 mM in DMSO</td><td class="n">11.9</td><td>before Start</td></tr>
+<tr><td>SRC E1</td><td>carbachol 2 mM in DMSO</td><td class="n">11.9</td><td>before Start</td></tr>
+<tr><td>SRC F1</td><td>test-1 2 mM in DMSO</td><td class="n">11.9</td><td>before Start</td></tr>
+<tr><td>SRC G1</td><td>test-2 2 mM in DMSO</td><td class="n">11.9</td><td>before Start</td></tr>
+<tr><td>SRC H1</td><td>test-3 2 mM in DMSO</td><td class="n">11.9</td><td>before Start</td></tr>
+<tr><td>DW A12-H12</td><td>standards Std0 (A12) to Std7 (H12), each</td><td class="n">83.3</td><td>during the last incubation (its pause says when)</td></tr>
+</table>
+<p class="m">Volumes include the dead volume; the loads cover Raise heights up to 0.5 mm. A little more is fine, never less. The App's liquid setup lists the same volumes.</p></div></div>
+<h3>Labware</h3><ul>
+<li><b>D1 SRC</b>: compound stocks (column 1) <code>nest_96_wellplate_100ul_pcr_full_skirt</code></li>
+<li><b>C2 DW</b>: dilution plate <code>nest_96_wellplate_2ml_deep</code>. STAND-IN: the PEKYBIO 2 mL round U-bottom deep-well plate in hand on the NEST 2 mL deep-well definition (a tapered square well): dead volumes and heights assume the NEST well, so use NEST plates or a measured definition for cell runs. The plan is computed for this 2 mL definition only: do not swap in a 1 mL or 500 uL deep-well plate</li>
+<li><b>D2 RES</b>: reagent reservoir <code>nest_12_reservoir_15ml</code></li>
+<li><b>B2 ASSAY 384</b>: assay plate (384) <code>corning_384_wellplate_112ul_flat</code>. STAND-IN: a standard-depth Corning 384 flat plate that matches the definition (3640, 3662, 3680, 3700, 3701 or 3702). The kits' 384-well low-volume white plate (e.g. Greiner 784075) has a higher floor and narrower wells: never put it here before it has a measured definition, or the tips will hit its floor. WATER RUNS ONLY until a measured definition replaces it</li>
+<li>Every plate with A1 at the back left; RES with trough A1 on the left. Every other slot empty.</li></ul>
+<h3>Recipes</h3><ul><li><b>A1</b>: 1 volume Stimulation Buffer 1 (5X) + 4 volumes distilled water (manual p3); then 1 uL IBMX 500 mM (in DMSO) per mL, just before use (manual p2-p3: 40 uL + 39,960 uL); then mix (invert 10 times)</li><li><b>A2</b>: 84.4 uL DMSO + 6665.6 uL Stimulation Buffer 1 + IBMX 0.5 mM for 6750 uL: the same DMSO as the compound working solutions; then mix (invert 10 times)</li><li><b>A3</b>: CHO-K1 stably expressing human M2, resuspended in Stimulation Buffer 1 + IBMX 0.5 mM</li><li><b>A4</b>: each conjugate in its own vial: 1 volume reconstituted reagent + 4 volumes Lysis &amp; Detection Buffer 8 (1,000-test kit, 5X stocks), or + 19 volumes (20,000 and 100,000-test kits, 20X stocks) (manual p2-p3); mix gently by inversion; working solutions: 2-8 C, use within 24 h, do not freeze (manual p2)</li><li><b>A5</b>: each conjugate in its own vial: 1 volume reconstituted reagent + 4 volumes Lysis &amp; Detection Buffer 8 (1,000-test kit, 5X stocks), or + 19 volumes (20,000 and 100,000-test kits, 20X stocks) (manual p2-p3); mix gently by inversion; working solutions: 2-8 C, use within 24 h, do not freeze (manual p2)</li><li><b>A6</b>: from the kit</li><li><b>A7</b>: predilute the 10 mM stock 1/5 in DMSO (2 mM: 40 uL + 160 uL DMSO), then dilute that into the stimulation buffer with IBMX, just before use (manual p2-p3); make it 10X the final concentration you choose; then mix (invert 10 times)</li></ul>
+<h3>Standards</h3><ul><li>Std7: the reconstituted cAMP standard (volume on the vial label); it must give 123.3 uL (manual p4); then mix</li><li>Std6 down to Std1, each from the one before: 40 uL + 120 uL Stimulation Buffer 1 + IBMX 0.5 mM (the manual's 20 + 60, times 2); mix each one (pipette up and down 5 times) before taking from it</li><li>Std0: 120 uL Stimulation Buffer 1 + IBMX 0.5 mM</li><li>Load 83.3 uL of each into the dilution plate's column 12: Std0 in A12 down to Std7 in H12</li></ul>
+<h3>Tips</h3><p>Full racks in A1 (50 uL), A2 (50 uL), B1 (50 uL), C1 (50 uL), C3 (50 uL). This file uses 55 columns of 50 uL; every type keeps a spare column.</p>
+<h3>Before Start: well-depth check</h3><p>With a ruler or caliper, measure one well of each plate from the rim to the floor at its centre (definition depths: SRC 14.78 mm; DW 38 mm; ASSAY 384 11.43 mm). The tip goes 1 mm above the floor the definition expects. If a well is shallower than its definition by up to 0.5 mm, set Raise heights (mm) to the difference, rounded up to the next 0.5 mm. If it is more than 0.5 mm shallower, do not run this file, water or cells: that plate needs its own labware definition first (or, for a 96-well plate that is shallower all over, a plan built with a larger max_lift_mm, which raises every dead volume). Deeper wells need no change.</p>
+<h3>Opentrons App</h3><ol><li>Import <code>protocols/camp_gi_384_p50.py</code> and set up the run on the Flex.</li><li>Runtime parameters: <b>Pipette mount</b> = the side the pipette is on. <b>Raise heights (mm)</b> = 0, or the depth-check value (0 to 0.5 mm). Skip pauses is not offered.</li><li>Place the labware as in the deck grid (plates empty, tip racks full, every lid off). Run Labware Position Check.</li><li>Load what the table says before Start. Keep the rest for its pause.</li><li>Say <b>PRACTICE</b> or <b>REAL</b> out loud, then press Start. Write down the clock time.</li></ol>
+<h3>Operator steps <span class="m">(robot times SIMULATED: timing model, untested)</span></h3><ol>
+<li><b>add-cells</b> <span class="m">(pause after about 11.7 min of robot motion)</span>: <ol type="a"><li>Add the cells now, in Stimulation Buffer 1 + IBMX 0.5 mM, at the density you chose (cells per well is an operator input: the manual says to optimize it).</li><li>Resuspend them gently and pour 1700 uL into reservoir A3 (slot D2).</li><li>Resume at once: cells settle, so the robot mixes the trough before every second stroke.</li></ol></li>
+<li><b>stimulate</b> <span class="m">(pause after about 20.1 min of robot motion)</span>: <span class="m">Off the deck: 30 min (37 C).</span> <ol type="a"><li>Seal the assay plate, take it off B2 and incubate it 30 min at 37 C (manual p6 step 3: the appropriate time; 30 min is a starting point).</li><li>Meanwhile make the forskolin working solution (just before use, manual p2) and fill A7: 850 uL forskolin 10X (final: operator input) in Stimulation Buffer 1 + IBMX 0.5 mM.</li><li>Then remove the seal, put the plate back in B2 with A1 at the back left, and resume.</li></ol></li>
+<li><b>forskolin</b> <span class="m">(pause after about 27.1 min of robot motion)</span>: <span class="m">Off the deck: 30 min (37 C).</span> <ol type="a"><li>Seal the assay plate, take it off B2 and incubate it 30 min at 37 C (manual p6 step 5).</li><li>While it incubates, pour the detection reagents into reservoir D2: A4: 1700 uL anti-cAMP d2 working solution (acceptor); A5: 1850 uL cAMP Eu cryptate working solution (donor); A6: 800 uL Lysis &amp; Detection Buffer (negative controls, instead of the acceptor).</li><li>Load the standards into column 12 of the dilution plate (C2): 83.3 uL of each, Std0 in A12 down to Std7 in H12.</li><li>Then remove the seal, put the plate back in B2 with A1 at the back left, and resume.</li></ol></li>
+<li><b>detect</b> <span class="m">(pause after about 34.8 min of robot motion)</span>: <span class="m">Off the deck: 60 min (room temperature).</span> <ol type="a"><li>Seal the assay plate (it holds the standards too) and leave it 60 min at room temperature (manual p6).</li><li>Then remove the seal and read HTRF at 665 nm and 620 nm.</li><li>Resume to end the run.</li></ol></li>
+<li>Save the run log from the App (Download run log) next to this run's files.</li></ol>
+<h3>Operator inputs</h3><ul><li><b>cells per well</b>: OPEN <span class="m">(the manual: optimize so basal and stimulated signals fall between the standard curve's IC10 and IC90)</span></li><li><b>stimulation (min)</b>: 30 <span class="m">(manual p6 step 3: the appropriate time; 30 min is a starting point)</span></li><li><b>forskolin final (uM)</b>: OPEN <span class="m">(the manual leaves it open (optimize); A7 is 10X it, made just before use)</span></li></ul>
+<p class="m">Raise heights (mm): 0 to 0.5 in 0.5 mm steps; the loads cover Raise heights up to 0.5 mm. Leave it at 0 unless a stand-in well is shallower than its definition. Mixes run as aspirate and dispense pairs with push-out 0 in the liquid (pip.mix at apiLevel 2.20 pushes out on its last dispense; final_push_out needs apiLevel 2.24).</p>
+<h3>Open checks</h3><ul><li><b>no stroke near the pipette minimum</b> <span class="m">(warn)</span>: strokes under 5 uL run in the 50 uL pipette's low-volume mode, with a wider accuracy spec (Flex 8-channel 50 uL at 1 uL: 8% CV): [1.0, 3.0, 4.0]</li><li><b>forskolin final concentration set</b> <span class="m">(warn)</span>: operator input: the Gi manual leaves it open (optimize). Set Config.fsk_final_uM and re-render, or make A7 at 10X the final concentration you choose</li><li><b>cells per well set</b> <span class="m">(warn)</span>: operator input: the manual: optimize so basal and stimulated signals fall between the standard curve's IC10 and IC90. Set Config.cells_per_well to record it in the plan and on the A3 label</li><li><b>384 low-volume plate: measured definition for cells</b> <span class="m">(warn)</span>: corning_384_wellplate_112ul_flat is a standard-volume plate; the kits' low-volume plate needs a measured definition before any run, water or cells. Water runs only on a standard-depth Corning 384 flat plate that matches the definition</li></ul>
+</section>
+<section class="card" id="barr_96_p1000_day1">
+<h2>beta-arrestin 96-well, day 1 <span class="m">protocols/barr_96_p1000_day1.py</span></h2>
+<p class="m">PathHunter eXpress beta-Arrestin GPCR assay (Eurofins DiscoverX); DiscoverX user manual 70-255, revision 6. opentrons_simulate passed (53 steps, opentrons 10.1.0); NOT yet run on a robot. About 4.0 min of robot motion, day 1 (SIMULATED: timing model, untested), plus the pauses below.</p>
+<div class="pair"><div><h3>Deck</h3>
+<p class="side">Back of the robot</p><table class="deck">
+<tr><td><span class="s">A1</span> </td><td><span class="s">A2</span> </td><td><span class="s">A3</span> Trash</td></tr>
+<tr><td><span class="s">B1</span> Tips 200 uL</td><td><span class="s">B2</span> ASSAY (stand-in)</td><td><span class="s">B3</span> </td></tr>
+<tr><td><span class="s">C1</span> </td><td><span class="s">C2</span> </td><td><span class="s">C3</span> </td></tr>
+<tr><td><span class="s">D1</span> </td><td><span class="s">D2</span> RES</td><td><span class="s">D3</span> </td></tr>
+</table><p class="side">Front</p>
+</div><div><h3>Load</h3>
+<table><tr><th>Where</th><th>What</th><th class="n">uL</th><th>When</th></tr>
+<tr><td>RES A3</td><td>eXpress cells: the whole thawed vial in CP reagent (day 1)</td><td class="n">12100</td><td>at the add-cells pause of day 1</td></tr>
+</table>
+<p class="m">Volumes include the dead volume; the loads cover Raise heights up to 0 mm. A little more is fine, never less. The App's liquid setup lists the same volumes.</p></div></div>
+<h3>Labware</h3><ul>
+<li><b>D2 RES</b>: reagent reservoir <code>nest_12_reservoir_15ml</code></li>
+<li><b>B2 ASSAY</b>: assay plate <code>corning_96_wellplate_360ul_flat</code>. STAND-IN: the kit's 96-well tissue-culture plate on the Corning 360 uL flat definition (day 2: Labware Position Check on an empty plate of the same type)</li>
+<li>Every plate with A1 at the back left; RES with trough A1 on the left. Every other slot empty.</li></ul>
+<h3>Recipes</h3><ul><li><b>A3</b>: thaw the cell vial at 37 C until a small ice crystal is left, add 0.5 mL pre-warmed CP reagent, pipette gently, then transfer it at once into 11.5 mL pre-warmed CP reagent (p9); then mix gently by inverting</li></ul>
+<h3>Tips</h3><p>Full racks in B1 (200 uL). This file uses 1 column of 200 uL; every type keeps a spare column. Each day starts every rack at column 1: put in full racks.</p>
+<h3>Before Start: well-depth check</h3><p>With a ruler or caliper, measure one well of each plate from the rim to the floor at its centre (definition depths: ASSAY 10.67 mm). The tip goes 1 mm above the floor the definition expects. If a well is shallower than its definition, do not run this file, water or cells: that plate needs its own labware definition first. Deeper wells need no change.</p>
+<h3>Opentrons App</h3><ol><li>Import <code>protocols/barr_96_p1000_day1.py</code> and set up the run on the Flex.</li><li>Runtime parameters: <b>Pipette mount</b> = the side the pipette is on. Raise heights is not offered (the loads cover 0 mm). Skip pauses is not offered.</li><li>Place the labware as in the deck grid (plates empty, tip racks full, every lid off). Run Labware Position Check.</li><li>Load what the table says before Start. Keep the rest for its pause.</li><li>Say <b>PRACTICE</b> or <b>REAL</b> out loud, then press Start. Write down the clock time.</li></ol>
+<h3>Operator steps <span class="m">(robot times SIMULATED: timing model, untested)</span></h3><ol>
+<li><b>add-cells</b> <span class="m">(right after Start, before the robot moves)</span>: <ol type="a"><li>Add the cells now: thaw the cell vial at 37 C until a small ice crystal is left, add 0.5 mL pre-warmed CP reagent, pipette gently, then transfer it at once into 11.5 mL pre-warmed CP reagent (p9).</li><li>Pour the whole suspension (about 12.1 mL) into reservoir A3 (slot D2) and resume at once; cells settle, so the robot mixes the trough before every second stroke.</li></ol></li>
+<li><b>plate-cells</b> <span class="m">(pause after about 4.0 min of robot motion)</span>: <span class="m">Off the deck: 1440 min (37 C, 5% CO2 incubator).</span> <ol type="a"><li>Take the plate off B2, put its lid on and incubate it 24 h at 37 C, 5% CO2 (kit p9: 24 or 48 h, per the cell-line datasheet).</li><li>Resume to end this run; run the day-2 file after the incubation.</li></ol></li>
+<li>Save the run log from the App (Download run log) next to this run's files.</li></ol>
+<h3>Operator inputs</h3><ul><li><b>plating time (h)</b>: 24 <span class="m">(kit p9: 24 or 48 h, per the cell-line datasheet)</span></li></ul>
+<p class="m">Raise heights: not offered; the loads cover Raise heights up to 0 mm (the kit's 20 mL of CP reagent and the manual's 60 uL dilution steps leave no room for the dead volumes a lift needs; use the NEST deep-well plate the definition describes, or a measured definition). Mixes run as aspirate and dispense pairs with push-out 0 in the liquid (pip.mix at apiLevel 2.20 pushes out on its last dispense; final_push_out needs apiLevel 2.24).</p>
+</section>
+<section class="card" id="barr_96_p1000_day2">
+<h2>beta-arrestin 96-well, day 2 <span class="m">protocols/barr_96_p1000_day2.py</span></h2>
+<p class="m">PathHunter eXpress beta-Arrestin GPCR assay (Eurofins DiscoverX); DiscoverX user manual 70-255, revision 6. opentrons_simulate passed (291 steps, opentrons 10.1.0); NOT yet run on a robot. About 11.7 min of robot motion, day 2 (SIMULATED: timing model, untested), plus the pauses below.</p>
+<div class="pair"><div><h3>Deck</h3>
+<p class="side">Back of the robot</p><table class="deck">
+<tr><td><span class="s">A1</span> Tips 50 uL</td><td><span class="s">A2</span> Tips 50 uL</td><td><span class="s">A3</span> Trash</td></tr>
+<tr><td><span class="s">B1</span> Tips 200 uL</td><td><span class="s">B2</span> ASSAY (stand-in)</td><td><span class="s">B3</span> </td></tr>
+<tr><td><span class="s">C1</span> Tips 200 uL</td><td><span class="s">C2</span> DW (stand-in)</td><td><span class="s">C3</span> </td></tr>
+<tr><td><span class="s">D1</span> SRC</td><td><span class="s">D2</span> RES</td><td><span class="s">D3</span> </td></tr>
+</table><p class="side">Front</p>
+</div><div><h3>Load</h3>
+<table><tr><th>Where</th><th>What</th><th class="n">uL</th><th>When</th></tr>
+<tr><td>RES A1</td><td>CP reagent (Cell Plating Reagent), pre-warmed</td><td class="n">2000</td><td>before Start of day 2</td></tr>
+<tr><td>RES A2</td><td>CP reagent + 5.5% DMSO (diluent)</td><td class="n">5900</td><td>before Start of day 2</td></tr>
+<tr><td>RES A4</td><td>detection working solution 19:5:1 (day 2)</td><td class="n">5900</td><td>before Start of day 2</td></tr>
+<tr><td>SRC A1</td><td>isoproterenol 2 mM in DMSO</td><td class="n">18</td><td>before Start of day 2</td></tr>
+<tr><td>SRC B1</td><td>test-1 2 mM in DMSO</td><td class="n">18</td><td>before Start of day 2</td></tr>
+<tr><td>SRC C1</td><td>test-2 2 mM in DMSO</td><td class="n">18</td><td>before Start of day 2</td></tr>
+<tr><td>SRC D1</td><td>test-3 2 mM in DMSO</td><td class="n">18</td><td>before Start of day 2</td></tr>
+<tr><td>SRC E1</td><td>isoproterenol 2 mM in DMSO</td><td class="n">18</td><td>before Start of day 2</td></tr>
+<tr><td>SRC F1</td><td>test-1 2 mM in DMSO</td><td class="n">18</td><td>before Start of day 2</td></tr>
+<tr><td>SRC G1</td><td>test-2 2 mM in DMSO</td><td class="n">18</td><td>before Start of day 2</td></tr>
+<tr><td>SRC H1</td><td>test-3 2 mM in DMSO</td><td class="n">18</td><td>before Start of day 2</td></tr>
+</table>
+<p class="m">Volumes include the dead volume; the loads cover Raise heights up to 0 mm. A little more is fine, never less. The App's liquid setup lists the same volumes.</p></div></div>
+<h3>Labware</h3><ul>
+<li><b>D1 SRC</b>: compound stocks (column 1) <code>nest_96_wellplate_100ul_pcr_full_skirt</code></li>
+<li><b>C2 DW</b>: dilution plate <code>nest_96_wellplate_2ml_deep</code>. STAND-IN: the PEKYBIO 2 mL round U-bottom deep-well plate in hand on the NEST 2 mL deep-well definition (a tapered square well): dead volumes and heights assume the NEST well, so use NEST plates or a measured definition for cell runs. The plan is computed for this 2 mL definition only: do not swap in a 1 mL or 500 uL deep-well plate</li>
+<li><b>D2 RES</b>: reagent reservoir <code>nest_12_reservoir_15ml</code></li>
+<li><b>B2 ASSAY</b>: assay plate <code>corning_96_wellplate_360ul_flat</code>. STAND-IN: the kit's 96-well tissue-culture plate on the Corning 360 uL flat definition (day 2: Labware Position Check on an empty plate of the same type)</li>
+<li>Every plate with A1 at the back left; RES with trough A1 on the left. Every other slot empty.</li></ul>
+<h3>Recipes</h3><ul><li><b>A1</b>: from the kit (contents, p7)</li><li><b>A2</b>: 324.5 uL DMSO + 5575.5 uL CP reagent for 5900 uL: the same DMSO as the compound working solutions; then mix (invert 10 times)</li><li><b>A4</b>: 4484 uL Cell Assay Buffer + 1180 uL Substrate Reagent 1 + 236 uL Substrate Reagent 2 (19 parts Cell Assay Buffer + 5 parts Substrate Reagent 1 + 1 part Substrate Reagent 2 (p22)); then mix (invert 10 times); the working solution is stable up to 8 h at room temperature (p22)</li></ul>
+<h3>Tips</h3><p>Full racks in A1 (50 uL), A2 (50 uL), B1 (200 uL), C1 (200 uL). This file uses 13 columns of 200 uL, 13 columns of 50 uL; every type keeps a spare column. Each day starts every rack at column 1: put in full racks.</p>
+<h3>Before Start: well-depth check</h3><p>With a ruler or caliper, measure one well of each plate from the rim to the floor at its centre (definition depths: SRC 14.78 mm; DW 38 mm; ASSAY 10.67 mm). The tip goes 1 mm above the floor the definition expects. If a well is shallower than its definition, do not run this file, water or cells: that plate needs its own labware definition first. Deeper wells need no change.</p>
+<h3>Opentrons App</h3><ol><li>Import <code>protocols/barr_96_p1000_day2.py</code> and set up the run on the Flex.</li><li>Runtime parameters: <b>Pipette mount</b> = the side the pipette is on. Raise heights is not offered (the loads cover 0 mm). Skip pauses is not offered.</li><li>Place the labware as in the deck grid (an empty plate of the same type in B2: the cell plate stays in the incubator until the bring-plate pause). Run Labware Position Check.</li><li>Load what the table says before Start. Keep the rest for its pause.</li><li>Say <b>PRACTICE</b> or <b>REAL</b> out loud, then press Start. Write down the clock time.</li></ol>
+<h3>Operator steps <span class="m">(robot times SIMULATED: timing model, untested)</span></h3><ol>
+<li><b>bring-plate</b> <span class="m">(pause after about 6.5 min of robot motion)</span>: <ol type="a"><li>Bring the cell plate now: take it from the incubator, take its lid off and put it in B2 with A1 at the back left, in place of the empty plate used for Labware Position Check.</li><li>Then resume.</li></ol></li>
+<li><b>stimulate</b> <span class="m">(pause after about 10.1 min of robot motion)</span>: <span class="m">Off the deck: 90 min (37 C).</span> <ol type="a"><li>Take the assay plate off B2, put its lid on and incubate it 90 min at 37 C (kit p10).</li><li>Then take the lid off, put the plate back in B2 with A1 at the back left, and resume.</li></ol></li>
+<li><b>detect</b> <span class="m">(pause after about 11.7 min of robot motion)</span>: <span class="m">Off the deck: 60 min (room temperature).</span> <ol type="a"><li>Put the lid on the assay plate without shaking it and leave it 60 min at room temperature (kit p22: do not shake the plate or pipette up and down).</li><li>Then take the lid off and read luminescence.</li><li>Resume to end the run.</li></ol></li>
+<li>Save the run log from the App (Download run log) next to this run's files.</li></ol>
+<h3>Operator inputs</h3><ul><li><b>plating time (h)</b>: 24 <span class="m">(kit p9: 24 or 48 h, per the cell-line datasheet)</span></li></ul>
+<p class="m">Raise heights: not offered; the loads cover Raise heights up to 0 mm (the kit's 20 mL of CP reagent and the manual's 60 uL dilution steps leave no room for the dead volumes a lift needs; use the NEST deep-well plate the definition describes, or a measured definition). Mixes run as aspirate and dispense pairs with push-out 0 in the liquid (pip.mix at apiLevel 2.20 pushes out on its last dispense; final_push_out needs apiLevel 2.24).</p>
+</section>
+<p class="m foot">Built by <code>python -m flexbench.runcard</code> (flexbench 0.1.0) from the assay plans and their protocol files. Change the plans, then rebuild; do not edit this page.</p>
+</main></body></html>

@@ -1,0 +1,107 @@
+[
+ {
+  "id": "dye_plate",
+  "title": "Dyed water, 11-point dilution",
+  "subtitle": "Dilution in the read plate itself, from a 12-well reservoir",
+  "seconds": 497.0,
+  "variants": {
+   "clean": "Clean run",
+   "fault1": "Missed carry, row H",
+   "fault2": "Missed water, row C",
+   "fault3": "Missed dye stroke, row E",
+   "fault4": "Missed waste stroke, row B"
+  }
+ },
+ {
+  "id": "dye_deepwell",
+  "title": "Dyed water, 11-point dilution",
+  "subtitle": "Deep-well dilution, then a 100 uL stamp into the read plate",
+  "seconds": 697.62,
+  "variants": {
+   "clean": "Clean run",
+   "fault1": "Missed carry, row H",
+   "fault2": "Missed water, row C",
+   "fault3": "Missed dye stroke, row E",
+   "fault4": "Missed stamp, row D"
+  }
+ },
+ {
+  "id": "ip1_96",
+  "title": "IP-One (Gq)",
+  "subtitle": "muscarinic M1 (CHRM1), Gq-coupled; reference carbachol; 96-well, HTRF IP-One Gq detection kit (Revvity 62IPAPEB/C/J)",
+  "seconds": 1170.04,
+  "variants": {
+   "clean": "Clean run",
+   "fault1": "Missed carry, row B (test-1)"
+  }
+ },
+ {
+  "id": "camp_gs_96",
+  "title": "cAMP Gs",
+  "subtitle": "beta2-adrenergic (ADRB2), Gs-coupled; reference isoproterenol; 96-well, HTRF cAMP Gs Dynamic kit (Revvity 62AM4PEB/C/J)",
+  "seconds": 1182.85,
+  "variants": {
+   "clean": "Clean run",
+   "fault1": "Missed carry, row B (test-1)"
+  }
+ },
+ {
+  "id": "camp_gi_96",
+  "title": "cAMP Gi",
+  "subtitle": "muscarinic M2 (CHRM2), Gi-coupled; reference carbachol; 96-well, HTRF cAMP Gi kit (Revvity 62AM9PEB/C/J)",
+  "seconds": 1386.53,
+  "variants": {
+   "clean": "Clean run",
+   "fault1": "Missed carry, row B (test-1)"
+  }
+ },
+ {
+  "id": "barr_day1",
+  "title": "Beta-arrestin, day 1",
+  "subtitle": "beta2-adrenergic (ADRB2); reference isoproterenol; 96-well, PathHunter eXpress beta-Arrestin GPCR assay (Eurofins DiscoverX)",
+  "seconds": 255.0,
+  "variants": {
+   "clean": "Clean run"
+  }
+ },
+ {
+  "id": "barr_day2",
+  "title": "Beta-arrestin, day 2",
+  "subtitle": "beta2-adrenergic (ADRB2); reference isoproterenol; 96-well, PathHunter eXpress beta-Arrestin GPCR assay (Eurofins DiscoverX)",
+  "seconds": 717.95,
+  "variants": {
+   "clean": "Clean run",
+   "fault1": "Missed carry, row B (test-1)"
+  }
+ },
+ {
+  "id": "ip1_384",
+  "title": "IP-One (Gq)",
+  "subtitle": "muscarinic M1 (CHRM1), Gq-coupled; reference carbachol; 384-well, HTRF IP-One Gq detection kit (Revvity 62IPAPEB/C/J)",
+  "seconds": 1647.92,
+  "variants": {
+   "clean": "Clean run",
+   "fault1": "Missed carry, row B (test-1)"
+  }
+ },
+ {
+  "id": "camp_gs_384",
+  "title": "cAMP Gs",
+  "subtitle": "beta2-adrenergic (ADRB2), Gs-coupled; reference isoproterenol; 384-well, HTRF cAMP Gs Dynamic kit (Revvity 62AM4PEB/C/J)",
+  "seconds": 1678.05,
+  "variants": {
+   "clean": "Clean run",
+   "fault1": "Missed carry, row B (test-1)"
+  }
+ },
+ {
+  "id": "camp_gi_384",
+  "title": "cAMP Gi",
+  "subtitle": "muscarinic M2 (CHRM2), Gi-coupled; reference carbachol; 384-well, HTRF cAMP Gi kit (Revvity 62AM9PEB/C/J)",
+  "seconds": 2113.65,
+  "variants": {
+   "clean": "Clean run",
+   "fault1": "Missed carry, row B (test-1)"
+  }
+ }
+]

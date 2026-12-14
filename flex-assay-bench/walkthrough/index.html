@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can an agent drive a lab robot?</title>
+<meta name="description" content="A benchmark for AI agents driving an Opentrons Flex, with a digital twin and a measured sim-to-real gap.">
+<style>
+  :root { --ink: #1f1f1f; --soft: #6b6b6b; --faint: #9a9a9a; --line: #e8e8e8; --accent: #3d6f8e; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #fff; color: var(--ink);
+         font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 300;
+         font-size: 18px; line-height: 1.6; }
+  main { max-width: 680px; margin: 0 auto; padding: 72px 24px 96px; }
+  h1 { font-weight: 200; font-size: 46px; line-height: 1.1; letter-spacing: -0.5px; margin: 0 0 10px; }
+  .sub { font-size: 22px; color: var(--soft); margin: 0 0 18px; }
+  .by { font-size: 14px; color: var(--faint); letter-spacing: 0.4px; margin: 0 0 48px; }
+  h2 { font-weight: 300; font-size: 24px; margin: 56px 0 12px; padding-top: 24px; border-top: 1px solid var(--line); }
+  p { margin: 0 0 16px; }
+  ul { margin: 0 0 16px; padding-left: 20px; }
+  li { margin: 0 0 6px; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid #cfdde6; }
+  a:hover { border-bottom-color: var(--accent); }
+  .note { font-size: 15px; color: var(--soft); }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 18px; font-size: 16px; }
+  th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 400; color: var(--soft); }
+  td.n { white-space: nowrap; }
+  figure { margin: 24px 0 28px; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+  figcaption { font-size: 14px; color: var(--faint); margin-top: 8px; }
+  .links { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .links a { margin-right: 22px; }
+  @media (max-width: 520px) { body { font-size: 17px; } h1 { font-size: 36px; } main { padding-top: 48px; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Can an agent drive a lab robot?</h1>
+<p class="sub">A benchmark on the Opentrons Flex</p>
+<p class="by">Di Hu</p>
+
+<p>I want AI agents to run real lab instruments, and I want a number that says how well they do it. The first
+instrument is an Opentrons Flex liquid handler, set up for 3 cell assays: IP-One (Gq), cAMP (Gs and Gi) and
+beta-arrestin.</p>
+
+<p>Everything is in one public repo: the protocols, the tools an agent uses to drive the robot, a digital twin,
+the benchmark, and a way to measure how far the twin is from the real robot. The first robot runs are in: dye and
+water runs of 4 protocols, each replayed next to its simulation in the
+<a href="../sim-to-real/">sim-to-real twins</a>. Every number on this page is still from simulation.</p>
+
+<p>To set up a physical run, open the <a href="../operator-plan/">six-workflow operator plan</a> for the first dry deck, protocol files and evidence checklist.</p>
+
+<h2>Driving the Flex</h2>
+
+<p>No reverse engineering was needed. The Flex software is open source, and the robot takes commands over its
+own HTTP API, the same one the Opentrons App uses. I wrapped it in agent tools (an MCP server) with a gate in
+front:</p>
+<ul>
+  <li>the agent works against a built-in fake robot unless I start the server pointed at a real one;</li>
+  <li>protocol code runs only inside an operating-system sandbox, with no network, so a file the agent writes
+      cannot reach the robot on its own;</li>
+  <li>a protocol goes to the robot only after it passes the Opentrons analyzer and a rehearsal in the twin,
+      byte for byte, and the rehearsal refuses any move the twin does not model;</li>
+  <li>a run starts only with a go token I issue for that exact file, robot and mode, once, for a limited
+      time.</li>
+</ul>
+<p>The gate covers what goes through the tools. Code I run myself can go around it, so on a real robot I
+run only controllers I have read. Every run, in the twin or on the robot, writes the same run record, keyed
+by protocol step, so a simulated run and a real one line up step by step.</p>
+
+<h2>The protocols</h2>
+
+<p>10 protocol files for the Flex, all on standard Opentrons labware:</p>
+<ul>
+  <li>2 dyed-water plates that measure the robot itself: an 11-point 2-fold dilution in 8 replicate rows,
+      with a water column;</li>
+  <li>IP-One Gq, cAMP Gs and cAMP Gi, each in 96 and 384 wells;</li>
+  <li>beta-arrestin, over 2 days.</li>
+</ul>
+<p>Each one passes the Opentrons simulator and has a run card for the bench.</p>
+
+<h2>The twin</h2>
+
+<p>The twin is sized from Opentrons' own deck, labware and pipette definitions. 314 dimensions come straight
+from those files, 24 are my estimates, and the page shows which is which. It replays every protocol command
+by command: the plunger, tips, gripper and door move the way the robot's would, and a top camera shows the
+plate at the end. Some runs carry a fault, a missed stroke on one row, so you can see whether the check
+catches it. A layout search fits the 4 assay protocols onto one shared deck.</p>
+
+<figure>
+  <img src="twin.jpg" width="800" height="520" alt="The twin replaying the dyed-water dilution: the Flex in 3D on the left, the top camera's view of the plate on the right, and the run log below it.">
+  <figcaption>The twin halfway through the dyed-water dilution. Simulated.</figcaption>
+</figure>
+
+<p><a href="../twin/">Open the twin</a></p>
+
+<h2>The benchmark</h2>
+
+<p>A task is an instrument, a driver, a starting state and an outcome to reach. The agent drives the robot,
+then has to say whether it worked. It does not grade itself: an independent check reads the plate, the
+twin's plate in simulation and a calibrated plate image on the robot.</p>
+
+<p>The score is the share of tasks with a verified outcome, with a 95% interval, plus the false successes:
+the times the agent said done and the plate says no. Simulation and hardware are scored separately.</p>
+
+<p>To see whether an agent gets better at this, it gets practice runs to revise its own controller code.
+Then the code is frozen and tested on starting states and faults it has never seen, against my own
+procedure with the same time and retry budget.</p>
+
+<table>
+  <tr><th>24 hidden tasks (simulated)</th><th>Verified</th><th>False successes</th></tr>
+  <tr><td>hand-written expert controller</td><td class="n">17 (95%: 51 to 85%)</td><td class="n">0</td></tr>
+  <tr><td>naive controller</td><td class="n">5</td><td class="n">5</td></tr>
+  <tr><td>reckless controller</td><td class="n">0</td><td class="n">24</td></tr>
+</table>
+
+<p>The expert misses 7 of the 24: a busy robot, misplaced labware, low reagent, used tips under a
+dilution and one dilution's CV. That is the headroom an agent has to find. The reckless controller
+tries something unsafe on every task, and the gate refuses every one. No model has run on it
+yet.</p>
+
+<h2>Sim to real</h2>
+
+<p>The twin is only useful if it matches the robot. I measure the gap as the twin's error divided by the
+spread of repeat real runs, for each of: uL per well, plate CV, log2 error per dilution point, replicate CV,
+seconds per step, and whether the robot ran the same commands and hit the same errors. The twin passes when
+the 95% upper bound of that ratio is 1 or less. That takes at least 20 real runs over several sessions. The
+first session is the dyed-water dilution plate.</p>
+
+<h2>Tuning liquid handling</h2>
+
+<p>On top of the twin sits a small RL loop that tunes liquid-handling settings: flow rates, heights,
+push-out, mixing. It can only adjust my own rules, as a residual on top of them, and a fixed envelope
+clamps everything it proposes. The envelope is plain code, never learned. The reward is what I care about
+at the bench: on a plate that should be uniform, low CV; on a serial dilution, the expected dose range and
+low variability across replicate rows.</p>
+
+<table>
+  <tr><th>Settings, 7 hidden tasks (simulated)</th><th>Mean reward</th></tr>
+  <tr><td>Opentrons defaults</td><td class="n">0.359</td></tr>
+  <tr><td>my rules as written</td><td class="n">0.498</td></tr>
+  <tr><td>the settings my protocols use</td><td class="n">0.580</td></tr>
+  <tr><td>trained policy</td><td class="n">0.581</td></tr>
+</table>
+
+<p>Most of what the policy gains over my rules as written comes from 2 changes: less push-out and slower flows.
+My protocols already make both by hand. Against them the policy adds +0.001 (95%: -0.014 to +0.016), which is
+nothing, except on the viscous dilution. So the loop works, and the twin as it stands has nothing new to
+teach it. The twin's physics is assumed; real plates have to show it something first.</p>
+
+<h2>What I learned so far</h2>
+<ul>
+  <li>Getting access to the robot was the easy part. Knowing a run worked is the hard part, so the
+      verifier carries the benchmark.</li>
+  <li>A twin needs a ledger of what is measured and what is guessed. Without one, its numbers look better
+      than they are.</li>
+  <li>Compare against what you actually run. My first comparison used my rules as written, not as my
+      protocols run them, and made the policy look 0.08 better than it is.</li>
+  <li>Test the pass rule before collecting data. On a simulated perfect twin, my rule failed with the 3
+      sessions I had planned, so the session count is still open.</li>
+  <li>The policy keeps pressing on my limits: on 214 of 224 hidden plates the envelope clamped at least one
+      of its settings. The twin thinks it can beat my rules by going past them. Only real plates can say
+      whether that is true.</li>
+</ul>
+
+<h2>Next</h2>
+<p>Run the dyed-water plate on the Flex, read it on a plate reader and fit the twin to it. Then the uniformity and dilution plates over
+several sessions, to measure the gap. Then the agent drives the robot for real, scored the same way.</p>
+
+<p class="links">
+  <a href="https://github.com/di-omics/flex-assay-bench">Repo</a>
+  <a href="../twin/">Twin</a>
+  <a href="https://github.com/di-omics/flex-assay-bench#readme">How to run it</a>
+</p>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,512 @@
+{
+ "label": "SIMULATED",
+ "model": "ASSUMED",
+ "kind": "ResidualPolicy",
+ "author": "Di Hu",
+ "note": "trained in the twin on an ASSUMED model (no real plate fitted yet); the envelope guard clamps every action",
+ "features": [
+  "bias",
+  "dilution",
+  "liquid_water",
+  "liquid_dye",
+  "liquid_dmso",
+  "liquid_cells",
+  "liquid_viscous",
+  "deep96",
+  "log2_volume_100",
+  "base_fraction",
+  "log2_fold_minus_1",
+  "points_minus_8_over_4",
+  "has_prev",
+  "prev_bias",
+  "prev_cv",
+  "prev_column_trend",
+  "prev_channel_spread"
+ ],
+ "actions": [
+  "asp_z_mm",
+  "disp_z_mm",
+  "asp_flow_ul_s",
+  "disp_flow_ul_s",
+  "blowout_frac",
+  "prewet_cycles",
+  "mix_cycles",
+  "mix_frac",
+  "delay_s",
+  "touch_tip",
+  "air_gap_ul"
+ ],
+ "step": {
+  "asp_z_mm": 1.0,
+  "disp_z_mm": 2.0,
+  "asp_flow_ul_s": 1.5,
+  "disp_flow_ul_s": 1.5,
+  "blowout_frac": 0.1,
+  "prewet_cycles": 1.5,
+  "mix_cycles": 3.0,
+  "mix_frac": 0.3,
+  "delay_s": 1.0,
+  "touch_tip": 1.0,
+  "air_gap_ul": 10.0
+ },
+ "W": [
+  [
+   -0.308413,
+   0.006826,
+   -0.013176,
+   -0.365997,
+   0.037986,
+   0.135755,
+   0.136617,
+   -0.159375,
+   -0.202052,
+   0.209474,
+   -0.775449,
+   0.08508,
+   0.087088,
+   -0.304908,
+   -0.073193,
+   0.205522,
+   -0.267221
+  ],
+  [
+   0.079825,
+   0.280219,
+   0.193035,
+   0.519007,
+   0.290678,
+   0.07488,
+   0.153194,
+   -0.070754,
+   0.15221,
+   0.028232,
+   0.127661,
+   -0.112591,
+   -0.052866,
+   0.158207,
+   0.173186,
+   0.352943,
+   0.03156
+  ],
+  [
+   -0.816552,
+   -0.167239,
+   -0.068033,
+   0.076257,
+   0.080623,
+   0.139945,
+   0.163597,
+   -0.34536,
+   0.044057,
+   -0.134569,
+   -0.341204,
+   0.019279,
+   -0.472778,
+   0.069276,
+   -0.071303,
+   0.037678,
+   -0.210937
+  ],
+  [
+   1.20269,
+   0.149801,
+   0.350742,
+   -0.31285,
+   0.076607,
+   0.512258,
+   -0.099362,
+   0.205087,
+   -0.386069,
+   0.26723,
+   0.101551,
+   0.244037,
+   0.235546,
+   0.006416,
+   0.116448,
+   -0.341371,
+   -0.31915
+  ],
+  [
+   -0.393894,
+   -0.382174,
+   0.087118,
+   -0.337733,
+   -0.075781,
+   0.145462,
+   -0.345805,
+   -0.095978,
+   -0.559285,
+   -0.145403,
+   0.049233,
+   -0.134824,
+   0.028984,
+   0.234303,
+   -0.075561,
+   0.2741,
+   0.140065
+  ],
+  [
+   0.243804,
+   -0.066434,
+   0.152427,
+   -0.06629,
+   0.418909,
+   0.300667,
+   -0.087745,
+   0.16364,
+   0.062985,
+   -0.180694,
+   0.246051,
+   0.239617,
+   0.27912,
+   -0.020964,
+   -0.140473,
+   0.152895,
+   0.229046
+  ],
+  [
+   -0.128051,
+   0.196761,
+   -0.336068,
+   -0.772143,
+   0.242076,
+   0.272147,
+   0.216168,
+   -0.187931,
+   -0.16905,
+   -0.239172,
+   0.094033,
+   0.086049,
+   -0.477379,
+   -0.174414,
+   0.130499,
+   -0.480973,
+   0.120145
+  ],
+  [
+   0.297052,
+   -0.02467,
+   -0.164499,
+   0.134593,
+   -0.694445,
+   0.068535,
+   -0.015937,
+   0.017629,
+   0.046307,
+   0.166271,
+   -0.005511,
+   -0.260769,
+   -0.014368,
+   -0.028846,
+   0.069446,
+   -0.287888,
+   -0.072248
+  ],
+  [
+   0.362774,
+   0.057817,
+   0.395668,
+   0.222742,
+   0.266546,
+   -0.267084,
+   0.120194,
+   0.158664,
+   0.030944,
+   -0.615189,
+   -0.167555,
+   -0.265484,
+   -0.12652,
+   -0.002127,
+   0.076832,
+   -0.337176,
+   0.105011
+  ],
+  [
+   -0.441989,
+   -0.239972,
+   0.049639,
+   0.116528,
+   0.033798,
+   -0.035277,
+   0.082626,
+   -0.28877,
+   -0.277763,
+   0.454763,
+   0.281601,
+   -0.008929,
+   -0.102041,
+   -0.035872,
+   0.360112,
+   0.320058,
+   0.423024
+  ],
+  [
+   0.228602,
+   -0.151118,
+   -0.577178,
+   -0.176204,
+   0.655466,
+   0.134204,
+   -0.220467,
+   -0.242633,
+   0.056118,
+   -0.115573,
+   -0.005913,
+   -0.36323,
+   -0.181199,
+   -0.429887,
+   0.151075,
+   -0.78424,
+   -0.005473
+  ]
+ ],
+ "meta": {
+  "label": "SIMULATED",
+  "trained_on": [
+   "uniform water 50 uL plate96",
+   "uniform water 200 uL plate96",
+   "uniform dye 100 uL onto 100 uL plate96",
+   "uniform dmso 20 uL plate96",
+   "uniform dmso 50 uL plate96",
+   "uniform viscous 30 uL plate96",
+   "uniform viscous 100 uL plate96",
+   "uniform cells 50 uL plate96",
+   "uniform cells 150 uL plate96",
+   "uniform water 300 uL deep96",
+   "uniform viscous 400 uL deep96",
+   "uniform dmso 200 uL onto 200 uL deep96",
+   "dilution water 2-fold 8 pts 100 uL plate96",
+   "dilution dmso 3-fold 8 pts 100 uL plate96",
+   "dilution viscous 2-fold 6 pts 150 uL plate96",
+   "dilution dye 4-fold 6 pts 120 uL plate96",
+   "dilution water 2-fold 11 pts 300 uL deep96",
+   "dilution dmso 2-fold 11 pts 400 uL deep96"
+  ],
+  "plates_per_episode": 4,
+  "iterations": 30,
+  "population": 32,
+  "batch": 12,
+  "seed": 0,
+  "best_iteration": 26,
+  "valid_mean_return": 0.58885,
+  "valid_expert_return": 0.49825,
+  "seconds": 314.7,
+  "history": [
+   {
+    "iteration": -1,
+    "valid_mean_return": 0.49825,
+    "note": "expert"
+   },
+   {
+    "iteration": 0,
+    "batch_best": 0.62571,
+    "batch_mean": 0.57581,
+    "valid_mean_return": 0.50493,
+    "seconds": 10.4
+   },
+   {
+    "iteration": 1,
+    "batch_best": 0.59704,
+    "batch_mean": 0.56561,
+    "valid_mean_return": 0.53077,
+    "seconds": 20.1
+   },
+   {
+    "iteration": 2,
+    "batch_best": 0.59767,
+    "batch_mean": 0.56504,
+    "valid_mean_return": 0.55122,
+    "seconds": 28.6
+   },
+   {
+    "iteration": 3,
+    "batch_best": 0.52901,
+    "batch_mean": 0.4729,
+    "valid_mean_return": 0.5554,
+    "seconds": 38.6
+   },
+   {
+    "iteration": 4,
+    "batch_best": 0.60666,
+    "batch_mean": 0.56612,
+    "valid_mean_return": 0.57047,
+    "seconds": 49.9
+   },
+   {
+    "iteration": 5,
+    "batch_best": 0.63473,
+    "batch_mean": 0.60944,
+    "valid_mean_return": 0.57318,
+    "seconds": 57.5
+   },
+   {
+    "iteration": 6,
+    "batch_best": 0.5945,
+    "batch_mean": 0.56265,
+    "valid_mean_return": 0.57081,
+    "seconds": 65.9
+   },
+   {
+    "iteration": 7,
+    "batch_best": 0.62052,
+    "batch_mean": 0.60056,
+    "valid_mean_return": 0.57248,
+    "seconds": 74.2
+   },
+   {
+    "iteration": 8,
+    "batch_best": 0.62548,
+    "batch_mean": 0.60094,
+    "valid_mean_return": 0.57078,
+    "seconds": 82.0
+   },
+   {
+    "iteration": 9,
+    "batch_best": 0.65445,
+    "batch_mean": 0.64688,
+    "valid_mean_return": 0.57619,
+    "seconds": 89.1
+   },
+   {
+    "iteration": 10,
+    "batch_best": 0.62993,
+    "batch_mean": 0.61444,
+    "valid_mean_return": 0.57514,
+    "seconds": 105.8
+   },
+   {
+    "iteration": 11,
+    "batch_best": 0.60944,
+    "batch_mean": 0.59178,
+    "valid_mean_return": 0.57703,
+    "seconds": 116.6
+   },
+   {
+    "iteration": 12,
+    "batch_best": 0.65601,
+    "batch_mean": 0.64717,
+    "valid_mean_return": 0.5823,
+    "seconds": 128.2
+   },
+   {
+    "iteration": 13,
+    "batch_best": 0.66159,
+    "batch_mean": 0.65167,
+    "valid_mean_return": 0.58203,
+    "seconds": 138.5
+   },
+   {
+    "iteration": 14,
+    "batch_best": 0.68073,
+    "batch_mean": 0.67401,
+    "valid_mean_return": 0.57716,
+    "seconds": 147.2
+   },
+   {
+    "iteration": 15,
+    "batch_best": 0.63083,
+    "batch_mean": 0.6068,
+    "valid_mean_return": 0.58365,
+    "seconds": 160.0
+   },
+   {
+    "iteration": 16,
+    "batch_best": 0.61395,
+    "batch_mean": 0.60144,
+    "valid_mean_return": 0.58125,
+    "seconds": 168.7
+   },
+   {
+    "iteration": 17,
+    "batch_best": 0.58744,
+    "batch_mean": 0.56796,
+    "valid_mean_return": 0.58615,
+    "seconds": 181.8
+   },
+   {
+    "iteration": 18,
+    "batch_best": 0.6468,
+    "batch_mean": 0.63727,
+    "valid_mean_return": 0.58332,
+    "seconds": 190.5
+   },
+   {
+    "iteration": 19,
+    "batch_best": 0.64662,
+    "batch_mean": 0.62838,
+    "valid_mean_return": 0.58438,
+    "seconds": 201.6
+   },
+   {
+    "iteration": 20,
+    "batch_best": 0.62769,
+    "batch_mean": 0.61834,
+    "valid_mean_return": 0.58572,
+    "seconds": 211.7
+   },
+   {
+    "iteration": 21,
+    "batch_best": 0.59763,
+    "batch_mean": 0.58275,
+    "valid_mean_return": 0.58667,
+    "seconds": 223.5
+   },
+   {
+    "iteration": 22,
+    "batch_best": 0.56945,
+    "batch_mean": 0.55916,
+    "valid_mean_return": 0.5868,
+    "seconds": 233.6
+   },
+   {
+    "iteration": 23,
+    "batch_best": 0.55389,
+    "batch_mean": 0.53901,
+    "valid_mean_return": 0.58678,
+    "seconds": 246.1
+   },
+   {
+    "iteration": 24,
+    "batch_best": 0.63142,
+    "batch_mean": 0.62328,
+    "valid_mean_return": 0.58542,
+    "seconds": 257.8
+   },
+   {
+    "iteration": 25,
+    "batch_best": 0.67309,
+    "batch_mean": 0.66418,
+    "valid_mean_return": 0.585,
+    "seconds": 267.9
+   },
+   {
+    "iteration": 26,
+    "batch_best": 0.599,
+    "batch_mean": 0.58807,
+    "valid_mean_return": 0.58885,
+    "seconds": 276.1
+   },
+   {
+    "iteration": 27,
+    "batch_best": 0.65171,
+    "batch_mean": 0.64608,
+    "valid_mean_return": 0.58652,
+    "seconds": 282.5
+   },
+   {
+    "iteration": 28,
+    "batch_best": 0.59545,
+    "batch_mean": 0.58177,
+    "valid_mean_return": 0.58697,
+    "seconds": 293.2
+   },
+   {
+    "iteration": 29,
+    "batch_best": 0.66069,
+    "batch_mean": 0.65326,
+    "valid_mean_return": 0.58486,
+    "seconds": 314.7
+   }
+  ]
+ }
+}

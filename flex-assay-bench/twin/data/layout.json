@@ -1,0 +1,1334 @@
+{
+ "schema": "flexbench.layout/1",
+ "label": "SIMULATED: robot time from a move-time model (maker motion defaults, engine arc rules); no layout here has run on a robot.",
+ "seed": 0,
+ "restarts": 48,
+ "protocols": [
+  "ip1_96_p1000",
+  "camp_gs_96_p1000",
+  "camp_gi_96_p1000",
+  "barr_96_p1000_day2"
+ ],
+ "trash": "A3",
+ "slots": [
+  "A1",
+  "A2",
+  "B1",
+  "B2",
+  "B3",
+  "C1",
+  "C2",
+  "C3",
+  "D1",
+  "D2",
+  "D3"
+ ],
+ "constraints": {
+  "trash": "fixed where the protocols put it (A3)",
+  "slots": "the 12 deck slots only; staging slots A4-D4 are gripper only (deck areaType stagingSlot)",
+  "reach": "every pipette point inside the verified travel limits (home X and Y are the maxima)",
+  "shared": "one layout for the whole mix",
+  "user": {}
+ },
+ "per_protocol": {
+  "ip1_96_p1000": {
+   "file": "protocols/ip1_96_p1000.py",
+   "pipette": "flex_8channel_1000",
+   "roles": {
+    "pcr96": {
+     "load_name": "nest_96_wellplate_100ul_pcr_full_skirt",
+     "kind": "labware",
+     "label": "compound stocks (column 1)"
+    },
+    "deep96": {
+     "load_name": "nest_96_wellplate_2ml_deep",
+     "kind": "labware",
+     "label": "dilution plate"
+    },
+    "res12": {
+     "load_name": "nest_12_reservoir_15ml",
+     "kind": "labware",
+     "label": "reagent reservoir"
+    },
+    "plate96": {
+     "load_name": "corning_96_wellplate_360ul_flat",
+     "kind": "labware",
+     "label": "assay plate"
+    },
+    "plate96s": {
+     "load_name": "corning_96_wellplate_360ul_flat",
+     "kind": "labware",
+     "label": "HTRF standards plate"
+    },
+    "t50#1": {
+     "load_name": "opentrons_flex_96_filtertiprack_50ul",
+     "kind": "tiprack",
+     "label": "tips t50"
+    },
+    "t50#2": {
+     "load_name": "opentrons_flex_96_filtertiprack_50ul",
+     "kind": "tiprack",
+     "label": "tips t50"
+    },
+    "t200#1": {
+     "load_name": "opentrons_flex_96_filtertiprack_200ul",
+     "kind": "tiprack",
+     "label": "tips t200"
+    },
+    "t200#2": {
+     "load_name": "opentrons_flex_96_filtertiprack_200ul",
+     "kind": "tiprack",
+     "label": "tips t200"
+    },
+    "t1000#1": {
+     "load_name": "opentrons_flex_96_filtertiprack_1000ul",
+     "kind": "tiprack",
+     "label": "tips t1000"
+    }
+   },
+   "current": {
+    "layout": {
+     "pcr96": "D1",
+     "deep96": "C2",
+     "res12": "D2",
+     "plate96": "B2",
+     "plate96s": "B3",
+     "t50#1": "A1",
+     "t50#2": "A2",
+     "t200#1": "B1",
+     "t200#2": "C1",
+     "t1000#1": "C3"
+    },
+    "seconds": {
+     "xy": 237.728,
+     "z": 661.096,
+     "plunger": 311.867,
+     "tips": 160.495,
+     "total": 1371.186
+    },
+    "violations": []
+   },
+   "best": {
+    "layout": {
+     "pcr96": "A1",
+     "deep96": "B2",
+     "res12": "C2",
+     "plate96": "C1",
+     "plate96s": "C3",
+     "t50#1": "A2",
+     "t50#2": "D2",
+     "t200#1": "B3",
+     "t200#2": "B1",
+     "t1000#1": "D3"
+    },
+    "seconds": {
+     "xy": 193.433,
+     "z": 661.096,
+     "plunger": 311.867,
+     "tips": 160.495,
+     "total": 1326.891
+    },
+    "moved": [
+     "deep96",
+     "pcr96",
+     "plate96",
+     "plate96s",
+     "res12",
+     "t1000#1",
+     "t200#1",
+     "t200#2",
+     "t50#1",
+     "t50#2"
+    ]
+   },
+   "few_changes": [
+    {
+     "changes": 1,
+     "layout": {
+      "pcr96": "D1",
+      "deep96": "C2",
+      "res12": "C3",
+      "plate96": "B2",
+      "plate96s": "B3",
+      "t50#1": "A1",
+      "t50#2": "A2",
+      "t200#1": "B1",
+      "t200#2": "C1",
+      "t1000#1": "D2"
+     },
+     "seconds": 1341.179,
+     "saved_seconds": 30.007,
+     "moved": [
+      "res12",
+      "t1000#1"
+     ]
+    },
+    {
+     "changes": 2,
+     "layout": {
+      "pcr96": "D1",
+      "deep96": "B2",
+      "res12": "C3",
+      "plate96": "C2",
+      "plate96s": "B3",
+      "t50#1": "A1",
+      "t50#2": "A2",
+      "t200#1": "B1",
+      "t200#2": "C1",
+      "t1000#1": "D2"
+     },
+     "seconds": 1334.994,
+     "saved_seconds": 36.192,
+     "moved": [
+      "deep96",
+      "plate96",
+      "res12",
+      "t1000#1"
+     ]
+    },
+    {
+     "changes": 3,
+     "layout": {
+      "pcr96": "D1",
+      "deep96": "B2",
+      "res12": "C3",
+      "plate96": "C2",
+      "plate96s": "B3",
+      "t50#1": "A1",
+      "t50#2": "B1",
+      "t200#1": "A2",
+      "t200#2": "C1",
+      "t1000#1": "D2"
+     },
+     "seconds": 1331.011,
+     "saved_seconds": 40.175,
+     "moved": [
+      "deep96",
+      "plate96",
+      "res12",
+      "t1000#1",
+      "t200#1",
+      "t50#2"
+     ]
+    }
+   ],
+   "saved_seconds": 44.295,
+   "saved_percent": 3.23
+  },
+  "camp_gs_96_p1000": {
+   "file": "protocols/camp_gs_96_p1000.py",
+   "pipette": "flex_8channel_1000",
+   "roles": {
+    "pcr96": {
+     "load_name": "nest_96_wellplate_100ul_pcr_full_skirt",
+     "kind": "labware",
+     "label": "compound stocks (column 1)"
+    },
+    "deep96": {
+     "load_name": "nest_96_wellplate_2ml_deep",
+     "kind": "labware",
+     "label": "dilution plate"
+    },
+    "res12": {
+     "load_name": "nest_12_reservoir_15ml",
+     "kind": "labware",
+     "label": "reagent reservoir"
+    },
+    "plate96": {
+     "load_name": "corning_96_wellplate_360ul_flat",
+     "kind": "labware",
+     "label": "assay plate"
+    },
+    "plate96s": {
+     "load_name": "corning_96_wellplate_360ul_flat",
+     "kind": "labware",
+     "label": "HTRF standards plate"
+    },
+    "t50#1": {
+     "load_name": "opentrons_flex_96_filtertiprack_50ul",
+     "kind": "tiprack",
+     "label": "tips t50"
+    },
+    "t50#2": {
+     "load_name": "opentrons_flex_96_filtertiprack_50ul",
+     "kind": "tiprack",
+     "label": "tips t50"
+    },
+    "t200#1": {
+     "load_name": "opentrons_flex_96_filtertiprack_200ul",
+     "kind": "tiprack",
+     "label": "tips t200"
+    },
+    "t200#2": {
+     "load_name": "opentrons_flex_96_filtertiprack_200ul",
+     "kind": "tiprack",
+     "label": "tips t200"
+    },
+    "t1000#1": {
+     "load_name": "opentrons_flex_96_filtertiprack_1000ul",
+     "kind": "tiprack",
+     "label": "tips t1000"
+    }
+   },
+   "current": {
+    "layout": {
+     "pcr96": "D1",
+     "deep96": "C2",
+     "res12": "D2",
+     "plate96": "B2",
+     "plate96s": "B3",
+     "t50#1": "A1",
+     "t50#2": "A2",
+     "t200#1": "B1",
+     "t200#2": "C1",
+     "t1000#1": "C3"
+    },
+    "seconds": {
+     "xy": 246.787,
+     "z": 692.094,
+     "plunger": 303.252,
+     "tips": 165.845,
+     "total": 1407.978
+    },
+    "violations": []
+   },
+   "best": {
+    "layout": {
+     "pcr96": "A1",
+     "deep96": "B2",
+     "res12": "C2",
+     "plate96": "C1",
+     "plate96s": "C3",
+     "t50#1": "A2",
+     "t50#2": "B1",
+     "t200#1": "B3",
+     "t200#2": "D3",
+     "t1000#1": "D2"
+    },
+    "seconds": {
+     "xy": 201.644,
+     "z": 692.094,
+     "plunger": 303.252,
+     "tips": 165.845,
+     "total": 1362.835
+    },
+    "moved": [
+     "deep96",
+     "pcr96",
+     "plate96",
+     "plate96s",
+     "res12",
+     "t1000#1",
+     "t200#1",
+     "t200#2",
+     "t50#1",
+     "t50#2"
+    ]
+   },
+   "few_changes": [
+    {
+     "changes": 1,
+     "layout": {
+      "pcr96": "D1",
+      "deep96": "C2",
+      "res12": "C3",
+      "plate96": "B2",
+      "plate96s": "B3",
+      "t50#1": "A1",
+      "t50#2": "A2",
+      "t200#1": "B1",
+      "t200#2": "C1",
+      "t1000#1": "D2"
+     },
+     "seconds": 1375.19,
+     "saved_seconds": 32.788,
+     "moved": [
+      "res12",
+      "t1000#1"
+     ]
+    },
+    {
+     "changes": 2,
+     "layout": {
+      "pcr96": "D1",
+      "deep96": "B2",
+      "res12": "C3",
+      "plate96": "C2",
+      "plate96s": "B3",
+      "t50#1": "A1",
+      "t50#2": "A2",
+      "t200#1": "B1",
+      "t200#2": "C1",
+      "t1000#1": "D2"
+     },
+     "seconds": 1368.639,
+     "saved_seconds": 39.339,
+     "moved": [
+      "deep96",
+      "plate96",
+      "res12",
+      "t1000#1"
+     ]
+    },
+    {
+     "changes": 3,
+     "layout": {
+      "pcr96": "D1",
+      "deep96": "B2",
+      "res12": "C3",
+      "plate96": "C2",
+      "plate96s": "B3",
+      "t50#1": "A1",
+      "t50#2": "B1",
+      "t200#1": "A2",
+      "t200#2": "C1",
+      "t1000#1": "D2"
+     },
+     "seconds": 1366.037,
+     "saved_seconds": 41.941,
+     "moved": [
+      "deep96",
+      "plate96",
+      "res12",
+      "t1000#1",
+      "t200#1",
+      "t50#2"
+     ]
+    }
+   ],
+   "saved_seconds": 45.143,
+   "saved_percent": 3.21
+  },
+  "camp_gi_96_p1000": {
+   "file": "protocols/camp_gi_96_p1000.py",
+   "pipette": "flex_8channel_1000",
+   "roles": {
+    "pcr96": {
+     "load_name": "nest_96_wellplate_100ul_pcr_full_skirt",
+     "kind": "labware",
+     "label": "compound stocks (column 1)"
+    },
+    "deep96": {
+     "load_name": "nest_96_wellplate_2ml_deep",
+     "kind": "labware",
+     "label": "dilution plate"
+    },
+    "res12": {
+     "load_name": "nest_12_reservoir_15ml",
+     "kind": "labware",
+     "label": "reagent reservoir"
+    },
+    "plate96": {
+     "load_name": "corning_96_wellplate_360ul_flat",
+     "kind": "labware",
+     "label": "assay plate"
+    },
+    "plate96s": {
+     "load_name": "corning_96_wellplate_360ul_flat",
+     "kind": "labware",
+     "label": "HTRF standards plate"
+    },
+    "t50#1": {
+     "load_name": "opentrons_flex_96_filtertiprack_50ul",
+     "kind": "tiprack",
+     "label": "tips t50"
+    },
+    "t50#2": {
+     "load_name": "opentrons_flex_96_filtertiprack_50ul",
+     "kind": "tiprack",
+     "label": "tips t50"
+    },
+    "t50#3": {
+     "load_name": "opentrons_flex_96_filtertiprack_50ul",
+     "kind": "tiprack",
+     "label": "tips t50"
+    },
+    "t200#1": {
+     "load_name": "opentrons_flex_96_filtertiprack_200ul",
+     "kind": "tiprack",
+     "label": "tips t200"
+    },
+    "t200#2": {
+     "load_name": "opentrons_flex_96_filtertiprack_200ul",
+     "kind": "tiprack",
+     "label": "tips t200"
+    },
+    "t1000#1": {
+     "load_name": "opentrons_flex_96_filtertiprack_1000ul",
+     "kind": "tiprack",
+     "label": "tips t1000"
+    }
+   },
+   "current": {
+    "layout": {
+     "pcr96": "D1",
+     "deep96": "C2",
+     "res12": "D2",
+     "plate96": "B2",
+     "plate96s": "B3",
+     "t50#1": "A1",
+     "t50#2": "A2",
+     "t50#3": "B1",
+     "t200#1": "C1",
+     "t200#2": "C3",
+     "t1000#1": "D3"
+    },
+    "seconds": {
+     "xy": 299.331,
+     "z": 807.467,
+     "plunger": 296.79,
+     "tips": 230.043,
+     "total": 1633.631
+    },
+    "violations": []
+   },
+   "best": {
+    "layout": {
+     "pcr96": "D1",
+     "deep96": "B1",
+     "res12": "B2",
+     "plate96": "A2",
+     "plate96s": "C2",
+     "t50#1": "C1",
+     "t50#2": "B3",
+     "t50#3": "C3",
+     "t200#1": "A1",
+     "t200#2": "D2",
+     "t1000#1": "D3"
+    },
+    "seconds": {
+     "xy": 247.968,
+     "z": 807.467,
+     "plunger": 296.79,
+     "tips": 230.043,
+     "total": 1582.268
+    },
+    "moved": [
+     "deep96",
+     "plate96",
+     "plate96s",
+     "res12",
+     "t200#1",
+     "t200#2",
+     "t50#1",
+     "t50#2",
+     "t50#3"
+    ]
+   },
+   "few_changes": [
+    {
+     "changes": 1,
+     "layout": {
+      "pcr96": "D1",
+      "deep96": "C2",
+      "res12": "C3",
+      "plate96": "B2",
+      "plate96s": "B3",
+      "t50#1": "A1",
+      "t50#2": "A2",
+      "t50#3": "B1",
+      "t200#1": "C1",
+      "t200#2": "D2",
+      "t1000#1": "D3"
+     },
+     "seconds": 1596.883,
+     "saved_seconds": 36.748,
+     "moved": [
+      "res12",
+      "t200#2"
+     ]
+    },
+    {
+     "changes": 2,
+     "layout": {
+      "pcr96": "D1",
+      "deep96": "B1",
+      "res12": "C2",
+      "plate96": "B2",
+      "plate96s": "B3",
+      "t50#1": "A1",
+      "t50#2": "A2",
+      "t50#3": "D2",
+      "t200#1": "C1",
+      "t200#2": "C3",
+      "t1000#1": "D3"
+     },
+     "seconds": 1590.135,
+     "saved_seconds": 43.496,
+     "moved": [
+      "deep96",
+      "res12",
+      "t50#3"
+     ]
+    },
+    {
+     "changes": 3,
+     "layout": {
+      "pcr96": "D1",
+      "deep96": "B1",
+      "res12": "C2",
+      "plate96": "B2",
+      "plate96s": "B3",
+      "t50#1": "A1",
+      "t50#2": "A2",
+      "t50#3": "C3",
+      "t200#1": "C1",
+      "t200#2": "D2",
+      "t1000#1": "D3"
+     },
+     "seconds": 1588.309,
+     "saved_seconds": 45.322,
+     "moved": [
+      "deep96",
+      "res12",
+      "t200#2",
+      "t50#3"
+     ]
+    }
+   ],
+   "saved_seconds": 51.363,
+   "saved_percent": 3.14
+  },
+  "barr_96_p1000_day2": {
+   "file": "protocols/barr_96_p1000_day2.py",
+   "pipette": "flex_8channel_1000",
+   "roles": {
+    "pcr96": {
+     "load_name": "nest_96_wellplate_100ul_pcr_full_skirt",
+     "kind": "labware",
+     "label": "compound stocks (column 1)"
+    },
+    "deep96": {
+     "load_name": "nest_96_wellplate_2ml_deep",
+     "kind": "labware",
+     "label": "dilution plate"
+    },
+    "res12": {
+     "load_name": "nest_12_reservoir_15ml",
+     "kind": "labware",
+     "label": "reagent reservoir"
+    },
+    "plate96": {
+     "load_name": "corning_96_wellplate_360ul_flat",
+     "kind": "labware",
+     "label": "assay plate"
+    },
+    "t50#1": {
+     "load_name": "opentrons_flex_96_filtertiprack_50ul",
+     "kind": "tiprack",
+     "label": "tips t50"
+    },
+    "t50#2": {
+     "load_name": "opentrons_flex_96_filtertiprack_50ul",
+     "kind": "tiprack",
+     "label": "tips t50"
+    },
+    "t200#1": {
+     "load_name": "opentrons_flex_96_filtertiprack_200ul",
+     "kind": "tiprack",
+     "label": "tips t200"
+    },
+    "t200#2": {
+     "load_name": "opentrons_flex_96_filtertiprack_200ul",
+     "kind": "tiprack",
+     "label": "tips t200"
+    }
+   },
+   "current": {
+    "layout": {
+     "pcr96": "D1",
+     "deep96": "C2",
+     "res12": "D2",
+     "plate96": "B2",
+     "t50#1": "A1",
+     "t50#2": "A2",
+     "t200#1": "B1",
+     "t200#2": "C1"
+    },
+    "seconds": {
+     "xy": 147.617,
+     "z": 397.602,
+     "plunger": 117.956,
+     "tips": 139.096,
+     "total": 802.271
+    },
+    "violations": []
+   },
+   "best": {
+    "layout": {
+     "pcr96": "A1",
+     "deep96": "B2",
+     "res12": "C3",
+     "plate96": "B3",
+     "t50#1": "A2",
+     "t50#2": "B1",
+     "t200#1": "C2",
+     "t200#2": "D3"
+    },
+    "seconds": {
+     "xy": 122.043,
+     "z": 397.602,
+     "plunger": 117.956,
+     "tips": 139.096,
+     "total": 776.697
+    },
+    "moved": [
+     "deep96",
+     "pcr96",
+     "plate96",
+     "res12",
+     "t200#1",
+     "t200#2",
+     "t50#1",
+     "t50#2"
+    ]
+   },
+   "few_changes": [
+    {
+     "changes": 1,
+     "layout": {
+      "pcr96": "D1",
+      "deep96": "C2",
+      "res12": "D2",
+      "plate96": "B2",
+      "t50#1": "B3",
+      "t50#2": "A2",
+      "t200#1": "B1",
+      "t200#2": "C1"
+     },
+     "seconds": 792.681,
+     "saved_seconds": 9.59,
+     "moved": [
+      "t50#1"
+     ]
+    },
+    {
+     "changes": 2,
+     "layout": {
+      "pcr96": "D1",
+      "deep96": "C2",
+      "res12": "C3",
+      "plate96": "B2",
+      "t50#1": "B3",
+      "t50#2": "A2",
+      "t200#1": "B1",
+      "t200#2": "C1"
+     },
+     "seconds": 785.082,
+     "saved_seconds": 17.189,
+     "moved": [
+      "res12",
+      "t50#1"
+     ]
+    },
+    {
+     "changes": 3,
+     "layout": {
+      "pcr96": "D1",
+      "deep96": "C2",
+      "res12": "C3",
+      "plate96": "B2",
+      "t50#1": "B3",
+      "t50#2": "B1",
+      "t200#1": "A2",
+      "t200#2": "C1"
+     },
+     "seconds": 782.159,
+     "saved_seconds": 20.112,
+     "moved": [
+      "res12",
+      "t200#1",
+      "t50#1",
+      "t50#2"
+     ]
+    }
+   ],
+   "saved_seconds": 25.574,
+   "saved_percent": 3.19
+  }
+ },
+ "shared": {
+  "roles": [
+   "pcr96",
+   "deep96",
+   "res12",
+   "plate96",
+   "plate96s",
+   "t50#1",
+   "t50#2",
+   "t200#1",
+   "t200#2",
+   "t1000#1",
+   "t50#3"
+  ],
+  "current": {
+   "layout": {
+    "pcr96": "D1",
+    "deep96": "C2",
+    "res12": "D2",
+    "plate96": "B2",
+    "plate96s": "B3",
+    "t50#1": "A1",
+    "t50#2": "A2",
+    "t50#3": "B1",
+    "t200#1": "C1",
+    "t200#2": "C3",
+    "t1000#1": "D3"
+   },
+   "source": "camp_gi_96_p1000's layout, other roles added in their own slot when free",
+   "seconds": {
+    "xy": 929.535,
+    "z": 2558.259,
+    "plunger": 1029.865,
+    "tips": 695.479,
+    "total": 5213.138
+   },
+   "per_protocol": {
+    "ip1_96_p1000": 1370.809,
+    "camp_gs_96_p1000": 1407.544,
+    "camp_gi_96_p1000": 1633.631,
+    "barr_96_p1000_day2": 801.154
+   }
+  },
+  "own_layouts": {
+   "seconds": {
+    "xy": 931.463,
+    "z": 2558.259,
+    "plunger": 1029.865,
+    "tips": 695.479,
+    "total": 5215.066
+   },
+   "per_protocol": {
+    "ip1_96_p1000": 1371.186,
+    "camp_gs_96_p1000": 1407.978,
+    "camp_gi_96_p1000": 1633.631,
+    "barr_96_p1000_day2": 802.271
+   },
+   "note": "each protocol in its own current layout (the deck is re-laid between runs)"
+  },
+  "best": {
+   "layout": {
+    "pcr96": "A1",
+    "deep96": "B2",
+    "res12": "C3",
+    "plate96": "B3",
+    "plate96s": "D3",
+    "t50#1": "A2",
+    "t50#2": "D2",
+    "t200#1": "C2",
+    "t200#2": "D1",
+    "t1000#1": "C1",
+    "t50#3": "B1"
+   },
+   "seconds": {
+    "xy": 772.328,
+    "z": 2558.259,
+    "plunger": 1029.865,
+    "tips": 695.479,
+    "total": 5055.931
+   },
+   "per_protocol": {
+    "ip1_96_p1000": 1328.857,
+    "camp_gs_96_p1000": 1363.906,
+    "camp_gi_96_p1000": 1585.567,
+    "barr_96_p1000_day2": 777.601
+   },
+   "moved": [
+    "deep96",
+    "pcr96",
+    "plate96",
+    "plate96s",
+    "res12",
+    "t1000#1",
+    "t200#1",
+    "t200#2",
+    "t50#1",
+    "t50#2"
+   ]
+  },
+  "few_changes": [
+   {
+    "changes": 1,
+    "layout": {
+     "pcr96": "D1",
+     "deep96": "C2",
+     "res12": "C3",
+     "plate96": "B2",
+     "plate96s": "B3",
+     "t50#1": "A1",
+     "t50#2": "A2",
+     "t200#1": "C1",
+     "t200#2": "D2",
+     "t1000#1": "D3",
+     "t50#3": "B1"
+    },
+    "seconds": 5107.304,
+    "saved_seconds": 105.834,
+    "moved": [
+     "res12",
+     "t200#2"
+    ]
+   },
+   {
+    "changes": 2,
+    "layout": {
+     "pcr96": "D1",
+     "deep96": "B2",
+     "res12": "C3",
+     "plate96": "C2",
+     "plate96s": "B3",
+     "t50#1": "A1",
+     "t50#2": "A2",
+     "t200#1": "C1",
+     "t200#2": "D2",
+     "t1000#1": "D3",
+     "t50#3": "B1"
+    },
+    "seconds": 5089.477,
+    "saved_seconds": 123.661,
+    "moved": [
+     "deep96",
+     "plate96",
+     "res12",
+     "t200#2"
+    ]
+   },
+   {
+    "changes": 3,
+    "layout": {
+     "pcr96": "D1",
+     "deep96": "B2",
+     "res12": "C3",
+     "plate96": "C2",
+     "plate96s": "B3",
+     "t50#1": "A1",
+     "t50#2": "C1",
+     "t200#1": "A2",
+     "t200#2": "D2",
+     "t1000#1": "D3",
+     "t50#3": "B1"
+    },
+    "seconds": 5076.038,
+    "saved_seconds": 137.1,
+    "moved": [
+     "deep96",
+     "plate96",
+     "res12",
+     "t200#1",
+     "t200#2",
+     "t50#2"
+    ]
+   }
+  ],
+  "saved_seconds": 157.207
+ },
+ "model": {
+  "move": "per straight segment: trapezoid from the start speed (max speed discontinuity) at the default acceleration to min(400 mm/s, each axis's max speed along the segment), from defaults_ot3.py (low_throughput); profile shape estimated (opentrons_hardware is not installed)",
+  "arcs": "engine rule: 10 mm over the tallest labware between labware, 5 mm over the labware top between wells, straight within a well",
+  "plunger": "volume / flow rate from the protocol's FLOW; push-out at the dispense rate",
+  "tips": "pickup press and release from the pipette definition; eject at the eject speed and back",
+  "not_counted": "deck setup, pauses and operator steps, controller latency, homing at the start and end"
+ },
+ "engine_check": [
+  {
+   "protocol": "ip1_96_p1000",
+   "layout": {
+    "pcr96": "A1",
+    "deep96": "B2",
+    "res12": "C2",
+    "plate96": "C1",
+    "plate96s": "C3",
+    "t50#1": "A2",
+    "t50#2": "D2",
+    "t200#1": "B3",
+    "t200#2": "B1",
+    "t1000#1": "D3"
+   },
+   "engine": "opentrons analyze (opentrons 10.1.0)",
+   "result": "ok",
+   "errors": 0,
+   "commands": 451,
+   "compared": 354,
+   "model_stops": 354,
+   "same_order": true,
+   "max_diff_mm": 0.0,
+   "ok": true,
+   "loaded": {
+    "opentrons_flex_96_filtertiprack_50ul": [
+     "A2",
+     "D2"
+    ],
+    "opentrons_flex_96_filtertiprack_200ul": [
+     "B3",
+     "B1"
+    ],
+    "opentrons_flex_96_filtertiprack_1000ul": [
+     "D3"
+    ],
+    "nest_96_wellplate_100ul_pcr_full_skirt": [
+     "A1"
+    ],
+    "nest_96_wellplate_2ml_deep": [
+     "B2"
+    ],
+    "nest_12_reservoir_15ml": [
+     "C2"
+    ],
+    "corning_96_wellplate_360ul_flat": [
+     "C1",
+     "C3"
+    ]
+   },
+   "which": "best for this protocol"
+  },
+  {
+   "protocol": "camp_gs_96_p1000",
+   "layout": {
+    "pcr96": "A1",
+    "deep96": "B2",
+    "res12": "C2",
+    "plate96": "C1",
+    "plate96s": "C3",
+    "t50#1": "A2",
+    "t50#2": "B1",
+    "t200#1": "B3",
+    "t200#2": "D3",
+    "t1000#1": "D2"
+   },
+   "engine": "opentrons analyze (opentrons 10.1.0)",
+   "result": "ok",
+   "errors": 0,
+   "commands": 461,
+   "compared": 362,
+   "model_stops": 362,
+   "same_order": true,
+   "max_diff_mm": 0.0,
+   "ok": true,
+   "loaded": {
+    "opentrons_flex_96_filtertiprack_50ul": [
+     "A2",
+     "B1"
+    ],
+    "opentrons_flex_96_filtertiprack_200ul": [
+     "B3",
+     "D3"
+    ],
+    "opentrons_flex_96_filtertiprack_1000ul": [
+     "D2"
+    ],
+    "nest_96_wellplate_100ul_pcr_full_skirt": [
+     "A1"
+    ],
+    "nest_96_wellplate_2ml_deep": [
+     "B2"
+    ],
+    "nest_12_reservoir_15ml": [
+     "C2"
+    ],
+    "corning_96_wellplate_360ul_flat": [
+     "C1",
+     "C3"
+    ]
+   },
+   "which": "best for this protocol"
+  },
+  {
+   "protocol": "camp_gi_96_p1000",
+   "layout": {
+    "pcr96": "D1",
+    "deep96": "B1",
+    "res12": "B2",
+    "plate96": "A2",
+    "plate96s": "C2",
+    "t50#1": "C1",
+    "t50#2": "B3",
+    "t50#3": "C3",
+    "t200#1": "A1",
+    "t200#2": "D2",
+    "t1000#1": "D3"
+   },
+   "engine": "opentrons analyze (opentrons 10.1.0)",
+   "result": "ok",
+   "errors": 0,
+   "commands": 552,
+   "compared": 426,
+   "model_stops": 426,
+   "same_order": true,
+   "max_diff_mm": 0.0,
+   "ok": true,
+   "loaded": {
+    "opentrons_flex_96_filtertiprack_50ul": [
+     "C1",
+     "B3",
+     "C3"
+    ],
+    "opentrons_flex_96_filtertiprack_200ul": [
+     "A1",
+     "D2"
+    ],
+    "opentrons_flex_96_filtertiprack_1000ul": [
+     "D3"
+    ],
+    "nest_96_wellplate_100ul_pcr_full_skirt": [
+     "D1"
+    ],
+    "nest_96_wellplate_2ml_deep": [
+     "B1"
+    ],
+    "nest_12_reservoir_15ml": [
+     "B2"
+    ],
+    "corning_96_wellplate_360ul_flat": [
+     "A2",
+     "C2"
+    ]
+   },
+   "which": "best for this protocol"
+  },
+  {
+   "protocol": "barr_96_p1000_day2",
+   "layout": {
+    "pcr96": "A1",
+    "deep96": "B2",
+    "res12": "C3",
+    "plate96": "B3",
+    "t50#1": "A2",
+    "t50#2": "B1",
+    "t200#1": "C2",
+    "t200#2": "D3"
+   },
+   "engine": "opentrons analyze (opentrons 10.1.0)",
+   "result": "ok",
+   "errors": 0,
+   "commands": 338,
+   "compared": 262,
+   "model_stops": 262,
+   "same_order": true,
+   "max_diff_mm": 0.0,
+   "ok": true,
+   "loaded": {
+    "opentrons_flex_96_filtertiprack_50ul": [
+     "A2",
+     "B1"
+    ],
+    "opentrons_flex_96_filtertiprack_200ul": [
+     "C2",
+     "D3"
+    ],
+    "nest_96_wellplate_100ul_pcr_full_skirt": [
+     "A1"
+    ],
+    "nest_96_wellplate_2ml_deep": [
+     "B2"
+    ],
+    "nest_12_reservoir_15ml": [
+     "C3"
+    ],
+    "corning_96_wellplate_360ul_flat": [
+     "B3"
+    ]
+   },
+   "which": "best for this protocol"
+  },
+  {
+   "protocol": "ip1_96_p1000",
+   "layout": {
+    "pcr96": "A1",
+    "deep96": "B2",
+    "res12": "C3",
+    "plate96": "B3",
+    "plate96s": "D3",
+    "t50#1": "A2",
+    "t50#2": "D2",
+    "t200#1": "C2",
+    "t200#2": "D1",
+    "t1000#1": "C1"
+   },
+   "engine": "opentrons analyze (opentrons 10.1.0)",
+   "result": "ok",
+   "errors": 0,
+   "commands": 451,
+   "compared": 354,
+   "model_stops": 354,
+   "same_order": true,
+   "max_diff_mm": 0.0,
+   "ok": true,
+   "loaded": {
+    "opentrons_flex_96_filtertiprack_50ul": [
+     "A2",
+     "D2"
+    ],
+    "opentrons_flex_96_filtertiprack_200ul": [
+     "C2",
+     "D1"
+    ],
+    "opentrons_flex_96_filtertiprack_1000ul": [
+     "C1"
+    ],
+    "nest_96_wellplate_100ul_pcr_full_skirt": [
+     "A1"
+    ],
+    "nest_96_wellplate_2ml_deep": [
+     "B2"
+    ],
+    "nest_12_reservoir_15ml": [
+     "C3"
+    ],
+    "corning_96_wellplate_360ul_flat": [
+     "B3",
+     "D3"
+    ]
+   },
+   "which": "shared layout for the mix"
+  },
+  {
+   "protocol": "camp_gs_96_p1000",
+   "layout": {
+    "pcr96": "A1",
+    "deep96": "B2",
+    "res12": "C3",
+    "plate96": "B3",
+    "plate96s": "D3",
+    "t50#1": "A2",
+    "t50#2": "D2",
+    "t200#1": "C2",
+    "t200#2": "D1",
+    "t1000#1": "C1"
+   },
+   "engine": "opentrons analyze (opentrons 10.1.0)",
+   "result": "ok",
+   "errors": 0,
+   "commands": 461,
+   "compared": 362,
+   "model_stops": 362,
+   "same_order": true,
+   "max_diff_mm": 0.0,
+   "ok": true,
+   "loaded": {
+    "opentrons_flex_96_filtertiprack_50ul": [
+     "A2",
+     "D2"
+    ],
+    "opentrons_flex_96_filtertiprack_200ul": [
+     "C2",
+     "D1"
+    ],
+    "opentrons_flex_96_filtertiprack_1000ul": [
+     "C1"
+    ],
+    "nest_96_wellplate_100ul_pcr_full_skirt": [
+     "A1"
+    ],
+    "nest_96_wellplate_2ml_deep": [
+     "B2"
+    ],
+    "nest_12_reservoir_15ml": [
+     "C3"
+    ],
+    "corning_96_wellplate_360ul_flat": [
+     "B3",
+     "D3"
+    ]
+   },
+   "which": "shared layout for the mix"
+  },
+  {
+   "protocol": "camp_gi_96_p1000",
+   "layout": {
+    "pcr96": "A1",
+    "deep96": "B2",
+    "res12": "C3",
+    "plate96": "B3",
+    "plate96s": "D3",
+    "t50#1": "A2",
+    "t50#2": "D2",
+    "t50#3": "B1",
+    "t200#1": "C2",
+    "t200#2": "D1",
+    "t1000#1": "C1"
+   },
+   "engine": "opentrons analyze (opentrons 10.1.0)",
+   "result": "ok",
+   "errors": 0,
+   "commands": 552,
+   "compared": 426,
+   "model_stops": 426,
+   "same_order": true,
+   "max_diff_mm": 0.0,
+   "ok": true,
+   "loaded": {
+    "opentrons_flex_96_filtertiprack_50ul": [
+     "A2",
+     "D2",
+     "B1"
+    ],
+    "opentrons_flex_96_filtertiprack_200ul": [
+     "C2",
+     "D1"
+    ],
+    "opentrons_flex_96_filtertiprack_1000ul": [
+     "C1"
+    ],
+    "nest_96_wellplate_100ul_pcr_full_skirt": [
+     "A1"
+    ],
+    "nest_96_wellplate_2ml_deep": [
+     "B2"
+    ],
+    "nest_12_reservoir_15ml": [
+     "C3"
+    ],
+    "corning_96_wellplate_360ul_flat": [
+     "B3",
+     "D3"
+    ]
+   },
+   "which": "shared layout for the mix"
+  },
+  {
+   "protocol": "barr_96_p1000_day2",
+   "layout": {
+    "pcr96": "A1",
+    "deep96": "B2",
+    "res12": "C3",
+    "plate96": "B3",
+    "t50#1": "A2",
+    "t50#2": "D2",
+    "t200#1": "C2",
+    "t200#2": "D1"
+   },
+   "engine": "opentrons analyze (opentrons 10.1.0)",
+   "result": "ok",
+   "errors": 0,
+   "commands": 338,
+   "compared": 262,
+   "model_stops": 262,
+   "same_order": true,
+   "max_diff_mm": 0.0,
+   "ok": true,
+   "loaded": {
+    "opentrons_flex_96_filtertiprack_50ul": [
+     "A2",
+     "D2"
+    ],
+    "opentrons_flex_96_filtertiprack_200ul": [
+     "C2",
+     "D1"
+    ],
+    "nest_96_wellplate_100ul_pcr_full_skirt": [
+     "A1"
+    ],
+    "nest_96_wellplate_2ml_deep": [
+     "B2"
+    ],
+    "nest_12_reservoir_15ml": [
+     "C3"
+    ],
+    "corning_96_wellplate_360ul_flat": [
+     "B3"
+    ]
+   },
+   "which": "shared layout for the mix"
+  }
+ ]
+}

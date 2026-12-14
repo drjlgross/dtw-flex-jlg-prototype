@@ -1,0 +1,54 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: fast tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]"
+      - name: Fast tests
+        run: python -m pytest -q -m "not slow"
+
+  protocols:
+    name: render every protocol and run opentrons_simulate on each
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]"
+      - name: Render and simulate
+        # exits non-zero if any protocol fails opentrons_simulate or has a blocking plan check
+        run: python -m flexbench render-all --out "$RUNNER_TEMP/protocols"
+      - name: Engine commands vs the twin
+        # opentrons analyze on every committed protocol, as written and with heights raised 1.5 mm;
+        # exits non-zero if any stroke differs from what the simulator (and the twin) replays
+        run: python -m flexbench engine-check
+      - name: Show the manifest
+        if: always()
+        run: cat "$RUNNER_TEMP/protocols/manifest.json" || true

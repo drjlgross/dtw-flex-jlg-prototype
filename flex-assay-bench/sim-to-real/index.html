@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flex sim-to-real twins</title>
+<meta name="description" content="9 dye and water runs of 4 peptide screening protocols on an Opentrons Flex, each replayed in 3D next to its simulation. All 2,158 logged commands matched the simulation of the file that ran. A dye plate read on a plate reader comes next.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://di-omics.github.io/flex-assay-bench/sim-to-real/">
+<meta property="og:title" content="Flex sim-to-real twins: 9 dye and water runs, 2,158 of 2,158 logged commands matched their simulation">
+<meta property="og:description" content="9 dye and water runs of 4 peptide screening protocols on an Opentrons Flex, each replayed in 3D next to its simulation. All 2,158 logged commands matched the simulation of the file that ran. A dye plate read on a plate reader comes next.">
+<meta property="og:image" content="https://di-omics.github.io/flex-assay-bench/sim-to-real/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="A 3D twin of the Opentrons Flex deck at a dispense step, with the step's volume, height and timing beside it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://di-omics.github.io/flex-assay-bench/sim-to-real/preview.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f11);--ink:light-dark(#141516,#ebecee);--mute:light-dark(#686c72,#9ca0a7);--rule:light-dark(#e3e5e8,#2a2d31);--panel:light-dark(#f5f6f7,#17191c);--dye:light-dark(#76449c,#b892d8);--water:light-dark(#3f86bd,#85bde4)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(22px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+p{margin:0}
+.lede{max-width:70ch}
+.story{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 28px;counter-reset:step}
+.story li{border-top:1px solid var(--rule);padding-top:12px;font-size:15px;counter-increment:step}
+.story li::before{content:counter(step);display:block;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.story h2{font-size:22px;margin:2px 0 6px}
+.story a,#last-mile a{color:var(--water);text-underline-offset:3px}
+.footage{margin:18px 0 0}
+.footage[hidden]{display:none}
+.footage video{display:block;width:100%;max-width:460px;height:auto;background:#000;border-radius:6px}
+.footage figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.assay-guide{margin-bottom:18px;display:grid;grid-template-columns:1.35fr 1fr;gap:14px 40px}
+.assay-guide h2,.plate-title{font-size:clamp(21px,2.3vw,28px);margin:0 0 6px}
+.assay-guide p,.plate-guide,.case-copy p{max-width:76ch}
+.assay-guide a,.case-copy a{color:var(--water);text-underline-offset:3px}
+.assay-guide .method{font-size:14px}
+.assay-guide .guide-status{font-size:14px;color:var(--mute);margin-bottom:5px}
+.plate-title{margin-top:28px}.plate-guide{color:var(--mute);margin-bottom:10px}
+.purpose{border-left:3px solid var(--dye);padding:4px 0 4px 12px;margin:14px 0}
+.purpose strong,.purpose span{display:block}.purpose small{display:block;color:var(--mute);margin-top:4px}
+.cue-pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.cue-pick select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:5px;padding:6px;max-width:100%}
+.case-copy{display:grid;grid-template-columns:1fr 1fr;gap:18px 42px}.case-copy h3{font-size:18px;margin:0 0 6px}
+@media(max-width:700px){.assay-guide,.case-copy{grid-template-columns:1fr}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:14px 28px;margin:0 0 26px}
+.figs b{display:block;font-weight:300;font-size:clamp(24px,2.8vw,32px);line-height:1.1;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+nav.band{padding-top:0;padding-bottom:0;border-bottom:1px solid var(--rule)}
+.tabs{display:flex;flex-wrap:wrap;gap:0 24px}
+.tabs button{font:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:12px 0;min-height:48px;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--dye)}
+.tabs small,.chips small{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible{outline:2px solid var(--dye);outline-offset:2px}
+.src{margin-top:14px;font-size:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.src span{color:var(--mute);font-size:14px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;margin-top:14px}
+.fig{position:relative;height:clamp(300px,48vw,600px);background:var(--panel);border-radius:6px;overflow:hidden}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.views{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px}
+.views button{font:inherit;font-size:13px;background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer}
+.views button[aria-pressed=true]{border-color:var(--ink)}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;padding:20px;text-align:center}
+.load[hidden]{display:none}
+.tl{position:relative;margin-top:10px}
+#strip{display:block;width:100%;height:30px}
+#cur{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);left:0;pointer-events:none}
+#scrub{width:100%;margin:6px 0 0;accent-color:var(--dye);height:28px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px;font-size:15px}
+.ctl .icon{width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;background:var(--bg);color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+.ctl .play{border-color:var(--ink)}
+.ctl select{font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:6px 8px;min-height:40px}
+.ctl label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--dye)}
+.clock{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
+.card{border-left:1px solid var(--rule);padding-left:24px;font-size:15px}
+.card .at{color:var(--mute);font-size:14px}
+.card .what{font-weight:300;font-size:30px;line-height:1.12;margin:6px 0 2px}
+.card .pos{margin-bottom:10px}
+.card dl{display:grid;grid-template-columns:auto auto;gap:5px 14px;margin:12px 0;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.card dt{color:var(--mute)}
+.card dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.card p{margin:8px 0}
+.ok::before,.no::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--water)}
+.no::before{background:var(--dye)}
+.note{color:var(--mute)}
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px 26px;margin-top:26px}
+.maps figure{margin:0}
+.maps figcaption{font-size:14px;margin-bottom:6px;line-height:1.35}
+.maps figcaption span{color:var(--mute)}
+.maps svg{display:block;width:100%;height:auto}
+.maps .pl{fill:none;stroke:var(--rule);stroke-width:.6}
+.maps .wl{fill:var(--panel);stroke:var(--rule);stroke-width:.35}
+.maps .hot{fill:none;stroke:var(--ink);stroke-width:.9}
+.maps .well-label{font:4px system-ui,sans-serif;fill:var(--mute);text-anchor:middle;dominant-baseline:middle}
+.key{font-size:14px;color:var(--mute);margin-top:12px;max-width:80ch}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-weight:500;color:var(--mute)}
+tbody th{font-weight:400;color:var(--mute)}
+.n{text-align:right;white-space:nowrap}
+th small{display:block;font-weight:400;font-size:13px}
+.scroll{overflow-x:auto}
+.chg{color:var(--ink);font-weight:600}
+.chg::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dye);margin-right:6px;vertical-align:1px}
+.notes{margin:0 0 20px;padding-left:20px;max-width:78ch}
+.notes li{margin:6px 0}
+.sub{color:var(--mute);margin-bottom:12px;max-width:80ch}
+.steps{max-height:560px;overflow:auto;border:1px solid var(--rule);border-radius:6px}
+.steps thead th{position:sticky;top:0;background:var(--bg);z-index:1}
+.steps tbody tr{cursor:pointer}
+.steps tr.on td{background:color-mix(in srgb,var(--dye) 13%,transparent)}
+.steps tr.grp td{background:var(--panel);color:var(--mute);cursor:default}
+.steps tr.off td{color:var(--mute)}
+.runs tbody tr{cursor:pointer}
+.runs tbody tr:hover td{background:var(--panel)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 48px}
+.two ul{margin:0;padding-left:20px}
+.two li{margin:8px 0}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.card{border-left:0;padding-left:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.clock{margin-left:0;width:100%}.card .what{font-size:26px}.tabs,.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs{gap:0 18px}.tabs button,.chips button{flex:none;white-space:nowrap}.chips{padding-bottom:4px}.views button{font-size:12px;padding:5px 10px;min-height:32px}}
+@media(prefers-reduced-motion:reduce){.chips button,.tabs button{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Can a Flex run the liquid handling for a GPCR peptide screen in 1 afternoon?</h1>
+<p class="lede">A GPCR peptide screen starts with receptor signaling (IP-One, cAMP, beta-arrestin), then stability for the best candidates. I simulated the liquid handling for those assays, then ran 4 of the 7 protocols on a real Opentrons Flex in a space with no wet lab, so dye and water stood in for peptides, cells and reagents. The second question: how fast does a simulated protocol become a real run?</p>
+<ol class="story" aria-label="The story in 5 steps">
+<li><h2>The twin came first</h2><p>I built a <a href="../twin/">3D twin of the Flex</a> that replays a protocol file as the Opentrons simulator runs it. The <a href="../operator-plan/">plan for this campaign</a>, with each protocol simulated, was public about 30 minutes before the first run's first command.</p></li>
+<li><h2>Then the real Flex</h2><p>From 3:40 PM to 7:10 PM the Flex logged 9 runs of 4 protocols with dye and water: IP-One, cAMP Gs, beta-arrestin and plasma stability. The 5 runs filmed by both cameras were started from Python through PyLabRobot, with no click in the Opentrons App. A clean pass of all 4 is about 84 minutes of robot time, before the incubations a real assay adds. cAMP Gi and the gastric and intestinal stability protocols stayed in simulation.</p></li>
+<li><h2>The gap was in my plan</h2><p>All 2,158 commands in the Flex's logs matched the simulation of the file that ran. I changed the plates, the heights and the mixing. IP-One took 5 runs: 3 stopped early and 2 finished, the first of them 71 minutes after the first start. cAMP Gs then started about 7 minutes after its simulation finished, and the last 4 runs all finished.</p></li>
+<li><h2>The real runs tuned the twin</h2><p>The twin's time model is now fitted on the robot's own logs. On runs it did not see, it predicts each finished run's motion time within 13%. The settings that worked also drive the twins of the 2 stability protocols that have not run yet.</p></li>
+<li><h2>The last mile is the liquid</h2><p>The logs show what the robot did and when, not how much liquid reached each well. Next: <a href="#last-mile">rhodamine B and a plate reader</a>, so the twin's liquid model can be tuned on measured plates, and then the RL policy, which has picked pipetting settings only in simulation so far.</p></li>
+</ol>
+</div></header>
+<nav class="band" aria-label="Protocols"><div class="wrap tabs" id="tabs" role="tablist"></div></nav>
+<main>
+<section class="band" id="twin" aria-label="Twin"><div class="wrap">
+<div class="assay-guide"><div><p class="guide-status" id="guide-status"></p><h2 id="guide-question"></h2><p id="guide-answer"></p></div>
+<div><h2>Readout in the real assay (not run here)</h2><p id="guide-readout"></p><a id="guide-method" class="method"></a></div></div>
+<div class="chips" id="chips"></div>
+<div class="stage">
+<div>
+<div class="fig" id="fig"><canvas id="cv" aria-label="3D view of the Flex deck"></canvas>
+<div class="views" id="views"><button data-v="front">Front</button><button data-v="top">Top</button><button data-v="side">Side</button><button data-v="follow" aria-pressed="false">Follow the head</button><button data-v="in" aria-label="Zoom in">+</button><button data-v="out" aria-label="Zoom out">&minus;</button></div>
+<div class="load" id="load">Loading run logs</div></div>
+<div class="tl"><canvas id="strip" aria-hidden="true"></canvas><div id="cur"></div></div>
+<input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Position in the run">
+<div class="ctl">
+<button class="icon" id="prev" aria-label="Previous step">&#8249;</button>
+<button class="icon play" id="play" aria-label="Play">&#9654;</button>
+<button class="icon" id="next" aria-label="Next step">&#8250;</button>
+<label>Speed <select id="speed"><option value="1">1&times;</option><option value="4">4&times;</option><option value="16" selected>16&times;</option><option value="64">64&times;</option></select></label>
+<label><input type="checkbox" id="skip" checked> Skip waits</label>
+<span class="clock" id="clock"></span>
+</div>
+<label class="cue-pick">Jump to a protocol step <select id="assay-jump"></select></label>
+<p class="hint">Drag to turn the deck; Ctrl and scroll, or the buttons, to zoom. Arrow keys step, space plays. Barcode: violet dispenses, blue aspirates, grey pauses.</p>
+<p class="src" id="src"></p>
+<figure class="footage" id="footage" hidden><video id="vid" muted playsinline preload="metadata" controls aria-label="Footage of this run on the Flex"></video>
+<figcaption>The same run on the real Flex, filmed by the Flex's own deck camera, at 8&times; with still stretches cut. Press play and the twin follows the footage; move the twin and the footage follows. Timing is approximate.</figcaption></figure>
+</div>
+<aside class="card" id="card" aria-live="polite"></aside>
+</div>
+<h2 class="plate-title">Plate map</h2><p class="plate-guide" id="plate-guide"></p>
+<div class="maps" id="maps"></div>
+<p class="key">Dot size: the volume the commands put in the well, as a share of what the well holds. Square wells and the reservoir keep their size and turn more opaque as they fill. Color: light blue for water to the dye's own color by dye fraction on a log scale, from undiluted to 1 in 100,000 (violet on the GPCR tabs, darker blue on the stability tabs). On the stability tabs, row H is the separately prepared dye reference: it is drawn navy and not counted as dye. Outlined: the wells under the 8 tips at this step. The map assumes complete mixing and full delivery of every commanded volume.</p>
+</div></section>
+<section class="band"><div class="wrap"><h2>Where this fits in a peptide screen</h2><div class="case-copy">
+<div><h3>From a designed sequence to a shortlist</h3><p>In a real screen, each synthesized peptide goes into an 11-point concentration series on cells with the receptor, next to a known agonist and a vehicle control. The readout gives potency (EC50) and maximal response (Emax) against that reference. Binding and receptor occupancy need a separate measurement.</p></div>
+<div><h3>From a shortlist to stability</h3><p>The peptides that pass are then checked for how much intact peptide is left over time in plasma, and in gastric and intestinal fluid if the goal is an oral drug. These runs used dye and water only, so nothing here ranks or tests a peptide.</p></div>
+</div></div></section>
+<section class="band"><div class="wrap">
+<h2>From plan to Flex: what changed</h2>
+<p class="sub" id="finding"></p>
+<ul class="notes" id="notes"></ul>
+<div class="scroll"><table id="chg"></table></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Every command, simulated and logged</h2>
+<p class="sub" id="stepsub"></p>
+<div class="steps"><table id="steps"></table></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>All runs on the Flex</h2>
+<div class="case-copy"><div><h3>How the 5 runs filmed by both cameras were started</h3><p>I loaded the deck and the liquids by hand. Each run was then started and resumed from a Python script through PyLabRobot's connection to the Flex's HTTP API, with no click in the Opentrons App. The files were ordinary Opentrons protocols, and the Flex's own engine ran every command. That script is not in this repo; the repo's own plr_flex runner is still untested on hardware.</p></div>
+<div><h3>What the cameras show</h3><p>The Flex's deck camera recorded 7 runs, and 5 of them also have a GoPro view. The clips under the twin are the deck camera's view of those 5, cropped to the deck, at 8&times; with still stretches cut. In the IP-One clip, a card stands in for about 5 s the camera did not record. The GoPro view is not on this page. Video shows that the steps ran, not how much liquid moved.</p></div></div><br>
+<div class="figs" id="figs"></div>
+<div class="scroll"><table class="runs" id="runs"></table></div>
+<p class="sub" id="timing" style="margin-top:14px"></p>
+</div></section>
+<section class="band"><div class="wrap two">
+<div><h2>What a simulation cannot see</h2><ul>
+<li>Time. The engine's analysis has no clock. Model times here are fitted on the other runs, per command type: seconds = a + b &times; plunger time + c &times; distance moved + d &times; plunger-reset lift.</li>
+<li>The head's path. Simulation and log both hold target positions only. The twin draws straight moves at a safe height, plus the lift to the well top that a push-out forces before the next aspirate.</li>
+<li>The liquid. Simulation and log both record the volume each command asked for, not the volume delivered. No volume was measured; that takes a dye plate read against a standard curve.</li>
+</ul></div>
+<div><h2>Caveats</h2><ul>
+<li>Positions come from the Opentrons deck and labware definitions plus the offsets stored on the robot. The calibration probe would not seat, so no fresh position check was run.</li>
+<li>Liquid levels assume flat-bottomed wells and full delivery of each requested volume.</li>
+<li>Camera times on the step card and in the command table are positions in the full-length recordings, which are not in this repo: deck camera time is the command's start minus the recording's start; GoPro time adds an offset fitted by matching pipette motion in the 2 recordings, good to about 1 to 2.5 s.</li>
+<li>Gastric and intestinal never ran: their twins simulate the corrected plasma file with the matrix switched. cAMP Gi has only the published plan.</li>
+<li>The 7 minutes from simulation to the cAMP Gs start compare the laptop's clock with the robot's. Their offset was not checked.</li>
+</ul></div>
+</div></section>
+<section class="band" id="last-mile"><div class="wrap">
+<h2>The last mile: liquid QC</h2>
+<p class="sub">Commands and video show that each step ran. They do not measure volume. That takes a dye plate read on a plate reader.</p>
+<ul class="notes">
+<li>What it takes: the same protocol files with rhodamine B as the dye, a plate reader, and standards made by hand in the same plate type and final volume. Each well's signal becomes an amount of dye. That is a delivered volume only where 1 dyed transfer of known concentration went into the well; water-only additions need a dyed pass of their own or a weighed plate.</li>
+<li>What it gives: each well's deviation from its expected dye amount, the CV across the 8 channels in each column, and how closely the 11-point, threefold IP-One series follows its curve over the levels the reader can quantify. The series spans 59,049-fold, so its ends need a second gain or dye concentration.</li>
+<li>Where the twin comes in: it already works out the volume and dye fraction each well should hold after every step, so every measured well has a number to meet.</li>
+<li>The <a href="https://github.com/di-omics/flex-assay-bench/blob/main/docs/rl_bridge.md">RL policy</a> that picks the pipetting settings has trained only inside the twin. The plan: fit the twin's liquid model on those plates, retrain the policy, then test it in paired runs on the robot.</li>
+</ul>
+<p class="sub">The aim for every new assay: tune it in simulation, run it once on the robot, confirm it on the plate reader.</p>
+</div></section>
+</main>
+<footer class="band"><div class="wrap" id="foot">Built from the robot's run logs, the protocol files that ran and the published plan, simulated with the Opentrons engine.</div></footer>
+<script src="assay-steps.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+{
+const $ = q => document.querySelector(q);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const num = (n, d = 1) => n == null || Number.isNaN(+n) ? '' : Number(n).toLocaleString('en-US', {maximumFractionDigits: d});
+const mmss = s => { if (s == null) return ''; const g = s < 0 ? '-' : ''; s = Math.abs(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = Math.floor(s % 60); return g + (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+const clock = s => { s = ((Math.floor(s) % 86400) + 86400) % 86400; let h = Math.floor(s / 3600); const m = Math.floor(s % 3600 / 60), x = s % 60, ap = h < 12 ? 'AM' : 'PM'; h = h % 12 || 12; return h + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0') + ' ' + ap; };
+const med = a => { if (!a.length) return null; const b = [...a].sort((x, y) => x - y), i = b.length >> 1; return b.length % 2 ? b[i] : (b[i - 1] + b[i]) / 2; };
+const HOME = [470, 400, 230], OVERLAP = 10.5, PIP = new Set(['aspirate', 'dispense']);
+const MOTION = new Set(['aspirate', 'dispense', 'pickUpTip', 'dropTip', 'dropTipInPlace', 'moveToAddressableAreaForDropTip', 'waitForResume', 'waitForTasks', 'home']);
+const HASH = {ip1: 'ip-one', camp_gs: 'camp-gs', camp_gi: 'camp-gi', barr: 'beta-arrestin', plasma: 'plasma', gastric: 'gastric', intestinal: 'intestinal'};
+const START = {ip1: 'd1d7e4f9', camp_gs: 'f1dc06db', barr: '7b869944', plasma: 'd64800ed', camp_gi: 'plan-camp_gi', gastric: 'gastric-sim', intestinal: 'intestinal-sim'};
+const METHODS = {
+  ip1: ['Revvity IP-One Gq manual', 'https://resources.revvity.com/pdfs/rvty_ls_manual_62IPAPEB-62IPAPEC-62IPAPEJ.pdf'],
+  camp_gs: ['Revvity cAMP Gs manual', 'https://resources.revvity.com/pdfs/rvty_ls_manual_62AM4PEB-62AM4PEC-62AM4PEJ.pdf'],
+  camp_gi: ['Revvity cAMP Gi manual', 'https://resources.revvity.com/pdfs/rvty_ls_manual_62AM9PEB-62AM9PEC-62AM9PEJ.pdf'],
+  barr: ['PathHunter beta-arrestin manual', 'https://www.cosmobio.co.jp/product/uploads/document/DRX_70-255-PathHunter-eXpress-Beta-Arrestin-Human-and-Ortholog-Assay_REV6_1.pdf'],
+  plasma: ['NCATS guide to stability measurements', 'https://www.ncbi.nlm.nih.gov/books/NBK326710/'],
+  gut: ['Simulated gastric and intestinal fluid method (DF5 study, section 4.11)', 'https://doi.org/10.3390/ijms24031977']
+};
+const ASSAYS = {
+  ip1: ['Does the peptide activate Gq signaling?', 'Cells accumulate inositol monophosphate (IP1) downstream of Gq and phospholipase C. In the rehearsal, the robot dosed wells with dye and added water in place of cells and detection reagents.', 'In the real assay, a competitive time-resolved fluorescence readout measures IP1 across the concentration series, which gives potency and maximal response against the controls.'],
+  camp_gs: ['Does the peptide raise cellular cAMP?', 'Activating a Gs-coupled receptor stimulates adenylyl cyclase. Here the Flex ran the cell, compound and detection additions with water and dye only: water in place of cells and detection reagents, dye in place of the compound.', 'In the real assay, a calibrated competitive fluorescence readout measures intracellular cAMP. A rise across the dose series can support Gs agonist activity.'],
+  camp_gi: ['Does the peptide suppress stimulated cAMP?', 'Gi inhibits adenylyl cyclase. The simulated protocol includes a separate addition representing forskolin, which raises cAMP so inhibition can be observed.', 'The real assay measures cAMP against forskolin-stimulated and basal controls. This protocol was simulated only.'],
+  barr: ['Does the receptor recruit beta-arrestin?', 'Beta-arrestin recruitment is a second signal next to the G-protein assays. The real assay seeds reporter cells before dosing. On the Flex the 2 stages ran back to back with dye and water, on the same plate.', 'Recruitment brings 2 reporter fragments together. In the real assay, adding substrate gives a luminescent signal that is compared across doses.'],
+  plasma: ['How long does intact peptide persist in plasma?', 'The plate workflow starts a timed reaction and transfers samples into prefilled collection wells. Here water represented plasma and quench, and dye represented the peptide.', 'In the real assay, LC-MS measures the intact peptide left at each time against time zero, which can give a half-life in plasma.'],
+  gastric: ['Would the peptide survive gastric conditions?', 'For an oral candidate, the peptide is sampled from simulated gastric fluid at set times and collected for analysis. This protocol was simulated only.', 'The real assay quantifies the intact peptide over time under the acidic and enzyme conditions.'],
+  intestinal: ['Would the peptide survive intestinal conditions?', 'For an oral candidate, the peptide is sampled from simulated intestinal fluid at the chosen pH and enzyme conditions. This protocol was simulated only.', 'The real assay quantifies the fraction of intact peptide left over time. Permeability and absorption need separate experiments.']
+};
+function assayGuide(r) {
+  const id=wf.id, [question, answer, readout]=ASSAYS[id], method=METHODS[id] || METHODS.gut;
+  $('#guide-question').textContent=question; $('#guide-answer').textContent=answer;
+  $('#guide-readout').textContent=readout;
+  $('#guide-method').textContent=method[0]; $('#guide-method').href=method[1];
+  $('#guide-status').textContent=r.kind==='flex'
+    ? (r.status==='succeeded' ? 'Flex run, dye and water only. The real assay asks:' : 'Flex run, dye and water only, stopped early. The real assay asks:')
+    : (r.kind==='plan' ? 'Published plan, simulated. The real assay asks:' : 'Corrected file, simulated. The real assay asks:');
+  const block={plasma:'1 to 4',gastric:'5 to 8',intestinal:'9 to 12'}[id];
+  $('#plate-guide').textContent=block
+    ? 'C2 holds the reaction and spike wells. In B2, columns '+block+' collect the 4 target times in order. Rows A to F carry the dye samples, G is the water blank and H holds the reference.'
+    : (r.key==='plan-barr_day1'||r.variant==='day 1')
+      ? 'Stage 1 fills B2 columns 1 through 12 with water representing the cell suspension. The same labeled plate continues to the dose stage.'
+      : 'D1 holds the mock stock. C2 columns 1 through 11 carry the threefold series, from stock to 1/59,049, and column 12 holds vehicle. B2 receives the corresponding doses across rows A through H.';
+}
+function assayJumps(r) {
+  const picker=$('#assay-jump'), choices=[new Option('Choose a transfer or mix', '')], seen=new Set();
+  for (const s of r.live) {
+    if (!PIP.has(s.o)) continue;
+    const annotation=FlexAssaySteps.annotate(r,s.i);
+    const timepoint = annotation.phase==='Collect a timed sample' && /target (\d+(?:\.\d+)?) min/.exec(s.stage);
+    const cue = timepoint ? annotation.phase+' at '+timepoint[1]+' min' : annotation.phase;
+    if (seen.has(cue)) continue;
+    seen.add(cue);
+    choices.push(new Option(cue+' (step '+(s.i+1)+')',String(s.i)));
+  }
+  picker.replaceChildren(...choices);
+  picker.disabled=choices.length===1;
+  if (picker.disabled) choices[0].textContent='No pipetting reached';
+}
+const NAMES = {aspirate: 'Aspirate', dispense: 'Dispense', pickUpTip: 'Pick up tips', dropTip: 'Return tips', dropTipInPlace: 'Drop tips', moveToAddressableAreaForDropTip: 'Move to the trash', waitForResume: 'Pause for the operator', home: 'Home', createTimer: 'Start a timer', waitForTasks: 'Wait for the timer', comment: 'Note'};
+const NOTES = {
+  ip1: c => [
+    'The plan simulated NEST 96-well 200 \u00b5L plates. The Flex ran Corning 96-well 360 \u00b5L flat plates, with labware versions pinned to the offsets already stored on the robot: the calibration probe would not seat, so there was no fresh position check.',
+    'The first 2 runs kept the height settings of the plan; the same setting reads 7.67 mm in the shallower Corning well where the plan reads 7.8 mm. The 2 finished v2 runs set new heights in the run settings, and the stopped 0.5 mm run had its own. Every value is in the table.',
+    `Mixing. v1 pushed air out at the end of every mixing stroke, and after a push-out the head has to lift out of the well and reset its plunger before it can aspirate again: ${c.p1} lifts in the full file. v2 mixes at 1 height and pushes out only on the last stroke: ${c.p2} lifts. At the same volume and flow rate, the median aspirate in the dilution plate fell from ${c.v1} s in v1 to ${c.v2} s in v2${c.lift ? `; fitted on all the logs, each lift costs about ${c.lift} s` : ''}.`,
+    'From v2 on, the run pauses before the first tip pickup so the dye stock can be filled off deck and reseated.',
+    'The 4th run tried the B2 dispense at 0.5 mm above the bottom with fresh tips. It was stopped at that pause, before any liquid moved.'],
+  camp_gs: () => ['Ran once, to completion, on Corning plates with the heights and mixing of the 2 finished IP-One v2 runs.'],
+  barr: () => ['Day 1 (1 column of tips, 12 transfers into B2) and day 2 ran back to back from 1 corrected file on Corning plates.'],
+  plasma: c => ['The quick plasma rehearsal used a Corning collection plate in B2. Both the plan and the file that ran targeted 0, 1, 2 and 4 minutes.',
+    `In the plan, ${c.pp} push-outs came right before another aspirate in the same well; the corrected file has ${c.pr}.`],
+  camp_gi: () => ['Not run on the Flex: this twin is the published plan\'s simulation only. Corrected Corning files with a Gi profile were written but never ran.'],
+  gastric: () => ['Not run on the Flex. This twin simulates the corrected plasma file with the plasma run\'s settings and the matrix set to gastric.'],
+  intestinal: () => ['Not run on the Flex. This twin simulates the corrected plasma file with the plasma run\'s settings and the matrix set to intestinal.']};
+const loadEl = $('#load'), cardEl = $('#card'), mapsEl = $('#maps'), scrubEl = $('#scrub'), curEl = $('#cur'), clockEl = $('#clock'), stepsEl = $('#steps');
+let META = null, REC = {}, wf = null, rec = null, T = 0, playing = false, speed = 16, skip = true;
+let state = null, applied = -1, lastStep, mapsAt = 0, mapsDirty = false, dirty = true, follow = false, headP = HOME, rows = {}, pending = null;
+const probe = document.createElement('span'); probe.hidden = true; document.body.append(probe);
+const cssCol = v => { probe.style.color = 'var(' + v + ')'; return getComputedStyle(probe).color; };
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+const def = (r, slot) => META.defs[(r.lw[slot] || {}).uri];
+const label = (r, s) => s.o === 'dropTip' && def(r, s.s)?.kind !== 'tiprack' ? 'Drop tips' : NAMES[s.o] || s.o;
+
+function prepare(r) {
+  if (r.live) return;
+  r.lw = {}; for (const l of r.labware) r.lw[l.slot] = l;
+  let stage = '', clk = 0;
+  r.steps.forEach((s, i) => {
+    s.i = i;
+    if (s.o === 'comment' && s.msg) stage = s.msg;
+    s.stage = stage;
+    if (r.kind === 'flex') { s.ran = !!(s.t && s.t[0] != null) && s.st !== 'not run'; if (s.ran) { s.a = s.t[0]; s.b = Math.max(s.t[0], s.t[1] ?? s.t[0]); } }
+    else { s.ran = true; s.a = clk; clk += s.e || 0; s.b = clk; }
+  });
+  r.live = r.steps.filter(s => s.ran);
+  let pos = HOME, tl = 0, from = null, prev = null;
+  for (const s of r.live) {
+    s.from = pos; s.tl = tl; s.tipFrom = from;
+    let to = pos;
+    if (s.o === 'home') to = HOME;
+    else if (s.x) to = (s.o === 'pickUpTip' || s.o === 'dropTip') ? s.x : [s.x[0], s.x[1], s.x[2] + tl];
+    if (s.o === 'aspirate' && prev && prev.o === 'dispense' && prev.p > 0 && prev.s === s.s && prev.w === s.w && s.h != null) s.lift = true;
+    if (PIP.has(s.o)) prev = s;
+    if (s.o === 'pickUpTip') { tl = ((def(r, s.s) || {}).tipLength || 58) - OVERLAP; from = s; prev = null; }
+    if (s.o === 'dropTip' || s.o === 'dropTipInPlace') { tl = 0; from = null; prev = null; }
+    s.to = to; s.tl2 = tl; pos = to;
+  }
+  retime(r);
+}
+function retime(r) {
+  let p = 0, end = r.live.length ? r.live[0].a : 0;
+  for (const s of r.live) {
+    const gap = Math.max(0, s.a - end);
+    p += skip ? Math.min(gap, 1) : gap;
+    let d = s.b - s.a;
+    if (skip) d = Math.min(d, s.o === 'waitForResume' || s.o === 'waitForTasks' ? 1.5 : 12);
+    s.pa = p; p += d; s.pb = p; end = Math.max(end, s.b);
+  }
+  r.total = p;
+}
+function locate(r, t) {
+  const L = r.live; let lo = 0, hi = L.length - 1, k = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (L[m].pa <= t) { k = m; lo = m + 1; } else hi = m - 1; }
+  if (k < 0) return {k: -1, inside: false, f: 0, real: 0};
+  const s = L[k];
+  if (t < s.pb) { const f = (t - s.pa) / Math.max(1e-9, s.pb - s.pa); return {k, inside: true, f, real: s.a + f * (s.b - s.a)}; }
+  const n = L[k + 1];
+  return {k, inside: false, f: 1, real: n && n.pa > s.pb ? s.b + (t - s.pb) / (n.pa - s.pb) * (n.a - s.b) : s.b};
+}
+function path(r, s) {
+  if (s.pts) return s.pts;
+  const a = s.from, b = s.to;
+  let pts = [];
+  if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 0.5) { const safe = Math.max(a[2], b[2], 112 + Math.max(s.tl, s.tl2)); pts = [a, [a[0], a[1], safe], [b[0], b[1], safe], b]; }
+  else if (s.lift) { const w = (def(r, s.s) || {}).map?.[s.w]; const up = w ? b[2] - s.h + w[4] + 2 : b[2] + 10; pts = [a, [a[0], a[1], up], b]; }
+  else if (Math.abs(a[2] - b[2]) > 0.05) pts = [a, b];
+  return (s.pts = pts);
+}
+function along(pts, u) {
+  u = u * u * (3 - 2 * u);
+  const seg = []; let L = 0;
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]); seg.push(d); L += d; }
+  let t = u * L;
+  for (let i = 0; i < seg.length; i++) {
+    if (t <= seg[i] || i === seg.length - 1) { const k = seg[i] ? Math.min(1, t / seg[i]) : 1, p = pts[i], q = pts[i + 1]; return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k]; }
+    t -= seg[i];
+  }
+  return pts[pts.length - 1];
+}
+function headAt(r, loc) {
+  if (loc.k < 0) return {p: HOME, tip: 0};
+  const s = r.live[loc.k];
+  if (!loc.inside) return {p: s.to, tip: s.tl2};
+  const tip = loc.f < 0.85 ? s.tl : s.tl2, pts = path(r, s);
+  const mf = PIP.has(s.o) ? 0.45 : 0.7;
+  if (pts.length < 2 || loc.f >= mf) return {p: s.to, tip};
+  return {p: along(pts, loc.f / mf), tip};
+}
+
+function chans(r, s) {
+  const d = def(r, s.s); if (!d || !s.w) return [];
+  if (d.center8) return Array(8).fill(s.w);
+  const r0 = s.w.charCodeAt(0) - 65, col = s.w.slice(1), out = [];
+  for (let c = 0; c < 8 && r0 + c < 8; c++) out.push(String.fromCharCode(65 + r0 + c) + col);
+  return out;
+}
+const blank = () => Array.from({length: 8}, () => ({v: 0, m: {}}));
+const fresh = () => ({W: {}, gone: {}, tip: blank(), rack: null, n: 0, short: 0});
+const cell = (slot, w) => { const S = state.W[slot] || (state.W[slot] = {}); return S[w] || (S[w] = {v: 0, m: {}}); };
+function move(a, b, amt) {
+  if (amt <= 0 || a.v <= 1e-9) return 0;
+  const f = Math.min(1, amt / a.v);
+  for (const [k, x] of Object.entries(a.m)) { a.m[k] = x * (1 - f); b.m[k] = (b.m[k] || 0) + x * f; }
+  const moved = a.v * f; a.v -= moved; b.v += moved; return moved;
+}
+function applyStep(s) {
+  if (s.o === 'loadLiquid' && s.lv) { for (const [w, v] of Object.entries(s.lv)) { const c = cell(s.s, w); c.v = v; c.m = {[s.liq]: v}; } }
+  else if (s.o === 'aspirate') chans(rec, s).forEach((w, c) => { if (move(cell(s.s, w), state.tip[c], s.v) < s.v - 0.05) state.short++; });
+  else if (s.o === 'dispense') chans(rec, s).forEach((w, c) => move(state.tip[c], cell(s.s, w), s.v));
+  else if (s.o === 'pickUpTip') { const g = state.gone[s.s] || (state.gone[s.s] = {}); chans(rec, s).forEach(w => { g[w] = 1; }); state.tip = blank(); state.rack = s.s; }
+  else if (s.o === 'dropTip') { const g = state.gone[s.s] || (state.gone[s.s] = {}); chans(rec, s).forEach(w => { delete g[w]; }); state.tip = blank(); }
+  else if (s.o === 'dropTipInPlace') state.tip = blank();
+}
+function syncState(n) {
+  if (!state || n < state.n) state = fresh();
+  while (state.n < n) applyStep(rec.live[state.n++]);
+}
+const rgb = h => { const n = parseInt(String(h || '#85BDE4').slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+function mix(c) {
+  if (!c || c.v < 0.05) return null;
+  let dye = 0, base = 0; const dc = [0, 0, 0], bc = [0, 0, 0];
+  for (const [k, a] of Object.entries(c.m)) {
+    if (a <= 1e-9) continue;
+    const q = rec.liquids[k] || {}, x = rgb(q.color);
+    if (q.dye) { dye += a; for (let i = 0; i < 3; i++) dc[i] += x[i] * a; } else { base += a; for (let i = 0; i < 3; i++) bc[i] += x[i] * a; }
+  }
+  const D = dye ? dc.map(x => x / dye) : [118, 68, 156], B = base ? bc.map(x => x / base) : [133, 189, 228];
+  const f = dye / c.v, sh = f > 1e-6 ? Math.max(0.05, Math.min(1, 1 + Math.log10(f) / 5)) : 0;
+  return {rgb: B.map((x, i) => Math.round(x + (D[i] - x) * sh)), f};
+}
+
+function stats(r) {
+  if (r.st8) return r.st8;
+  const S = r.steps.filter(s => s.o !== 'comment'), H = {};
+  let push = 0;
+  S.forEach((s, i) => {
+    if (PIP.has(s.o) && s.h != null) { const k = (s.o === 'aspirate' ? 'Aspirate, ' : 'Dispense, ') + s.s; (H[k] || (H[k] = new Set())).add(+s.h.toFixed(2)); }
+    const n = S[i + 1];
+    if (s.o === 'dispense' && s.p > 0 && n && n.o === 'aspirate' && n.s === s.s && n.w === s.w) push++;
+  });
+  const P = S.filter(s => PIP.has(s.o)), mixes = [];
+  let mw = null, mc = 0;
+  for (let i = 0; i < P.length - 1;) {
+    const a = P[i], b = P[i + 1], here = a.s + a.w;
+    if (a.o === 'aspirate' && b.o === 'dispense' && b.s + b.w === here) { if (here === mw) mc++; else { if (mc >= 2) mixes.push(mc); mw = here; mc = 1; } i += 2; }
+    else { if (mc >= 2) mixes.push(mc); mw = null; mc = 0; i++; }
+  }
+  if (mc >= 2) mixes.push(mc);
+  const lwName = slot => { const l = r.labware.find(x => x.slot === slot); return l ? META.defs[l.uri].name : ''; };
+  const heights = {}; for (const [k, v] of Object.entries(H)) heights[k] = [...v].sort((a, b) => a - b).map(x => num(x, 2)).join(', ');
+  return (r.st8 = {file: r.protocol.file, b2: lwName('B2'), c2: lwName('C2'), heights, push, strokes: med(mixes) ?? '',
+    pauses: r.steps.filter(s => s.o === 'waitForResume').length, tips: r.steps.filter(s => s.o === 'pickUpTip').length, pip: P.length, cmds: r.steps.length});
+}
+
+/* ---------- 3D ---------- */
+let R3 = null, scene, cam, sun, hemi, deckCanvas, deckTex, head, beam, carriage, zstage, lwGroup, lw3d = [], tipM = [], fillM = [];
+const mats = {}, texCache = {}, dummy = {}, orbit = {tx: 315, ty: 30, tz: -200, r: 1150, az: 0.1, el: 0.74};
+const VIEWS = {front: {az: 0.1, el: 0.74, r: 1150}, top: {az: 0, el: 1.45, r: 1180}, side: {az: 1.05, el: 0.55, r: 1200}};
+const pal = () => isDark()
+  ? {deck: '#2b2e33', slot: '#363a40', text: '#a6aab1', line: 0x50555d, metal: 0x5a5f67, body: 0xd5d8dc, nozzle: 0x868c95, plate: 0xc6ccd3, rack: 0x4e535a, tip: 0xe4e4de}
+  : {deck: '#e5e8eb', slot: '#d4d8dd', text: '#686c72', line: 0xb3b9c1, metal: 0xc8ccd2, body: 0xf5f6f7, nozzle: 0x8d939b, plate: 0xf1f4f7, rack: 0x6d727a, tip: 0xfbfbf7};
+
+function init3d() {
+  const cv = $('#cv');
+  R3 = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+  R3.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R3.setClearColor(0x000000, 0);
+  R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap;
+  scene = new THREE.Scene();
+  cam = new THREE.PerspectiveCamera(30, 1, 5, 8000);
+  hemi = new THREE.HemisphereLight(0xffffff, 0xb7bcc4, 0.9); scene.add(hemi);
+  sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(60, 1150, 420); sun.target.position.set(315, 0, -205);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005;
+  Object.assign(sun.shadow.camera, {left: -560, right: 560, top: 560, bottom: -560, near: 200, far: 2600});
+  scene.add(sun, sun.target);
+  const p = pal(), M = THREE.MeshStandardMaterial;
+  mats.side = new M({roughness: 0.8, metalness: 0.2});
+  mats.metal = new M({color: p.metal, roughness: 0.5, metalness: 0.35});
+  mats.body = new M({color: p.body, roughness: 0.45, metalness: 0.05});
+  mats.nozzle = new M({color: p.nozzle, roughness: 0.4, metalness: 0.6});
+  mats.plate = new M({color: p.plate, roughness: 0.25, transparent: true, opacity: 0.4, depthWrite: false});
+  mats.rack = new M({color: p.rack, roughness: 0.6, metalness: 0.1});
+  mats.tip = new M({color: p.tip, roughness: 0.35, transparent: true, opacity: 0.9});
+  mats.liquid = new M({color: 0xffffff, roughness: 0.25, transparent: true, opacity: 0.92});
+  mats.fill = new M({color: 0xffffff, roughness: 0.3});
+  mats.edge = new THREE.LineBasicMaterial({color: p.line, transparent: true, opacity: 0.9});
+  mats.frame = new THREE.LineBasicMaterial({color: p.line, transparent: true, opacity: 0.5});
+  deckCanvas = document.createElement('canvas'); deckTex = new THREE.CanvasTexture(deckCanvas);
+  deckTex.anisotropy = R3.capabilities.getMaxAnisotropy();
+  mats.deckTop = new M({map: deckTex, roughness: 0.8, metalness: 0.1});
+  const box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; scene.add(o); return o; };
+  const slab = box(680, 10, 480, [mats.side, mats.side, mats.deckTop, mats.side, mats.side, mats.side], 315, -5, -205); slab.castShadow = false;
+  for (const s of META.deck.staging) { const o = META.deck.slots[s]; box(128, o[2], 86, mats.metal, o[0] + 64, o[2] / 2, -(o[1] + 43)); }
+  const t = META.deck.trash, [tx, ty] = t.origin, [bw, bd, bh] = t.box;
+  box(bw, bh, 2, mats.rack, tx + bw / 2, bh / 2, -(ty + 1)); box(bw, bh, 2, mats.rack, tx + bw / 2, bh / 2, -(ty + bd - 1));
+  box(2, bh, bd, mats.rack, tx + 1, bh / 2, -(ty + bd / 2)); box(2, bh, bd, mats.rack, tx + bw - 1, bh / 2, -(ty + bd / 2));
+  const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(720, 560, 520)), mats.frame);
+  frame.position.set(315, 280, -210); scene.add(frame);
+  box(16, 16, 500, mats.metal, -38, 470, -210); box(16, 16, 500, mats.metal, 668, 470, -210);
+  beam = box(720, 40, 44, mats.metal, 315, 470, 0);
+  carriage = box(76, 92, 70, mats.metal, 0, 425, 0);
+  zstage = box(30, 1, 44, mats.metal, 0, 300, 0);
+  head = new THREE.Group(); scene.add(head);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(48, 160, 96), mats.body); body.position.set(0, 96, 31.5); body.castShadow = true; head.add(body);
+  const be = new THREE.LineSegments(new THREE.EdgesGeometry(body.geometry), mats.edge); be.position.copy(body.position); head.add(be);
+  const nz = new THREE.CylinderGeometry(2.4, 2.1, 16, 12); nz.translate(0, 8, 0);
+  const tg = new THREE.CylinderGeometry(2.75, 0.55, 1, 14); tg.translate(0, -0.5, 0);
+  const fg = new THREE.CylinderGeometry(1, 0.22, 1, 12); fg.translate(0, 0.5, 0);
+  for (let c = 0; c < 8; c++) {
+    const n = new THREE.Mesh(nz, mats.nozzle); n.position.set(0, 0, 9 * c); head.add(n);
+    const tp = new THREE.Mesh(tg, mats.tip); tp.position.set(0, 0, 9 * c); tp.castShadow = true; head.add(tp); tipM.push(tp);
+    const fl = new THREE.Mesh(fg, mats.fill.clone()); fl.position.set(0, 0, 9 * c); head.add(fl); fillM.push(fl);
+  }
+  lwGroup = new THREE.Group(); scene.add(lwGroup);
+  dummy.o = new THREE.Object3D(); dummy.c = new THREE.Color();
+  theme3d();
+  const fig = $('#fig'), ro = new ResizeObserver(() => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; R3.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = true; drawStrip(); });
+  ro.observe(fig);
+  let drag = null;
+  cv.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch'}; if (!drag.touch) cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    orbit.az -= (e.clientX - drag.x) * 0.006;
+    if (!drag.touch) orbit.el = Math.max(0.08, Math.min(1.5, orbit.el + (e.clientY - drag.y) * 0.005));
+    drag.x = e.clientX; drag.y = e.clientY; dirty = true;
+  });
+  const end = () => { drag = null; };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('pointerleave', end);
+  cv.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(e.deltaY * 0.0025)); }, {passive: false});
+}
+function zoom(f) { orbit.r = Math.max(160, Math.min(2600, orbit.r * f)); dirty = true; }
+function setView(v) {
+  if (v === 'in' || v === 'out') return zoom(v === 'in' ? 0.8 : 1.25);
+  follow = v === 'follow' ? !follow : false;
+  if (follow) Object.assign(orbit, {r: 420, el: 0.42, az: 0.35}); else if (VIEWS[v]) Object.assign(orbit, VIEWS[v], {tx: 315, ty: 30, tz: -200});
+  $('[data-v=follow]').setAttribute('aria-pressed', String(follow)); dirty = true;
+}
+function drawDeck(p) {
+  const s = 3, c = deckCanvas, g = c.getContext('2d');
+  c.width = 680 * s; c.height = 480 * s;
+  const X = x => (x + 25) * s, Y = y => (445 - y) * s;
+  g.fillStyle = p.deck; g.fillRect(0, 0, c.width, c.height);
+  g.font = 500 + ' ' + 7 * s + 'px "Helvetica Neue", Helvetica, Arial, sans-serif';
+  for (const [n, o] of Object.entries(META.deck.slots)) {
+    g.fillStyle = p.slot; g.fillRect(X(o[0]), Y(o[1] + 86), 128 * s, 86 * s);
+    g.fillStyle = p.text; g.fillText(n, X(o[0]) + 2 * s, Y(o[1]) + 9 * s);
+  }
+  const t = META.deck.trash; g.fillText('Trash bin', X(t.origin[0] + 20), Y(t.origin[1]) + 9 * s);
+  deckTex.needsUpdate = true;
+}
+function theme3d() {
+  if (!R3) return;
+  const p = pal();
+  mats.side.color.set(p.deck); mats.metal.color.set(p.metal); mats.body.color.set(p.body); mats.nozzle.color.set(p.nozzle);
+  mats.plate.color.set(p.plate); mats.rack.color.set(p.rack); mats.tip.color.set(p.tip); mats.edge.color.set(p.line); mats.frame.color.set(p.line);
+  for (const l of lw3d) if (l.top) l.top.color.set(l.kind === 'tiprack' ? p.rack : p.plate);
+  drawDeck(p); dirty = true;
+}
+function topTex(uri, d) {
+  if (texCache[uri]) return texCache[uri];
+  const s = 4, c = document.createElement('canvas'), g = c.getContext('2d');
+  c.width = Math.round(d.dims[0] * s); c.height = Math.round(d.dims[1] * s);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'destination-out';
+  for (const w of d.wells) {
+    const cx = w[1] * s, cy = (d.dims[1] - w[2]) * s; g.beginPath();
+    if (w[5] === 'c') g.arc(cx, cy, w[6] / 2 * s, 0, 7); else g.rect(cx - w[6] / 2 * s, cy - w[7] / 2 * s, w[6] * s, w[7] * s);
+    g.fill();
+  }
+  return (texCache[uri] = new THREE.CanvasTexture(c));
+}
+function buildLabware(r) {
+  for (const o of [...lwGroup.children]) { lwGroup.remove(o); o.geometry.dispose(); }
+  for (const l of lw3d) if (l.top) l.top.dispose();
+  lw3d = [];
+  const p = pal();
+  for (const l of r.labware) {
+    const d = META.defs[l.uri], o = META.deck.slots[l.slot]; if (!d || !o) continue;
+    const ox = o[0] + d.corner[0] + l.offset[0], oy = o[1] + d.corner[1] + l.offset[1], oz = o[2] + d.corner[2] + l.offset[2], [X, Y, Z] = d.dims;
+    const rack = d.kind === 'tiprack', side = rack ? mats.rack : mats.plate;
+    const top = new THREE.MeshStandardMaterial({map: topTex(l.uri, d), color: rack ? p.rack : p.plate, roughness: 0.4, transparent: true, alphaTest: 0.5});
+    const geo = new THREE.BoxGeometry(X, Z, Y), m = new THREE.Mesh(geo, [side, side, top, side, side, side]);
+    m.position.set(ox + X / 2, oz + Z / 2, -(oy + Y / 2)); m.castShadow = true; m.receiveShadow = true; lwGroup.add(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), mats.edge); e.position.copy(m.position); lwGroup.add(e);
+    const circ = d.wells[0][5] === 'c';
+    let g;
+    if (rack) { g = new THREE.CylinderGeometry(2.75, 0.55, 1, 12); }
+    else if (circ) g = new THREE.CylinderGeometry(1, 1, 1, 20); else g = new THREE.BoxGeometry(1, 1, 1);
+    g.translate(0, 0.5, 0);
+    const inst = new THREE.InstancedMesh(g, rack ? mats.tip : mats.liquid, d.wells.length);
+    inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    for (let i = 0; i < d.wells.length; i++) inst.setColorAt(i, dummy.c.set(0xffffff));
+    lwGroup.add(inst);
+    lw3d.push({slot: l.slot, kind: d.kind, d, ox, oy, oz, inst, top, circ});
+  }
+  wells3d();
+}
+function wells3d() {
+  const o = dummy.o;
+  for (const L of lw3d) {
+    const W = state && state.W[L.slot], gone = (state && state.gone[L.slot]) || {};
+    L.d.wells.forEach((w, i) => {
+      const [name, x, y, z, depth, , a, b] = w;
+      o.position.set(L.ox + x, L.oz + z + 0.2, -(L.oy + y)); o.rotation.set(0, 0, 0);
+      if (L.kind === 'tiprack') { const on = !gone[name]; o.scale.set(on ? 1 : 0, on ? depth + 2 : 0, on ? 1 : 0); }
+      else {
+        const c = W && W[name], mx = mix(c);
+        const area = L.circ ? Math.PI * (a / 2) ** 2 : a * b, h = mx ? Math.min(depth, c.v / area) : 0;
+        if (mx && h > 0.05) { o.scale.set(L.circ ? a / 2 * 0.96 : a * 0.96, h, L.circ ? a / 2 * 0.96 : b * 0.96); L.inst.setColorAt(i, dummy.c.setRGB(mx.rgb[0] / 255, mx.rgb[1] / 255, mx.rgb[2] / 255)); }
+        else o.scale.set(0, 0, 0);
+      }
+      o.updateMatrix(); L.inst.setMatrixAt(i, o.matrix);
+    });
+    L.inst.instanceMatrix.needsUpdate = true; if (L.inst.instanceColor) L.inst.instanceColor.needsUpdate = true;
+  }
+}
+function placeHead(h) {
+  const [x, y, z] = h.p;
+  head.position.set(x, z, -y); beam.position.z = -(y - 31.5); carriage.position.set(x, 425, -(y - 31.5));
+  const zt = z + 176, zh = Math.max(1, 379 - zt); zstage.scale.y = zh; zstage.position.set(x, zt + zh / 2, -(y - 31.5));
+  const cap = state && state.rack ? (def(rec, state.rack) || {}).volume || 200 : 200;
+  for (let c = 0; c < 8; c++) {
+    const tp = tipM[c], fl = fillM[c], has = h.tip > 0.5;
+    tp.visible = has; if (has) tp.scale.set(1, h.tip, 1);
+    const t = state && state.tip[c], mx = has && t ? mix(t) : null;
+    if (mx) {
+      const hf = Math.max(1, Math.min(1, t.v / cap) * h.tip * 0.75), rt = 0.55 + 2.2 * hf / h.tip;
+      fl.visible = true; fl.position.y = -h.tip; fl.scale.set(rt * 0.9, hf, rt * 0.9); fl.material.color.setRGB(mx.rgb[0] / 255, mx.rgb[1] / 255, mx.rgb[2] / 255);
+    } else fl.visible = false;
+  }
+}
+function placeCam() {
+  if (follow) {
+    const tx = headP[0], ty = Math.max(20, headP[2] - 40), tz = -(headP[1] - 31.5), k = 0.15;
+    orbit.tx += (tx - orbit.tx) * k; orbit.ty += (ty - orbit.ty) * k; orbit.tz += (tz - orbit.tz) * k;
+    if (Math.abs(tx - orbit.tx) + Math.abs(ty - orbit.ty) + Math.abs(tz - orbit.tz) > 0.5) dirty = true;
+  }
+  const c = Math.cos(orbit.el), r = orbit.r * (follow ? 1 : Math.max(1, 1.45 / Math.max(0.5, cam.aspect)));
+  cam.position.set(orbit.tx + r * c * Math.sin(orbit.az), orbit.ty + r * Math.sin(orbit.el), orbit.tz + r * c * Math.cos(orbit.az));
+  cam.lookAt(orbit.tx, orbit.ty, orbit.tz);
+}
+
+/* ---------- page ---------- */
+function drawStrip() {
+  const c = $('#strip'), W = c.clientWidth, H = c.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  if (!W) return;
+  c.width = W * dpr; c.height = H * dpr;
+  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  if (!rec || !rec.total) return;
+  const dye = cssCol('--dye'), water = cssCol('--water'), rule = cssCol('--rule'), mute = cssCol('--mute'), X = t => t / rec.total * W;
+  g.fillStyle = rule; g.fillRect(0, H / 2, W, 1);
+  for (const s of rec.live) {
+    if (s.o === 'waitForResume' || s.o === 'waitForTasks') { g.fillStyle = rule; g.fillRect(X(s.pa), 2, Math.max(2, X(s.pb) - X(s.pa)), H - 4); }
+    else if (s.o === 'dispense') { g.fillStyle = dye; g.fillRect(X(s.pa), 3, 1, H - 6); }
+    else if (s.o === 'aspirate') { g.fillStyle = water; g.fillRect(X(s.pa), 9, 1, H - 18); }
+    else if (s.o === 'pickUpTip') { g.fillStyle = mute; g.fillRect(X(s.pa), H - 6, 1.5, 6); }
+  }
+}
+function figures() {
+  const runs = Object.values(REC).filter(r => r.kind === 'flex');
+  const ran = runs.reduce((n, r) => n + r.compare.real, 0), same = runs.reduce((n, r) => n + r.compare.matched, 0);
+  const MOVES = new Set(['home', 'pickUpTip', 'dropTip', 'aspirate', 'dispense']);
+  const moved = runs.reduce((n, r) => n + r.steps.filter(s => MOVES.has(s.o) && s.st !== 'not run' && s.t && s.t[0] != null).length, 0);
+  const fin = runs.filter(r => r.status === 'succeeded');
+  const pip = runs.reduce((n, r) => n + r.steps.filter(s => PIP.has(s.o) && s.st === 'succeeded').length, 0);
+  const worst = Math.ceil(100 * Math.max(...fin.map(r => Math.abs(r.timing.predicted_motion / r.timing.actual_motion - 1))));
+  const wfRan = META.workflows.filter(w => w.runs.some(k => REC[k].kind === 'flex')).length;
+  $('#figs').innerHTML = [
+    [num(same, 0) + ' of ' + num(ran, 0), 'commands matched the simulation of their file'],
+    [fin.length + ' of ' + runs.length, `runs finished; ${runs.length - fin.length} stopped early`],
+    [num(pip, 0), 'aspirates and dispenses completed'],
+    [wfRan + ' of ' + META.workflows.length, `protocols run; ${META.workflows.length - wfRan} simulated only`],
+    ['within ' + worst + '%', 'motion time of each finished run, predicted']
+  ].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('#finding').textContent = `${num(same, 0)} of ${num(ran, 0)} logged commands matched the simulation of the file and settings the Flex received. ${num(moved, 0)} of them move the robot (home, tip pickup and return, aspirate, dispense); the other ${num(ran - moved, 0)} are setup declarations, comments, pauses and timers. This compares command definitions, including commands interrupted when a run stopped. The notes below list what I changed from run to run.`;
+  const lift = META.time_model && META.time_model.aspirate && META.time_model.aspirate.coef[3];
+  $('#timing').textContent = `Model times are fitted per command type on the other runs, leaving each run out of its own fit: seconds = a + b \u00d7 plunger time + c \u00d7 distance moved + d \u00d7 plunger-reset lift. Every finished run lands within ${worst}% of its logged motion time` + (lift ? `, and a plunger-reset lift costs about ${num(lift, 1)} s.` : '.');
+}
+function campaign() {
+  const runs = Object.values(REC).filter(r => r.kind === 'flex').sort((a, b) => a.t0s - b.t0s);
+  const wl = id => META.workflows.find(w => w.id === id).label;
+  $('#runs').innerHTML = '<thead><tr><th>Start</th><th>Protocol</th><th>Run</th><th>Status</th><th class="n">Commands run</th><th class="n">Same as simulation</th><th class="n">Motion, Flex</th><th class="n">Model</th><th>Filmed by</th></tr></thead><tbody>' +
+    runs.map(r => { const c = r.compare, t = r.timing, cam = r.camera;
+      const foot = cam ? 'Deck camera' + (cam.gopro_file ? ' and GoPro' : '') : 'not filmed';
+      return `<tr tabindex="0" data-k="${esc(r.key)}"><td class="n">${esc(r.start)}</td><td>${esc(wl(r.workflow))}</td><td>${esc(r.variant)}</td><td>${r.status === 'succeeded' ? 'finished' : 'stopped'}</td><td class="n">${num(c.real, 0)} of ${num(c.sim, 0)}</td><td class="n">${num(c.matched, 0)} of ${num(c.real, 0)}</td><td class="n">${mmss(t.actual_motion)}</td><td class="n">${mmss(t.predicted_motion)}</td><td>${esc(foot)}</td></tr>`; }).join('') + '</tbody>';
+}
+function tabs() {
+  $('#tabs').innerHTML = META.workflows.map(w => { const ran = w.runs.some(k => REC[k].kind === 'flex'); return `<button role="tab" id="tab-${esc(w.id)}" data-w="${esc(w.id)}" aria-selected="false">${esc(w.label)}${ran ? '' : ' <small>sim only</small>'}</button>`; }).join('');
+}
+function chipText(r) {
+  if (r.kind === 'plan') return 'Plan' + (wf.plans.length > 1 ? (r.key.endsWith('1') ? ', day 1' : ', day 2') : '') + ' <small>simulated</small>';
+  if (r.kind === 'sim') return 'Corrected file <small>simulated, not run</small>';
+  return `${esc(r.start)} &middot; ${esc(r.variant)} <small>${r.status === 'succeeded' ? 'finished' : 'stopped'}</small>`;
+}
+function notes() {
+  // median C2 aspirate time over the volume and flow-rate pairs both runs share, so like is compared with like
+  const asp = k => REC[k] ? REC[k].steps.filter(s => s.o === 'aspirate' && s.s === 'C2' && s.st === 'succeeded') : null;
+  const a1 = asp('2f0f0b02'), a2 = asp('d1d7e4f9'), pair = s => s.v + '/' + s.f;
+  const both = new Set((a1 || []).map(pair).filter(p => (a2 || []).some(s => pair(s) === p)));
+  const c2 = a => a ? med(a.filter(s => both.has(pair(s))).map(s => s.t[1] - s.t[0])) : null;
+  const ctx = {v1: num(c2(a1), 1), v2: num(c2(a2), 1), p1: REC['2f0f0b02'] ? stats(REC['2f0f0b02']).push : '', p2: REC['d1d7e4f9'] ? stats(REC['d1d7e4f9']).push : '',
+    pp: REC['plan-plasma'] ? stats(REC['plan-plasma']).push : '', pr: REC['d64800ed'] ? stats(REC['d64800ed']).push : '',
+    lift: META.time_model && META.time_model.aspirate ? num(META.time_model.aspirate.coef[3], 1) : ''};
+  $('#notes').innerHTML = (NOTES[wf.id] ? NOTES[wf.id](ctx) : []).map(t => `<li>${esc(t)}</li>`).join('');
+  const cols = [...wf.plans, ...wf.runs].map(k => REC[k]), S = cols.map(stats);
+  const hk = [...new Set(S.flatMap(s => Object.keys(s.heights)))].sort();
+  const defs = [['File', s => s.file], ['Labware in B2', s => s.b2], ['Labware in C2', s => s.c2], ...hk.map(k => [k + ', mm above bottom', s => s.heights[k] || '']),
+    ['Push-outs followed by an aspirate in the same well', s => s.push], ['Strokes per mix', s => s.strokes], ['Pauses for the operator', s => s.pauses],
+    ['Tip pickups', s => s.tips], ['Aspirates and dispenses', s => s.pip], ['Commands', s => s.cmds]];
+  const headOf = r => r.kind === 'plan' ? 'Plan' + (wf.plans.length > 1 ? (r.key.endsWith('1') ? ', day 1' : ', day 2') : '') + '<small>simulated</small>'
+    : r.kind === 'sim' ? 'Corrected file<small>simulated, not run</small>' : esc(r.start) + '<small>' + esc(r.variant) + '</small>';
+  $('#chg').innerHTML = '<thead><tr><th></th>' + cols.map(r => `<th>${headOf(r)}</th>`).join('') + '</tr></thead><tbody>' +
+    defs.map(([name, f]) => '<tr><th>' + esc(name) + '</th>' + cols.map((r, i) => {
+      const v = String(f(S[i])), base = r.kind === 'plan' ? null : String(f(stats(REC[r.planKey])));
+      return `<td class="${base !== null && v !== base ? 'chg' : ''}">${esc(v)}</td>`; }).join('') + '</tr>').join('') + '</tbody>';
+}
+function srcLine() {
+  const r = rec, p = r.protocol;
+  const kind = r.kind === 'flex' ? `Flex run ${r.run_id.slice(0, 8)}, ${r.status === 'succeeded' ? 'finished' : 'stopped early'}` : r.kind === 'plan' ? `published plan at ${META.plan_commit}, simulated` : 'corrected file, simulated with the plasma run\'s settings';
+  const set = (r.params || []).map(([n, v, u]) => `${n} ${typeof v === 'boolean' ? (v ? 'on' : 'off') : v}${u ? ' ' + u : ''}`).join(' \u00b7 ');
+  $('#src').innerHTML = `${esc(p.name)} &middot; ${esc(p.file)} &middot; ${esc(kind)}` + (set ? `<br><span>Settings: ${esc(set)}</span>` : '');
+}
+function stepsTable() {
+  const r = rec, flex = r.kind === 'flex';
+  const H = flex ? ['Step', 'Command', 'Where', 'Height mm', 'Push-out \u00b5L', 'Started', 'Took s', 'Model s', 'Simulation', 'GoPro'] : ['Step', 'Command', 'Where', 'Height mm', 'Push-out \u00b5L', 'Model s'];
+  const loads = r.steps.filter(s => /^load/.test(s.o)), cam = r.camera || {};
+  const cnt = o => loads.filter(s => s.o === o).length;
+  let h = '<thead><tr>' + H.map((x, i) => `<th class="${i >= 3 ? 'n' : ''}">${x}</th>`).join('') + '</tr></thead><tbody>';
+  h += `<tr class="grp"><td colspan="${H.length}">Setup: ${cnt('loadLabware')} labware, ${cnt('loadPipette')} pipette, ${cnt('loadLiquid')} liquid loads</td></tr>`;
+  for (const s of r.steps) {
+    if (/^load/.test(s.o)) continue;
+    if (s.o === 'comment') { h += `<tr class="grp"><td colspan="${H.length}">${esc(s.msg)}</td></tr>`; continue; }
+    const what = label(r, s) + (PIP.has(s.o) && s.v != null ? ' ' + num(s.v, 2) + ' \u00b5L' : '') + (s.o === 'waitForResume' && s.msg ? ': ' + s.msg : '');
+    const where = s.s ? s.s + (s.w ? ' ' + s.w : '') : '';
+    let row = `<td class="n">${s.i + 1}</td><td>${esc(what)}</td><td>${esc(where)}</td><td class="n">${s.h != null ? num(s.h, 2) : ''}</td><td class="n">${s.p ? num(s.p, 2) : ''}</td>`;
+    if (flex) {
+      const sim = !s.ran ? 'not run' : s.m ? 'same' : 'differs';
+      const gt = s.ran && cam.gopro_file ? s.a + cam.flex_lag + cam.gopro_offset : -1, gp = gt >= 0 ? mmss(gt) : '';
+      row += `<td class="n">${s.ran ? clock(r.t0s + s.a) : ''}</td><td class="n">${s.ran ? num(s.b - s.a, 2) : ''}</td><td class="n">${s.e != null ? num(s.e, 2) : ''}</td><td>${sim}</td><td class="n">${gp}</td>`;
+    } else row += `<td class="n">${s.e != null ? num(s.e, 2) : ''}</td>`;
+    h += `<tr data-i="${s.i}" tabindex="-1" class="${flex && !s.ran ? 'off' : ''}">${row}</tr>`;
+  }
+  stepsEl.innerHTML = h + '</tbody>';
+  rows = {}; for (const tr of stepsEl.querySelectorAll('tr[data-i]')) rows[tr.dataset.i] = tr;
+  const ex = r.live.length, N = r.steps.length;
+  $('#stepsub').textContent = flex
+    ? `${num(r.compare.real, 0)} of ${num(N, 0)} commands ran; ${num(r.compare.matched, 0)} matched the simulation of ${r.protocol.file} with this run's settings, command for command. Click a row to jump there.`
+    : `${num(N, 0)} commands in this simulation, ${num(ex, 0)} of them shown on the twin's model clock. Click a row to jump there.`;
+}
+let onRow = null;
+function rowOn(s) {
+  if (onRow) onRow.classList.remove('on');
+  onRow = s ? rows[s.i] : null;
+  if (onRow) { onRow.classList.add('on'); if (playing) { const box = stepsEl.parentElement; box.scrollTop = onRow.offsetTop - box.clientHeight / 2; } }
+}
+function card(s) {
+  const r = rec;
+  if (!s) { cardEl.innerHTML = '<p class="at">Before the first command</p>'; return; }
+  const l = r.lw[s.s], d = def(r, s.s), ch = chans(r, s);
+  const what = label(r, s) + (PIP.has(s.o) && s.v != null ? ' ' + num(s.v, 2) + ' \u00b5L' : '');
+  const wells = !ch.length ? '' : d && d.center8 ? `well ${s.w}, all 8 tips` : ch.length > 1 ? `wells ${ch[0]} to ${ch[ch.length - 1]}` : `well ${s.w}`;
+  const D = [];
+  if (s.h != null) D.push(['Height above well bottom', num(s.h, 2) + ' mm']);
+  if (s.f != null) D.push(['Flow rate', num(s.f, 1) + ' \u00b5L/s']);
+  if (s.o === 'dispense') D.push(['Push-out', s.p ? num(s.p, 2) + ' \u00b5L' : 'none']);
+  const tf = s.o === 'pickUpTip' ? s : s.tipFrom;
+  if (tf && tf.w) D.push(['Tips', `${num((def(r, tf.s) || {}).volume, 0)} \u00b5L, ${tf.s} column ${tf.w.slice(1)}`]);
+  if (r.kind === 'flex') { D.push(['Started', clock(r.t0s + s.a)]); D.push(['Took on the Flex', num(s.b - s.a, 2) + ' s']); }
+  if (s.e != null) D.push(['Model', num(s.e, 2) + ' s']);
+  const sim = r.kind === 'flex' ? (s.m ? '<p class="ok">Same command in the simulation of this file.</p>' : `<p class="no">Differs from the simulation of this file.</p>`)
+    : r.kind === 'plan' ? '<p class="no">Published plan, simulated. Not run in this form.</p>' : '<p class="no">Corrected file, simulated. Not run on the Flex.</p>';
+  const deckTime = r.camera ? s.a + r.camera.flex_lag : null;
+  const goTime = r.camera?.gopro_file ? deckTime + r.camera.gopro_offset : null;
+  const cam = deckTime == null ? '' : `<p>Deck camera clock ${mmss(deckTime)}` + (goTime == null ? '' : goTime < 0 ? ' &middot; GoPro starts later' : ` &middot; GoPro ${esc(r.camera.gopro_file)} ${mmss(goTime)} (&plusmn;${num(r.camera.uncertainty, 1)} s)`) + '</p>';
+  const a = FlexAssaySteps.annotate(r, s.i);
+  const purpose = `<div class="purpose"><strong>${esc(a.phase)}</strong><span>${esc(a.purpose)}</span><small>${esc(a.material)}</small><small>${esc(a.status)}</small></div>`;
+  const last = r.live[r.live.length - 1];
+  const extra = [s.lift ? 'The last dispense pushed air out, so the head lifts to the well top to reset the plunger, then returns.' : '',
+    s.o === 'waitForResume' && s.msg ? s.msg : '', s.err ? 'Log: ' + s.err : '',
+    r.kind === 'flex' && r.status !== 'succeeded' && s === last ? 'The run was stopped here; the rest of the file did not run.' : ''].filter(Boolean);
+  cardEl.innerHTML = `<p class="at">Step ${s.i + 1} of ${r.steps.length}${s.stage ? ' &middot; ' + esc(s.stage) : ''}</p><p class="what">${esc(what)}</p>` +
+    (s.s ? `<p class="pos">${esc(s.s)} &middot; ${esc((l && l.label) || (d && d.name) || '')}${wells ? ', ' + esc(wells) : ''}</p>` : '') +
+    purpose + (D.length ? '<dl>' + D.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('') + '</dl>' : '') + sim + cam + extra.map(t => `<p class="note">${esc(t)}</p>`).join('');
+}
+function maps(cur) {
+  const hot = new Set(cur && PIP.has(cur.o) ? chans(rec, cur).map(w => cur.s + w) : []);
+  mapsEl.innerHTML = rec.labware.filter(l => (META.defs[l.uri] || {}).kind && META.defs[l.uri].kind !== 'tiprack').map(l => {
+    const d = META.defs[l.uri], [X, Y] = d.dims, W = state && state.W[l.slot];
+    const g = d.wells.map(w => {
+      const [name, x, y, , , sh, a, b, cap] = w, c = W && W[name], mx = mix(c), cx = +x.toFixed(2), cy = +(Y - y).toFixed(2);
+      const fr = mx ? Math.min(1, c.v / (cap || d.volume || 1)) : 0, col = mx ? `rgb(${mx.rgb.join(',')})` : '';
+      const tip = `${name}: ${c ? num(c.v, 1) : 0} \u00b5L` + (mx && mx.f > 0 ? (mx.f >= 0.999 ? ', undiluted dye' : `, dye 1 in ${num(1 / mx.f, 0)}`) : '');
+      const base = sh === 'c' ? `<circle class="wl" cx="${cx}" cy="${cy}" r="${a / 2}"/>` : `<rect class="wl" x="${cx - a / 2}" y="${cy - b / 2}" width="${a}" height="${b}" rx="1"/>`;
+      const fill = !fr ? '' : sh === 'c' ? `<circle cx="${cx}" cy="${cy}" r="${(a / 2 * Math.sqrt(fr) * 0.94).toFixed(2)}" fill="${col}"/>` : `<rect x="${cx - a / 2 + 0.6}" y="${cy - b / 2 + 0.6}" width="${a - 1.2}" height="${b - 1.2}" rx="1" fill="${col}" fill-opacity="${(0.25 + 0.75 * fr).toFixed(2)}"/>`;
+      const on = hot.has(l.slot + name) ? (sh === 'c' ? `<circle class="hot" cx="${cx}" cy="${cy}" r="${a / 2 + 0.9}"/>` : `<rect class="hot" x="${cx - a / 2 - 0.9}" y="${cy - b / 2 - 0.9}" width="${a + 1.8}" height="${b + 1.8}" rx="1.5"/>`) : '';
+      const colLabel=name[0]==='A' ? `<text class="well-label" x="${cx}" y="4">${esc(name.slice(1))}</text>` : '';
+      const rowLabel=name.slice(1)==='1' ? `<text class="well-label" x="5" y="${cy}">${esc(name[0])}</text>` : '';
+      return `<g><title>${esc(tip)}</title>${base}${fill}${on}${colLabel}${rowLabel}</g>`;
+    }).join('');
+    return `<figure><figcaption><b>${esc(l.slot)}</b> ${esc(l.label || '')}<br><span>${esc(d.name)}</span></figcaption><svg viewBox="0 0 ${X} ${Y}" role="img" aria-label="${esc(l.slot)} well map"><rect class="pl" x="0.3" y="0.3" width="${X - 0.6}" height="${Y - 0.6}" rx="3"/>${g}</svg></figure>`;
+  }).join('');
+}
+function updPlay() { const b = $('#play'); b.innerHTML = playing ? '&#10073;&#10073;' : '&#9654;'; b.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
+// Footage: an 8x cut per filmed run. Each pair is a stretch of run time, in seconds, that the cut keeps.
+const FOOTAGE = {
+  d1d7e4f9: ['ip-one', [[12.33,176],[178.67,228.67],[231.33,396.67],[399.33,944],[946.67,1445],[1449.67,1458.3]]],
+  f1dc06db: ['camp-gs', [[84.67,252.67],[255.33,928.67],[932.33,1072.67],[1076,1097],[1099.67,1121],[1123.67,1145],[1148.67,1169.67],[1172.33,1194.67],[1197.33,1568.33],[1573.33,1582.32]]],
+  '7efb8250': ['beta-arrestin-day-1', [[38,242],[246.33,257.66]]],
+  '7b869944': ['beta-arrestin-day-2', [[82.33,521.33],[524,566.67],[569.33,904.33],[907,1017.67],[1020.67,1361],[1365,1374]]],
+  d64800ed: ['plasma-stability', [[13.33,186.33],[201.67,232.67],[261.67,294],[381.67,410.33],[413.67,423.68]]]};
+const vidEl = $('#vid'), footEl = $('#footage'); let footTimer = 0;
+function clipTime(kept, t) { let sum = 0; for (const [a, b] of kept) { if (t <= a) break; sum += Math.min(t, b) - a; } return sum / 8; }
+function footage(r) {
+  const f = FOOTAGE[r.key]; footEl.hidden = !f;
+  if (!f) { vidEl.pause(); vidEl.removeAttribute('src'); delete vidEl.dataset.k; return; }
+  if (vidEl.dataset.k !== r.key) { vidEl.dataset.k = r.key; vidEl.src = 'footage/' + f[0] + '.mp4'; }
+}
+function footageSync() {
+  if (footTimer || !rec || !FOOTAGE[rec.key]) return;
+  footTimer = setTimeout(() => {
+    footTimer = 0; const f = rec && FOOTAGE[rec.key];
+    if (!f || vidEl.dataset.k !== rec.key || vidEl.readyState < 1 || !vidEl.paused) return;
+    const t = clipTime(f[1], locate(rec, T).real + (rec.camera ? rec.camera.flex_lag : 0));
+    if (Math.abs(vidEl.currentTime - t) > 0.04) vidEl.currentTime = t;
+  }, 150);
+}
+vidEl.addEventListener('loadedmetadata', footageSync);
+vidEl.addEventListener('error', () => { footEl.hidden = true; });
+vidEl.addEventListener('play', () => { playing = false; updPlay(); });
+vidEl.addEventListener('pause', () => { if (!playing && vidEl.readyState >= 1 && rec && FOOTAGE[rec.key] && vidEl.dataset.k === rec.key) { T = footageT(); dirty = true; } });
+// While the footage plays it drives the twin: clip time -> run time -> position on the twin's timeline.
+function runTime(kept, clip) { let left = clip * 8; for (const [a, b] of kept) { if (left <= b - a) return a + left; left -= b - a; } return kept[kept.length - 1][1]; }
+function timelineAt(r, real) {
+  const L = r.live; let lo = 0, hi = L.length - 1, k = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (L[m].a <= real) { k = m; lo = m + 1; } else hi = m - 1; }
+  if (k < 0) return 0;
+  const s = L[k], n = L[k + 1];
+  if (real < s.b) return s.pa + (real - s.a) / Math.max(1e-9, s.b - s.a) * (s.pb - s.pa);
+  return n && n.a > s.b ? s.pb + Math.min(1, (real - s.b) / (n.a - s.b)) * (n.pa - s.pb) : s.pb;
+}
+function footageDrives() { return !!(rec && FOOTAGE[rec.key] && vidEl.dataset.k === rec.key && !vidEl.paused && !vidEl.ended); }
+function footageT() { return Math.min(rec.total, timelineAt(rec, runTime(FOOTAGE[rec.key][1], vidEl.currentTime) - (rec.camera ? rec.camera.flex_lag : 0))); }
+function clockText(loc) {
+  const last = rec.live[rec.live.length - 1], tot = last ? last.b : 0;
+  return rec.kind === 'flex' ? `${clock(rec.t0s + loc.real)} \u00b7 ${mmss(loc.real)} of ${mmss(tot)}` : `Model clock ${mmss(loc.real)} of ${mmss(tot)}`;
+}
+function update(now) {
+  const loc = locate(rec, T);
+  const n = loc.k < 0 ? 0 : (loc.inside && loc.f < 0.999 ? loc.k : loc.k + 1);
+  if (n !== applied) { syncState(n); applied = n; mapsDirty = true; if (R3) wells3d(); }
+  const cur = loc.k < 0 ? null : rec.live[loc.k];
+  if (cur !== lastStep) {
+    lastStep = cur; card(cur); rowOn(cur);
+    window.dispatchEvent(new CustomEvent('flex-twin-step',{detail:{key:rec.key,index:cur?.i ?? -1,stepCount:rec.steps.length,status:cur?.st ?? null}}));
+  }
+  if (mapsDirty && (!playing || now - mapsAt > 150)) { maps(cur); mapsAt = now; mapsDirty = false; }
+  scrubEl.value = T; curEl.style.left = (rec.total ? T / rec.total * 100 : 0) + '%';
+  clockEl.textContent = clockText(loc); footageSync();
+  if (R3) { const h = headAt(rec, loc); headP = h.p; placeHead(h); placeCam(); R3.render(scene, cam); }
+}
+let last = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
+  if (playing && rec) { T = Math.min(rec.total, T + dt * speed); if (T >= rec.total) { playing = false; updPlay(); } dirty = true; }
+  if (footageDrives()) { if (playing) vidEl.pause(); else { T = footageT(); dirty = true; } }
+  if (!dirty || !rec) return;
+  dirty = false; update(now);
+  if (mapsDirty) dirty = true;
+}
+function seekStep(s) { if (!s || !s.ran) return; T = s.pa + 0.9995 * (s.pb - s.pa); playing = false; updPlay(); dirty = true; }
+function stepBy(dir) {
+  const L = rec.live.filter(s => MOTION.has(s.o));
+  const s = dir > 0 ? L.find(x => x.pa + 0.9995 * (x.pb - x.pa) > T + 1e-4) : [...L].reverse().find(x => x.pa + 0.9995 * (x.pb - x.pa) < T - 1e-4);
+  seekStep(s);
+}
+function selectRec(key, mid) {
+  rec = REC[key]; if (!rec) return;
+  prepare(rec); state = null; applied = -1; lastStep = undefined; onRow = null;
+  if (R3) buildLabware(rec);
+  for (const b of document.querySelectorAll('#chips button')) { b.setAttribute('aria-pressed', String(b.dataset.k === key)); if (b.dataset.k === key) b.parentElement.scrollLeft = Math.max(0, b.offsetLeft - 16); }
+  srcLine(); assayGuide(rec); assayJumps(rec); footage(rec); stepsTable(); drawStrip();
+  const L = rec.live, first = L.find(s => s.o === 'pickUpTip') || L[0];
+  T = first ? first.pa : 0;
+  if (mid) {
+    const example = rec.key==='d1d7e4f9'
+      ? L.find(s=>s.o==='dispense' && s.s==='B2' && s.w==='A10' && s.v===35)
+      : L.find(s=>s.o==='dispense' && s.s==='B2');
+    if (example) T = example.pa + 0.9995 * (example.pb - example.pa);
+  }
+  scrubEl.max = rec.total || 1; playing = false; updPlay(); dirty = true; update(performance.now());
+}
+function selectWf(id, mid) {
+  wf = META.workflows.find(w => w.id === id) || META.workflows[0];
+  for (const b of document.querySelectorAll('#tabs button')) { b.setAttribute('aria-selected', String(b.dataset.w === wf.id)); if (b.dataset.w === wf.id) b.parentElement.scrollLeft = Math.max(0, b.offsetLeft - 16); }
+  $('#chips').innerHTML = [...wf.plans, ...wf.runs].map(k => `<button data-k="${esc(k)}" aria-pressed="false">${chipText(REC[k])}</button>`).join('');
+  notes();
+  const k = pending && REC[pending] && REC[pending].workflow === wf.id ? pending : START[wf.id] in REC ? START[wf.id] : (wf.runs[0] || wf.plans[0]);
+  pending = null; selectRec(k, mid);
+}
+function route(mid) { const id = Object.keys(HASH).find(k => HASH[k] === location.hash.slice(1)) || 'ip1'; selectWf(id, mid); }
+function boot() {
+  for (const d of Object.values(META.defs)) { d.map = {}; for (const w of d.wells) d.map[w[0]] = w; }
+  for (const w of META.workflows) for (const k of w.runs) { const r = REC[k]; r.planKey = w.plans.length > 1 ? (/day 1/.test(r.variant) ? w.plans[0] : w.plans[1]) : w.plans[0]; }
+  $('#foot').textContent = `Built from the robot's run logs, the protocol files that ran and the published plan at commit ${META.plan_commit}, simulated with ${META.engine}.`;
+  figures(); campaign(); tabs();
+  try { init3d(); loadEl.hidden = true; } catch (e) { R3 = null; loadEl.textContent = 'The 3D view needs WebGL. The step card, well maps and tables still follow the run.'; }
+  route(true);
+  addEventListener('hashchange', () => route(false));
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (location.hash.slice(1) === HASH[b.dataset.w]) selectWf(b.dataset.w, false); else location.hash = HASH[b.dataset.w]; });
+  $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) selectRec(b.dataset.k, false); });
+  $('#views').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setView(b.dataset.v); });
+  $('#play').addEventListener('click', () => { if (!playing && T >= rec.total - 1e-6) T = 0; playing = !playing; updPlay(); dirty = true; });
+  $('#prev').addEventListener('click', () => stepBy(-1));
+  $('#next').addEventListener('click', () => stepBy(1));
+  $('#assay-jump').addEventListener('change', e => {
+    if (e.target.value==='') return;
+    seekStep(rec.steps[Number(e.target.value)]); e.target.value='';
+  });
+  $('#speed').addEventListener('change', e => { speed = +e.target.value; });
+  $('#skip').addEventListener('change', e => {
+    const loc = locate(rec, T), s = rec.live[loc.k]; skip = e.target.checked;
+    for (const r of Object.values(REC)) if (r.live) retime(r);
+    T = s ? s.pa + (s.pb - s.pa) * Math.min(1, loc.f) : 0; scrubEl.max = rec.total || 1; drawStrip(); dirty = true;
+  });
+  scrubEl.addEventListener('input', () => { T = +scrubEl.value; playing = false; updPlay(); dirty = true; });
+  stepsEl.addEventListener('click', e => { const tr = e.target.closest('tr[data-i]'); if (tr) seekStep(rec.steps[+tr.dataset.i]); });
+  const goRun = tr => { const r = REC[tr.dataset.k]; if (!r) return; pending = r.key; if (location.hash.slice(1) === HASH[r.workflow]) selectWf(r.workflow, false); else location.hash = HASH[r.workflow]; $('#twin').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+  $('#runs').addEventListener('click', e => { const tr = e.target.closest('tr[data-k]'); if (tr) goRun(tr); });
+  $('#runs').addEventListener('keydown', e => { const tr = e.target.closest('tr[data-k]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); goRun(tr); } });
+  addEventListener('keydown', e => {
+    if (/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName) || !rec) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stepBy(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stepBy(-1); }
+    else if (e.key === ' ') { e.preventDefault(); $('#play').click(); }
+  });
+  const re = () => { theme3d(); drawStrip(); mapsDirty = true; dirty = true; };
+  new MutationObserver(re).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', re);
+  requestAnimationFrame(frame);
+}
+async function getData() {
+  const res = await fetch('twin-data.json');
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  if (!res.body || !res.body.getReader) return res.json();
+  const rd = res.body.getReader(), parts = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; loadEl.textContent = `Loading run logs, ${(got / 1e6).toFixed(1)} MB`; }
+  return JSON.parse(await new Blob(parts).text());
+}
+getData().then(rowsIn => {
+  META = rowsIn[0]; for (const r of rowsIn.slice(1)) REC[r.key] = r;
+  boot();
+}).catch(e => { loadEl.hidden = false; loadEl.textContent = 'Could not start the twin: ' + e.message; });
+}
+</script>
+</body>
+</html>

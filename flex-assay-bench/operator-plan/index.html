@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eef4f0">
+<title>Six workflows on the Flex | Flex Assay Bench</title>
+<meta name="description" content="A public operator plan for rehearsing six Opentrons Flex workflows, from the first dry deck to timed liquid transfers and the evidence for a measured assay.">
+<style>
+:root{--ink:#192e2a;--muted:#455e54;--green:#175444;--rule:#bdcec2;--wash:#eef4f0;--paper:#fdfdf9}
+*{box-sizing:border-box}html{scroll-padding-top:1.2rem}
+body{background:var(--paper);color:var(--ink);margin:0;font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:65rem;margin:auto;padding-inline:clamp(1rem,5vw,3.5rem)}a{color:var(--green);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #944606;outline-offset:3px}
+.skip{position:absolute;inset:auto auto auto .8rem;padding:.5rem;background:white;transform:translateY(-130%)}.skip:focus{transform:none}
+.mast,.mast .wrap,.actions,nav{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.4rem}.mast{border-bottom:1px solid var(--rule)}.mast .wrap{width:100%;justify-content:space-between;padding-block:.75rem}
+.mast a,.mast span{font-size:.94rem;font-weight:650}.mast a{text-decoration:none}.mast a:hover{text-decoration:underline}
+header{background:var(--wash);border-bottom:1px solid var(--rule)}header .wrap{padding-block:clamp(2.2rem,6vw,4rem)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.035em;line-height:1.12}h1{font-size:clamp(2.9rem,7vw,5.2rem);margin:0 0 .8rem}h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:0 0 1rem}h3{font-size:1.2rem;margin:1.6rem 0 .3rem}
+p{margin:.6rem 0 1rem}header p{max-width:43rem;font-size:1.12rem;color:var(--muted)}.actions{margin-top:1.3rem}
+.primary,button{border:1px solid var(--green);border-radius:.35rem;background:var(--green);color:white;padding:.55rem 1rem;text-decoration:none;font:600 .95rem/1.45 system-ui,sans-serif;cursor:pointer}
+.primary:hover,button:hover{background:#0c3c31}.ghost{font-weight:650}
+nav{border-bottom:1px solid var(--rule);padding-block:1rem;gap:.4rem 1.15rem}nav a{font-size:.9rem;font-weight:600}
+section{padding:clamp(1.8rem,4vw,3rem) 0;border-bottom:1px solid var(--rule)}section:last-child{border:0}ol,ul{padding-left:1.5rem}li{margin:.45rem 0;max-width:87ch}
+code{font:.88em ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.table-scroll{overflow-x:auto;margin:1.1rem 0 1.3rem}table{width:100%;border-spacing:0;border-collapse:collapse}
+th,td{padding:.65rem .75rem;border:1px solid var(--rule);text-align:left;vertical-align:top;line-height:1.5}th{background:var(--wash)}td{background:#fff}th[scope=row]{font-weight:600}caption{text-align:left;font-size:.93rem;font-weight:650;margin-bottom:.55rem}
+.deck td{width:29%}.ledger{min-width:41rem}.ledger td{height:2.65rem}aside{background:var(--wash);border-left:4px solid var(--green);padding:.8rem 1rem}
+.handoff{padding:1rem 1.35rem;border-left:4px solid var(--green);background:#f0f5f1}.handoff p{margin:0}.copy-controls{margin:.85rem 0 0}.copy-controls span{margin-left:.7rem;color:var(--muted)}[hidden]{display:none}
+@media(max-width:43rem){th,td{font-size:.92rem;padding:.48rem}.table-scroll table:not(.deck){min-width:34rem}.deck th,.deck td{overflow-wrap:break-word}.mast .wrap{gap:.4rem}}
+@media print{body{background:white;color:black;font-size:10pt}.wrap{max-width:none;padding:0}.mast,nav,.actions,.copy-controls,.skip{display:none}header .wrap,section{padding:.4rem 0}h1{font-size:26pt}h2{font-size:17pt;margin-top:.6rem}h2,h3{break-after:avoid}.table-scroll{overflow:visible}tr,.handoff{break-inside:avoid}.ledger,.table-scroll table{min-width:0!important}a{color:inherit}}
+</style>
+</head><body>
+<a class="skip" href="#first">Skip to the first deck</a>
+<div class="mast"><div class="wrap"><a href="../walkthrough/">Flex Assay Bench</a><a href="../twin/">Open the digital twin</a></div></div>
+<header><div class="wrap"><h1>Six workflows on the Flex</h1>
+<p>The shallow-plate rehearsal starts with a deep stock plate, two shallow plates and mixed-size tips. The reference protocol packet below uses PCR stock plates for its receptor assays. Match your deck to the protocol you select.</p>
+<div class="actions"><a class="primary" href="./roadmap/">Open the shallow-plate plan and roadmap</a><a class="ghost" href="./flex-protocols.zip" download>Reference protocols (ZIP)</a><a class="ghost" href="#handoff">Get the Claude handoff</a></div></div></header>
+<main class="wrap"><nav aria-label="Sections"><a href="#first">First deck</a><a href="#dry">Dry checks</a><a href="#wet">Liquid rehearsals</a><a href="#read">Assay endpoints</a><a href="#log">Run evidence</a></nav>
+<section id="first"><h2>IP-One reference deck with PCR stocks</h2><ol>
+<li>Confirm a Flex 8-channel 1000 &micro;L pipette is mounted on the left. Identify the contents of A1 and A2 using their labels. Seat the trash bin in A3. Designate one operator to start the run.</li>
+<li>Import <a download href="./protocols/dry_deck_96.py"><code>dry_deck_96.py</code></a>, choose <strong>Dry-check workflow &rarr; IP-One</strong> (<code>ip1</code>) and verify analysis on the Flex. Seat the empty, unlidded labware and full racks below. Match each printed product label to its labware definition. Orient plate well A1 at the back left when viewed from the front.</li>
+<li>Show the labeled plate and deck in the recording. Play back a newly saved segment and record the camera and start time. If the deck camera fails, use a fixed external camera and check playback before moving on.</li>
+<li>Clear the deck motion envelope for startup homing and start the dry file. It declares labware and captures one still while every tip stays in its rack. Record the run ID, status and still alongside your check of the labels and seating.</li></ol>
+<div class="table-scroll" role="region" tabindex="0" aria-label="IP-One deck layout"><table class="deck"><caption>IP-One deck viewed from the front. Row A is at the back.</caption><thead><tr><th scope="col">Row</th><th scope="col">1 (left)</th><th scope="col">2 (center)</th><th scope="col">3 (right)</th></tr></thead><tbody><tr><th scope="row">A</th><td>50 &micro;L Flex filter tips</td><td>50 &micro;L Flex filter tips</td><td>Trash bin</td></tr><tr><th scope="row">B</th><td>200 &micro;L Flex filter tips</td><td>Corning 360 &micro;L flat 96-well assay plate</td><td>Second Corning 360 &micro;L flat 96-well plate for standards</td></tr><tr><th scope="row">C</th><td>200 &micro;L Flex filter tips</td><td>NEST 2 mL deep-well 96-well plate</td><td>1000 &micro;L Flex filter tips</td></tr><tr><th scope="row">D</th><td>NEST 100 &micro;L full-skirt PCR plate</td><td>NEST 12-trough, 15 mL reservoir</td><td>Empty</td></tr></tbody></table></div>
+<p>If a required part differs, log the actual item and keep the affected run pending until its matching definition and positions have been checked. Well depth and aspiration height depend on the exact labware geometry.</p></section>
+<section id="handoff"><h2>Hand off the first deck to Claude</h2>
+<div class="handoff"><p id="claude-prompt">Open https://di-omics.github.io/flex-assay-bench/operator-plan/roadmap/ and guide me through the shallow-plate IP-One dry check. Confirm the labels on the deep stock plate in D1, shallow plates in C2 and B2, 12-trough reservoir in D2, 50 &micro;L tips in A1 and A2, 200 &micro;L tips in C1, and trash in A3. Check the dry file on the Flex and my plate type. Start on my go. For the dye rehearsal, log the plate ID, fresh tip positions, heights, and times, then pair my measurements with the matching simulation.</p></div>
+<div class="copy-controls" hidden><button type="button" id="copy-prompt">Copy prompt</button><span id="copy-status" role="status"></span></div>
+</section>
+<section id="dry"><h2>Dry pass through every workflow</h2><p>Use <a download href="./protocols/dry_deck_96.py"><code>dry_deck_96.py</code></a> for each profile. Keep a labeled still and run ID for each deck. The same arrangement serves all three stability checks.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Dry profiles and deck changes"><table><thead><tr><th scope="col">Workflow</th><th scope="col">Dry profile</th><th scope="col">Layout</th></tr></thead><tbody>
+<tr><td>IP-One</td><td><code>ip1</code></td><td>First deck above.</td></tr><tr><td>cAMP</td><td><code>camp_gs</code> or <code>camp_gi</code></td><td>IP-One layout with 1000 &micro;L tips in C1 and C3 empty. Use the pathway matching the planned cells. Record both profiles if both are tested.</td></tr>
+<tr><td>&beta;-arrestin</td><td><code>barr_day1</code>, then <code>barr_day2</code></td><td>Day 1 uses B1/C1 for 200 &micro;L tips, B2 for the Corning assay plate, D2 for the reservoir and A3 for trash. Day 2 adds A1/A2 for 50 &micro;L tips, C2 for the deep-well plate and D1 for the PCR plate.</td></tr>
+<tr><td>Plasma</td><td><code>plasma</code></td><td rowspan="3">A2/B3 hold 200 &micro;L tips. A3 holds trash. B2 holds a NEST 200 &micro;L flat 96-well collection plate. C2 holds the NEST 2 mL deep-well plate. D2 holds the NEST 12-trough reservoir.</td></tr><tr><td>Gastric</td><td><code>gastric</code></td></tr><tr><td>Intestinal</td><td><code>intestinal</code></td></tr></tbody></table></div>
+<aside><strong>&ldquo;Skip pauses&rdquo; still pipettes.</strong> That switch belongs to the GPCR liquid files. Use the dedicated dry deck file for an empty-deck check.</aside></section>
+<section id="wet"><h2>Rehearse liquid transfers with dye and water</h2><p>Confirm each liquid file&rsquo;s analyzed deck, positions, fresh tips, labeled plates and visible recording. Follow the preload header in that file for the exact per-well volumes, including excess. Record the actual material and volume loaded under each reagent name. Keep the beta-arrestin day 1 plate for day 2.</p><ol>
+<li><strong>IP-One.</strong> Run <a download href="./protocols/ip1_96_p1000.py"><code>ip1_96_p1000.py</code></a>. Use dilute food dye in PCR stock positions and water for the cell, buffer and detection positions. Load an independently prepared dye series in the standards wells. Skip pauses may be used for a shortened water rehearsal.</li>
+<li><strong>cAMP.</strong> Select <a download href="./protocols/camp_gs_96_p1000.py"><code>camp_gs_96_p1000.py</code></a> or <a download href="./protocols/camp_gi_96_p1000.py"><code>camp_gi_96_p1000.py</code></a>. Use dye in the compound-stock positions and water for simulated cells and reagents. Use the selected file&rsquo;s preload amounts and an independently prepared dye series for standards. Gi also uses a water surrogate in reservoir A7 for the forskolin addition.</li>
+<li><strong>&beta;-arrestin.</strong> Run <a download href="./protocols/barr_96_p1000_day1.py"><code>barr_96_p1000_day1.py</code></a> with water for the cell suspension. Return that same surrogate plate to B2 for <a download href="./protocols/barr_96_p1000_day2.py"><code>barr_96_p1000_day2.py</code></a>. Use dilute dye for day 2 PCR stocks and water for the remaining liquids. Both water files can run back to back with Skip pauses.</li>
+<li><strong>Plasma &rarr; gastric &rarr; intestinal.</strong> Run <a download href="./protocols/stability_96_dye_rehearsal.py"><code>stability_96_dye_rehearsal.py</code></a>. The <strong>Workflow</strong> options are <code>All</code>, <code>Plasma</code>, <code>Gastric</code> and <code>Intestinal</code>. For separate physical starts select each matrix in sequence and reset the deck and tips for the next plate. With All, log one run ID and identify the three blocks by their timestamps and columns.</li></ol>
+<h3>Stability plate and timepoints</h3><p>In D2, load 3.5 mL water into each of troughs A1 to A3 and 12 mL water into A4. On C2 leave columns 1 to 3 empty. In each of columns 4 to 6 preload 200 &micro;L per well, with dilute dye in rows A to F, a water blank in G and an independently prepared matched reference in H. B2 starts empty. Each collected well ends with 50 &micro;L sample and 100 &micro;L water. Measure the actual interval from the end of mixing to each aspiration in the command log, including the nominal zero timepoint.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Stability plate timepoints"><table><thead><tr><th scope="col">Matrix</th><th scope="col">B2 collection columns</th><th scope="col">Quick with 1-min interval</th><th scope="col">Published times using water</th></tr></thead><tbody><tr><td>Plasma</td><td>1 to 4</td><td>0, 1, 2, 4 min</td><td>0, 180 min (columns 1 and 2)</td></tr><tr><td>Gastric</td><td>5 to 8</td><td>0, 1, 2, 4 min</td><td>0, 15, 30, 60 min</td></tr><tr><td>Intestinal</td><td>9 to 12</td><td>0, 1, 2, 4 min</td><td>0, 60, 120, 180 min</td></tr></tbody></table></div>
+<aside><strong>For the quick rehearsal, choose All, leave Published sampling times off and set Sampling interval to 1 min.</strong> The combined quick run covers 96 wells with 152 tips and 12 nominal waiting minutes plus handling. The combined published schedule takes at least seven hours plus handling.</aside>
+<p>The separate model comparison uses a frozen 80 &micro;L, 11-point dye protocol. Give each model the same packet and seal its forecast before revealing measured standards or plate outcomes. Count its physical starts separately from these workflow rehearsals.</p></section>
+<section id="read"><h2>What qualifies as an assay result</h2><p>For actual cells, retain all biological incubation pauses and confirm plate geometry and optics. For actual stability studies, choose the sample-specific matrix, incubation, quench and extraction method before collecting timed aliquots. The bundled stability file uses dye and water in both timing modes.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Assay materials and measurements"><table><thead><tr><th scope="col">Assay</th><th scope="col">Materials and handoffs</th><th scope="col">Readout and reference</th></tr></thead><tbody>
+<tr><td>IP-One</td><td>Receptor-expressing cells, reference agonist, test compounds, vehicle, IP-One Gq kit, and standards. The template specifies 60 min stimulation at 37 &deg;C and 60 min detection at room temperature.</td><td>HTRF-capable reader, 665 and 620 nm channels, standards and controls. <a href="https://resources.revvity.com/pdfs/rvty_ls_manual_62IPAPEB-62IPAPEC-62IPAPEJ.pdf">Revvity IP-One</a></td></tr>
+<tr><td>cAMP</td><td>Pathway-matched cells, cAMP kit, reference agonist, test compounds, IBMX and standards. Gi also requires forskolin. Templates specify 30 min stimulation at 37 &deg;C, an additional 30 min stage for Gi, then 60 min detection at room temperature.</td><td>HTRF-capable reader, 665 and 620 nm channels. Retain controls, standards and samples. <a href="https://resources.revvity.com/pdfs/rvty_ls_manual_62AM4PEB-62AM4PEC-62AM4PEJ.pdf">Gs kit</a> and <a href="https://resources.revvity.com/pdfs/rvty_ls_manual_62AM9PEB-62AM9PEC-62AM9PEJ.pdf">Gi kit</a></td></tr>
+<tr><td>&beta;-arrestin</td><td>PathHunter eXpress cells, plating reagents, agonist and compounds, detection reagents. The seeded plate needs 24 or 48 h according to its cell-line datasheet. A same-day biological read requires a previously seeded plate, 90 min stimulation and 60 min detection in this template.</td><td>Luminescence reader, reference and vehicle controls. Link both days to the same plate ID. <a href="https://www.cosmobio.co.jp/product/uploads/document/DRX_70-255-PathHunter-eXpress-Beta-Arrestin-Human-and-Ortholog-Assay_REV6_1.pdf">PathHunter manual</a></td></tr>
+<tr><td>Plasma stability</td><td>Identify species, plasma lot, analyte and recovery controls. The DF5 study used 80% plasma, pH 7.4 at 37 &deg;C. The two-point schedule used in the rehearsal comes from the separate NCATS example.</td><td>Parent analyte remaining relative to T0, with matrix blanks and suitable quantitative chromatography. <a href="https://www.ncbi.nlm.nih.gov/books/NBK326710/">NCATS plasma method</a></td></tr>
+<tr><td>Gastric stability</td><td>The DF5 example uses simulated gastric fluid with pepsin at pH 1.2. Record pH, enzyme, temperature, quench and actual times.</td><td>Matrix-specific percent parent remaining by HPLC with controls. <a href="https://doi.org/10.3390/ijms24031977">DF5 study, &sect;4.11 and Table 3</a></td></tr>
+<tr><td>Intestinal stability</td><td>The DF5 example uses simulated intestinal fluid with pancreatin at pH 6.8. Record pH, enzyme, temperature, quench and actual times.</td><td>Matrix-specific percent parent remaining by HPLC with controls. <a href="https://doi.org/10.3390/ijms24031977">DF5 study, &sect;4.11 and Table 3</a></td></tr></tbody></table></div>
+<p>Archive raw reader channels or chromatograms, the complete well map, the analytical method and controls. Use time-resolved fluorescence for the HTRF endpoint and luminescence detection for the PathHunter endpoint.</p></section>
+<section id="log"><h2>Record physical evidence</h2><p>Start the evidence record at the bench. Match each timestamped clip to the run ID and plate ID, check playback around every start, and record gaps. Film off-deck handoffs separately when they matter to the result.</p>
+<p>Blank cells mean physical evidence pending. Print or copy these rows into the session log. Add a row for each attempt, including aborts. Record the protocol file/version, parameters, medium, operator interventions, and start/end times with time zone.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Blank physical evidence ledger"><table class="ledger"><thead><tr><th scope="col">Workflow or stage</th><th scope="col">Plate / setup ID</th><th scope="col">Dry run ID / still</th><th scope="col">Liquid run ID / status</th><th scope="col">Video interval</th><th scope="col">Endpoint file / QC</th></tr></thead><tbody>
+<tr><th scope="row">IP-One</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">cAMP Gs</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">cAMP Gi, if run</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">&beta;-arrestin day 1</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">&beta;-arrestin day 2</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Plasma stability</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Gastric stability</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Intestinal stability</th><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div><ul><li><strong>Dry check.</strong> Save the physical run log, identified setup still and operator&rsquo;s confirmation of the labels, deck and seating.</li>
+<li><strong>Water or dye execution.</strong> Pair the terminal run log with the matching clip, plate ID, actual material and final plate image. Record what a stopped or interrupted run physically completed.</li>
+<li><strong>Quantitative result.</strong> For dye concentration retain fixed acquisition settings, independent standards, held-out checks and per-well data. For biological and chemical endpoints attach original reader or chromatographic files and controls. Record &ldquo;measurement unavailable&rdquo; if the needed instrument or valid measurement is missing.</li></ul>
+<p>Keep the original clips, command logs, parameters, plate images and raw measurements in the run archive. Use the plate ID and run ID to link them.</p>
+</section></main>
+<script>
+const controls = document.querySelector('.copy-controls');
+controls.hidden = false;
+document.getElementById('copy-prompt').addEventListener('click', async () => {
+  const prompt = document.getElementById('claude-prompt');
+  const status = document.getElementById('copy-status');
+  try {
+    await navigator.clipboard.writeText(prompt.textContent);
+    status.textContent = 'Copied.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(prompt);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = 'Prompt selected. Use your copy shortcut.';
+  }
+});
+</script>
+</body></html>
