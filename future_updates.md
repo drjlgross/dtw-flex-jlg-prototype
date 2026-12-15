@@ -18,3 +18,13 @@ Running list of work deferred from the v0 build. Add new entries at the bottom.
 - Re-check the contested calls, especially the role of the galectin-3 gene (LGALS3), whose causal status is disputed.
 
 **Do not skip this step before the panel goes anywhere:** until then, results from the oracle say nothing about real biology.
+
+## 2. Enforce the budget cap with a running spend ledger
+
+**Status:** open. `dtw_to_flex.py` records the per-plate price and the cap in each manifest but does not track cumulative spend, so nothing stops a caller compiling more than `max_plates` plates.
+
+**To do:** add a ledger (and a `--balance` flag mirroring `request-experiment --balance`) that refuses to compile past the cap in `macrophage_ihd_v0.yaml`.
+
+## 3. Replace placeholder liquid-handling assumptions with measured values
+
+**Status:** open. The dead volumes (10 uL stock wells, 1500 uL trough), the 30 uL stock add, the 2x dilution-plate stamp scheme, the 120 min incubation, and the t50/t200 tip split are v0 design choices. Pipetting CV comes from the bench's simulator, not from a robot, and robot minutes come from its timing model.
