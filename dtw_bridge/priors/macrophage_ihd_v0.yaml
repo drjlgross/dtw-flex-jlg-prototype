@@ -75,6 +75,26 @@ biological_noise:
   well_to_well_cv: 0.08               # cell number and phagocytic capacity
   reader_cv: 0.02
 
+# Shape of a true cell-level response. The efferocytosis index is 1 + Emax * c^n / (EC50^n + c^n) for a
+# perturbation in the therapeutic direction, with Emax = emax_gain * (effect size) * proxy_fidelity.
+# Which candidate has a nonzero effect size is private and is not stated here.
+response_model:
+  hill_n: 1.2
+  ec50_nM: 300.0
+  emax_gain: 5.0                      # index units per unit of (effect size x proxy_fidelity)
+  wrong_direction_fraction: -0.25     # signed fraction of Emax when perturbed against the therapeutic direction
+  index_floor: 0.0
+  min_points_above_lod: 2             # a candidate clears LoD only if this many dose points exceed it
+
+# Spike-in calibration (ELISA-style, analyte-based readout, so no cell-to-cell noise).
+# signal = 1 + plate_gain * a * conc^b. The oracle inverts the nominal curve (plate_gain = 1) to report
+# measured concentration, so plate-to-plate gain drift shows up as a recovery error.
+spike_calibration:
+  model: power_law
+  a: 0.9
+  b: 0.5
+  plate_gain_cv: 0.03
+
 # Budget cap. Prices follow DrugTargetWorld's request-experiment table
 # (knockdown 400k, cell_perturbation 150k). One plate counts as one cell_perturbation-class purchase.
 budget:
