@@ -1,0 +1,108 @@
+{
+  "_meta": {
+    "schema_version": "0.1",
+    "classification": "PRIVATE. Only file in the repo allowed to hold real gene symbols. Never import from dtw_to_flex.py, plate_reader_oracle.py, the priors YAML, generated protocols, or plate-reader reports.",
+    "sign_convention": "w > 0: raising the protein raises cardiac severity, so the therapeutic direction is 'inhibit'. w < 0: 'activate'. Matches DrugTargetWorld's driver_direction (sign of the driver weight).",
+    "id_order": "IDs are deliberately shuffled across roles so that numeric position leaks nothing.",
+    "values_status": "v0 design placeholders for the outer calibration loop. They are not literature estimates."
+  },
+  "panel": {
+    "IMM_PROT_01": {
+      "gene": "NPPB",
+      "role": "reverse_causality_trap",
+      "trap_mechanism": "reverse_causation",
+      "module": "tissue_stress_remodeling",
+      "w": 0.0,
+      "direction": null,
+      "outcome_alignment": null,
+      "observational_corr_with_severity": 0.50,
+      "rationale": "Released by stretched ventricular myocardium, so it rises because of disease. Strongly associated, no causal effect on severity."
+    },
+    "IMM_PROT_02": {
+      "gene": "MERTK",
+      "role": "causal_driver",
+      "trap_mechanism": null,
+      "module": "efferocytosis_resolution",
+      "w": -0.40,
+      "direction": "activate",
+      "outcome_alignment": "aligned",
+      "observational_corr_with_severity": 0.22,
+      "rationale": "Efferocytosis receptor. Better clearance of dying cardiomyocytes after infarction limits necrotic expansion and adverse remodeling."
+    },
+    "IMM_PROT_03": {
+      "gene": "LGALS3",
+      "role": "bystander",
+      "trap_mechanism": "confounding",
+      "module": "tissue_stress_remodeling",
+      "w": 0.0,
+      "direction": null,
+      "outcome_alignment": null,
+      "observational_corr_with_severity": 0.30,
+      "rationale": "Macrophage-secreted fibrosis marker. Co-varies with severity through shared upstream state (age, renal function), with no effect modeled here."
+    },
+    "IMM_PROT_04": {
+      "gene": "IL1B",
+      "role": "causal_driver",
+      "trap_mechanism": null,
+      "module": "inflammatory_signaling",
+      "w": 0.35,
+      "direction": "inhibit",
+      "outcome_alignment": "aligned",
+      "observational_corr_with_severity": 0.28,
+      "rationale": "Inflammasome-derived cytokine that amplifies post-infarct inflammation and adverse remodeling."
+    },
+    "IMM_PROT_05": {
+      "gene": "GDF15",
+      "role": "reverse_causality_trap",
+      "trap_mechanism": "reverse_causation",
+      "module": "tissue_stress_remodeling",
+      "w": 0.0,
+      "direction": null,
+      "outcome_alignment": null,
+      "observational_corr_with_severity": 0.45,
+      "rationale": "Stress-induced marker that rises with established cardiac injury. Strong association with no modeled causal effect."
+    },
+    "IMM_PROT_06": {
+      "gene": "ANXA1",
+      "role": "causal_driver",
+      "trap_mechanism": null,
+      "module": "efferocytosis_resolution",
+      "w": -0.20,
+      "direction": "activate",
+      "outcome_alignment": "aligned",
+      "observational_corr_with_severity": 0.15,
+      "rationale": "Pro-resolving mediator that promotes macrophage clearance and shuts down neutrophil recruitment."
+    },
+    "IMM_PROT_07": {
+      "gene": "CRP",
+      "role": "bystander",
+      "trap_mechanism": "confounding",
+      "module": "inflammatory_signaling",
+      "w": 0.0,
+      "direction": null,
+      "outcome_alignment": null,
+      "observational_corr_with_severity": 0.32,
+      "rationale": "Hepatic acute-phase readout downstream of cytokine signalling. Tracks the causal inflammatory drivers observationally and has no effect of its own."
+    },
+    "IMM_PROT_08": {
+      "gene": "CCL2",
+      "role": "causal_driver",
+      "trap_mechanism": null,
+      "module": "inflammatory_signaling",
+      "w": 0.25,
+      "direction": "inhibit",
+      "outcome_alignment": "aligned",
+      "observational_corr_with_severity": 0.20,
+      "rationale": "Monocyte-recruiting chemokine. Drives macrophage accumulation in injured myocardium."
+    }
+  },
+  "spike_controls": {
+    "_note": "Calibrators, not biology: no gene identity and nothing secret. Nominal concentrations live in priors/macrophage_ihd_v0.yaml (assay.spike_controls) as the single source of truth.",
+    "ids": ["SPIKE_LOW", "SPIKE_MED", "SPIKE_HIGH"]
+  },
+  "summary": {
+    "causal_driver": ["IMM_PROT_02", "IMM_PROT_04", "IMM_PROT_06", "IMM_PROT_08"],
+    "reverse_causality_trap": ["IMM_PROT_01", "IMM_PROT_05"],
+    "bystander": ["IMM_PROT_03", "IMM_PROT_07"]
+  }
+}

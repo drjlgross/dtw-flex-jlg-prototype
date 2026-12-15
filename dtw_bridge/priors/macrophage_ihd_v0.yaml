@@ -1,0 +1,83 @@
+# Declarative priors for the macrophage -> ischemic heart disease (IHD) cellular assay oracle.
+# v0 starter. Every number here is a PLACEHOLDER for the outer autoresearch loop to mutate and calibrate.
+#
+# Rules for this file:
+#   * No real gene symbols anywhere, comments included (test_smoke.py scans for them).
+#   * No per-protein roles or effect sizes. Those are private truth, so an agent that reads
+#     this file must learn nothing about which candidate is a driver, trap or bystander.
+#   * Biology lives here. Execution details (labware, tip racks) stay in code.
+
+schema_version: "0.1"
+
+biology:
+  cell_system: macrophage          # primary or iPSC-derived macrophage monoculture
+  mechanism: efferocytosis_and_inflammation_resolution
+  disease_context: ischemic_heart_disease_and_adverse_remodeling
+
+panel:
+  id_prefix: IMM_PROT_
+  candidates: [IMM_PROT_01, IMM_PROT_02, IMM_PROT_03, IMM_PROT_04,
+               IMM_PROT_05, IMM_PROT_06, IMM_PROT_07, IMM_PROT_08]
+  max_candidates_per_plate: 4      # fixed by plate geometry (columns 1-8, duplicate rows)
+
+assay:
+  readout: normalized_efferocytosis_index    # unitless; vehicle = 1.0
+  dose_response:
+    top_conc_nM: 3000.0
+    dilution_fold: 3.0                      # 3000 nM down to about 1.4 nM
+    n_points: 8
+    replicates: 2
+    concentration_unit: nM
+  # Positive-control spike-ins, columns 9-10, duplicate. The oracle computes % recovery
+  # as 100 * measured / nominal on every plate.
+  spike_controls:
+    unit: ng/mL
+    SPIKE_LOW:  {nominal: 0.1}
+    SPIKE_MED:  {nominal: 1.0}
+    SPIKE_HIGH: {nominal: 10.0}
+  # Vehicle / isotype controls, columns 11-12.
+  vehicle:
+    label: vehicle_isotype
+    nominal_signal: 1.0
+  limit_of_detection:
+    rule: vehicle_mean_plus_k_sd              # LoD = mean(vehicle) + k * sd(vehicle)
+    k_sd: 3.0
+  recovery_acceptance_pct: [80.0, 120.0]      # plate QC window on the spike-ins
+
+# Attenuation from the cellular macrophage assay to human organ-level cardiac severity.
+# 1.0 means the cell readout transfers fully, 0.0 means it says nothing about the organ.
+proxy_fidelity:
+  default: 0.40
+  by_module:
+    efferocytosis_resolution: 0.55    # direct cell-autonomous mechanism
+    inflammatory_signaling:   0.45
+    tissue_stress_remodeling: 0.15    # largely non-macrophage, so the cell assay sees little
+  bounds: [0.0, 1.0]                  # clamp for the calibration loop
+
+# Non-specific signal appearing on candidates that have no true cell-level effect.
+off_target_bleed:
+  within_module_fraction: 0.10        # share of a true effect that leaks to same-module neighbours
+  cross_module_fraction: 0.02
+  nonspecific_floor_sd: 0.03          # additive per-well sd on the efferocytosis index, any candidate
+
+# Liquid-handling noise. Starting values mirror the simulator in flex-assay-bench
+# (flexbench/sim.py PIP_CV). They are simulated, not measured on a robot.
+pipetting_cv:
+  by_tip:
+    t50: 0.020
+    t200: 0.012
+    t1000: 0.010
+  low_volume_cv: 0.05                 # strokes under 5 uL on the P50
+  bias: 0.0
+
+# Biological and reader noise, kept apart from pipetting so the loop can tune them separately.
+biological_noise:
+  well_to_well_cv: 0.08               # cell number and phagocytic capacity
+  reader_cv: 0.02
+
+# Budget cap. Prices follow DrugTargetWorld's request-experiment table
+# (knockdown 400k, cell_perturbation 150k). One plate counts as one cell_perturbation-class purchase.
+budget:
+  currency: usd_equivalent
+  cost_per_plate: 150000
+  max_plates: 8                       # enough to cover the 8-candidate panel at 4 per plate, twice
